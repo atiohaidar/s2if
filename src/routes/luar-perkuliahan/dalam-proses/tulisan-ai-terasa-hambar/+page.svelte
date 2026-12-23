@@ -85,7 +85,7 @@
     <div data-section-id="pendahuluan-eksperimen">
       <NoteSection title="1. Pendahuluan & Eksperimen Jawaban Kembar">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=0m3s"
             target="_blank"
@@ -133,7 +133,7 @@
     <div data-section-id="identitas-brand-media">
       <NoteSection title="2. Otentisitas dan Identitas Brand Media">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=3m8s"
             target="_blank"
@@ -173,7 +173,7 @@
     <div data-section-id="riset-mit-cognitive-debt">
       <NoteSection title="3. Riset MIT: Penurunan Kognitif & Cognitive Debt">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=4m33s"
             target="_blank"
@@ -224,7 +224,7 @@
     <div data-section-id="keterbatasan-ai-bias">
       <NoteSection title="4. Keterbatasan AI: Positive Bias & Homogenisasi">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=8m24s"
             target="_blank"
@@ -282,7 +282,7 @@
     <div data-section-id="narasi-lokal-otentik">
       <NoteSection title="5. Pentingnya Vibe & Keindahan Narasi Lokal yang Otentik">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=10m47s"
             target="_blank"
@@ -309,7 +309,7 @@
     <div data-section-id="model-collapse-flattening">
       <NoteSection title="6. Ancaman Model Collapse & The Great Flattening">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=13m19s"
             target="_blank"
@@ -348,10 +348,10 @@
         </p>
         <div
           class="visual-concept-card"
-          style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0;"
+          style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0;"
         >
           <h4
-            style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem; text-align: center;"
+            style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem; text-align: center;"
           >
             Siklus Model Collapse
           </h4>
@@ -359,19 +359,19 @@
             style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 0.5rem; margin-top: 1rem;"
           >
             <div
-              style="flex: 1; padding: 0.5rem; background: var(--color-status-success-soft); border: 1px solid var(--color-status-done-start); border-radius: 4px;"
+              style="flex: 1; padding: 0.5rem; background: var(--color-status-success-soft); border: 1px solid transparent; border-radius: var(--radius-sm);"
             >
               <strong>Konten Manusia</strong><br /><small>Otentik & Kaya Lokasi</small>
             </div>
             <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
             <div
-              style="flex: 1; padding: 0.5rem; background: var(--color-status-info-soft); border: 1px solid var(--color-callout-info-border); border-radius: 4px;"
+              style="flex: 1; padding: 0.5rem; background: var(--color-status-info-soft); border: 1px solid transparent; border-radius: var(--radius-sm);"
             >
               <strong>AI Generasi 1</strong><br /><small>Meniru Manusia</small>
             </div>
             <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
             <div
-              style="flex: 1.2; padding: 0.5rem; background: var(--color-status-warning-soft); border: 2px solid var(--color-status-warning-border); border-radius: 4px;"
+              style="flex: 1.2; padding: 0.5rem; background: var(--color-status-warning-soft); border: 1px solid transparent; border-radius: var(--radius-sm);"
             >
               <strong>AI Generasi 2 & Seterusnya</strong><br /><small
                 >Meniru Hasil AI (Kualitas Drop)</small
@@ -391,7 +391,7 @@
     <div data-section-id="dialektika-aktif-wisdom">
       <NoteSection title="7. Solusi: Dialektika Aktif & Wisdom Penggunaan AI">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=18m49s"
             target="_blank"
@@ -448,50 +448,4 @@
 
 <style>
   /* Video Timestamp Badges & Containers */
-  .section-meta-timestamps {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.75rem;
-    background: var(--color-surface-soft);
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    width: fit-content;
-  }
-
-  .meta-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--color-ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: 0.25rem;
-  }
-
-  .timestamp-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: var(--color-status-info-soft);
-    border: 1px solid var(--color-callout-info-border);
-    color: var(--color-binder);
-    padding: 0.15rem 0.55rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease-in-out;
-    vertical-align: middle;
-  }
-
-  .timestamp-badge:hover {
-    background: var(--color-binder);
-    color: var(--color-surface) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
-
 </style>

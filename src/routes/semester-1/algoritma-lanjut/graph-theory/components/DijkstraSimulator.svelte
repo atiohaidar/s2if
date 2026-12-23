@@ -21,7 +21,7 @@
     let queue = $state<{id: string, dist: number}[]>([{ id: 'A', dist: 0 }]);
     let processed = $state(new Set<string>());
     let activeNode = $state<string | null>(null);
-    let stepDescription = $state("Klik 'Next Step' untuk melihat proses Dijkstra mencari jalur terpendek dari A.");
+    let stepDescription = $state("Jalur terpendek dari A.");
 
     function reset() {
         distances = { A: 0, B: Infinity, C: Infinity, D: Infinity, E: Infinity };
@@ -29,7 +29,7 @@
         queue = [{ id: 'A', dist: 0 }];
         processed = new Set();
         activeNode = null;
-        stepDescription = "Klik 'Next Step' untuk melihat proses Dijkstra mencari jalur terpendek dari A.";
+        stepDescription = "Jalur terpendek dari A.";
     }
 
     function nextStep() {
@@ -76,7 +76,7 @@
 <div class="simulator-container">
     <div class="controls">
         <button class="btn primary" onclick={nextStep} disabled={queue.length === 0 && activeNode !== null}>
-            Next Step
+            Next
         </button>
         <button class="btn secondary" onclick={reset}>Reset</button>
     </div>
@@ -115,32 +115,31 @@
     />
 
     <GraphLegend items={[
-        { color: '#fff', label: 'Belum Terjangkau' },
-        { color: '#ff9500', label: 'Node Aktif' },
-        { color: '#007aff', label: 'Sudah Permanen' },
-        { color: '#007aff', label: 'Jarak Terpendek', type: 'node' }
+        { color: 'var(--color-surface-elevated)', label: 'Belum Terjangkau' },
+        { color: 'var(--color-accent)', label: 'Node Aktif' },
+        { color: 'var(--color-link)', label: 'Sudah Permanen' },
+        { color: 'var(--color-link)', label: 'Jarak Terpendek', type: 'node' }
     ]} />
 </div>
 
 <style>
     .simulator-container {
-        border: 1px solid var(--border-color, #eee);
-        border-radius: 16px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.5rem;
-        background: var(--card-bg, #fff);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        background: var(--color-surface-elevated);
     }
     .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
-    .btn { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; }
-    .primary { background: #007aff; color: white; }
-    .secondary { background: #f0f0f5; color: #333; }
+    .btn { padding: 0.6rem 1.2rem; border-radius: var(--radius); font-weight: 700; cursor: pointer; border: none; }
+    .primary { background: var(--color-surface-muted); color: var(--color-ink); }
+    .secondary { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); }
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-    .stat-item { background: #f9f9fb; padding: 0.8rem; border-radius: 10px; }
+    .stat-item { background: var(--color-surface-soft); padding: 0.8rem; border-radius: var(--radius); }
     .list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-    .badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
-    .queue { background: #ff9500; color: white; }
+    .badge { padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: bold; }
+    .queue { background: var(--color-status-wip); color: var(--color-text-on-wip); }
     .dist-list { margin-top: 0.5rem; font-size: 0.9rem; }
     .dist-row { display: flex; justify-content: space-between; padding: 2px 0; }
-    .bold { font-weight: bold; color: #007aff; }
-    .description { margin: 1rem 0; font-style: italic; color: #666; min-height: 2.5em; }
+    .bold { font-weight: bold; color: var(--color-callout-info-text); }
+    .description { margin: 1rem 0; font-style: italic; color: var(--color-ink-muted); min-height: 2.5em; }
 </style>

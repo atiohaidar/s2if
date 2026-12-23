@@ -224,11 +224,10 @@
     .animation-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
         font-family: inherit;
-        box-shadow: var(--shadow-md, 0 4px 6px rgba(0, 0, 0, 0.07));
     }
 
     .controls {
@@ -240,32 +239,21 @@
     }
 
     button {
-        background: var(--color-link);
-        color: white;
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
         border: none;
         padding: 0.5rem 1rem;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 500;
+        font-weight: 700;
         transition: background 0.2s, transform 0.1s;
     }
 
-    button:active:not(:disabled) {
-        transform: scale(0.95);
-    }
-
-    button:hover:not(:disabled) {
-        opacity: 0.9;
-    }
-
-    button:disabled {
-        background: var(--color-status-todo);
-        cursor: not-allowed;
-        opacity: 0.7;
-    }
     
     .btn-secondary {
-        background: var(--color-ink-muted);
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-line);
+        color: var(--color-ink);
     }
 
     .speed-control {
@@ -278,7 +266,7 @@
     }
     
     .speed-value {
-        font-family: var(--font-mono, monospace);
+        font-family: var(--font-mono);
         min-width: 3rem;
         text-align: right;
     }
@@ -320,9 +308,9 @@
         align-items: center;
         gap: 1rem;
         padding: 1rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         background: var(--color-status-info-soft);
-        border: 1px dashed var(--color-link);
+        border: 1px solid transparent;
         width: 100%;
     }
 
@@ -345,8 +333,8 @@
         align-items: center;
         justify-content: center;
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-line);
-        border-radius: 6px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
         font-weight: bold;
         font-size: 1.2rem;
         position: relative;
@@ -389,7 +377,6 @@
         border-color: var(--color-status-wip);
         transform: scale(1.1);
         z-index: 10;
-        box-shadow: var(--shadow-sm);
     }
 
     .fully-sorted {
@@ -401,7 +388,7 @@
     .info-panel {
         background: var(--color-surface);
         padding: 1rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
         display: grid;
         grid-template-columns: 1fr 2fr;
@@ -414,7 +401,7 @@
     }
 
     .var-val {
-        font-family: var(--font-mono, monospace);
+        font-family: var(--font-mono);
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
         padding: 0.1rem 0.3rem;

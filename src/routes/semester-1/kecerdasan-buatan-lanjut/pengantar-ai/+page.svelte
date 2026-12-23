@@ -441,17 +441,17 @@
     .overview-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 16px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .overview-card.highlight {
         border-color: var(--color-binder);
-        background: rgba(var(--color-binder-rgb), 0.05);
+        background: var(--color-surface-soft);
     }
     .overview-card h3 {
         font-size: 1.1rem;
         margin-bottom: 1rem;
-        color: var(--color-binder);
+        color: var(--color-ink);
     }
     .overview-card ul, .overview-card ol {
         margin: 0;
@@ -469,7 +469,7 @@
     .def-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 20px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         display: flex;
@@ -479,19 +479,17 @@
         overflow: hidden;
     }
     .def-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--color-binder);
-        box-shadow: 0 10px 30px -10px rgba(var(--color-binder-rgb), 0.2);
+        border-color: var(--color-note-lines);
     }
     .card-icon {
-        color: var(--color-binder);
+        color: var(--color-ink);
         margin-bottom: 0.25rem;
     }
     .def-card h3 {
         font-size: 1.05rem;
         font-weight: 700;
         margin: 0;
-        color: var(--color-binder);
+        color: var(--color-ink);
     }
     .def-card p {
         font-size: 0.85rem;
@@ -502,9 +500,7 @@
     .focus-tag {
         font-size: 0.75rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--color-binder);
+        color: var(--color-ink);
         opacity: 0.8;
         margin-top: auto;
     }
@@ -512,11 +508,10 @@
     .turing-detail {
         font-size: 0.75rem;
         line-height: 1.4;
-        background: rgba(var(--color-binder-rgb), 0.08);
+        background: var(--color-surface-soft);
         padding: 0.75rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
         color: var(--color-ink-soft);
-        border-left: 3px solid var(--color-binder);
     }
 
     .tech-grid {
@@ -528,8 +523,7 @@
     .tech-item {
         background: var(--color-surface-elevated);
         padding: 1rem;
-        border-radius: 12px;
-        border-left: 4px solid var(--color-binder);
+        border-radius: var(--radius);
     }
     .tech-item strong {
         display: block;
@@ -542,7 +536,7 @@
     }
 
     .timeline {
-        border-left: 2px solid var(--color-line);
+        border-left: 1px solid var(--color-line);
         padding-left: 2rem;
         margin: 2rem 0;
         display: flex;
@@ -565,10 +559,10 @@
         z-index: 1;
     }
     .timeline-item.winter::before {
-        border-color: #3b82f6;
+        border-color: var(--color-link);
     }
     .timeline-item.winter strong {
-        color: #3b82f6;
+        color: var(--color-callout-info-text);
     }
     .year {
         display: inline-block;
@@ -576,10 +570,10 @@
         font-weight: 700;
         background: var(--color-line);
         padding: 2px 8px;
-        border-radius: 10px;
+        border-radius: var(--radius);
         margin-bottom: 0.5rem;
     }
-    .timeline-item strong {
+    .timeline-item > strong {
         display: block;
         font-size: 1.1rem;
         margin-bottom: 0.5rem;
@@ -599,9 +593,7 @@
     }
     .app-category h4 {
         font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--color-binder);
+        color: var(--color-ink);
         margin-bottom: 0.75rem;
         border-bottom: 1px solid var(--color-line);
         padding-bottom: 0.5rem;
@@ -623,14 +615,14 @@
     }
     .app-category li::before {
         content: "•";
-        color: var(--color-binder);
+        color: var(--color-ink);
     }
 
     .future-box {
-        background: linear-gradient(135deg, var(--color-binder), #6366f1);
-        color: white;
+        background: var(--color-surface-soft);
+        color: var(--color-ink);
         padding: 2.5rem;
-        border-radius: 24px;
+        border-radius: var(--radius);
         text-align: center;
         margin: 1.5rem 0;
     }
@@ -646,10 +638,9 @@
         gap: 1.5rem;
     }
     .analogy-item {
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--color-surface-elevated);
         padding: 1.25rem;
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
+        border-radius: var(--radius);
     }
     .analogy-item span {
         display: block;
@@ -673,7 +664,7 @@
     .turing-section {
         background: var(--color-surface-soft);
         padding: 2rem;
-        border-radius: 20px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .turing-header {
@@ -682,11 +673,11 @@
     .turing-badge {
         display: inline-block;
         background: var(--color-binder);
-        color: white;
+        color: var(--color-text-on-accent);
         font-size: 0.75rem;
         font-weight: 700;
         padding: 4px 12px;
-        border-radius: 20px;
+        border-radius: 999px;
         margin-bottom: 1rem;
     }
     .turing-header p {
@@ -704,12 +695,12 @@
     .turing-box {
         background: var(--color-surface);
         padding: 1.5rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .turing-box h4 {
         margin-bottom: 0.75rem;
-        color: var(--color-binder);
+        color: var(--color-ink);
     }
     .turing-box p {
         font-size: 0.9rem;
@@ -737,10 +728,9 @@
     }
     .req-list li {
         font-size: 0.85rem;
-        background: rgba(var(--color-binder-rgb), 0.1);
+        background: var(--color-surface-soft);
         padding: 0.5rem 0.75rem;
-        border-radius: 6px;
-        border-left: 3px solid var(--color-binder);
+        border-radius: var(--radius-sm);
     }
     .turing-footer {
         margin-top: 1.5rem;
@@ -766,39 +756,35 @@
     .hall-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 20px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         position: relative;
         transition: all 0.3s ease;
     }
     .hall-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--color-binder);
-        box-shadow: 0 10px 30px -10px rgba(var(--color-binder-rgb), 0.2);
+        border-color: var(--color-note-lines);
     }
     .hall-card.gold {
-        border-color: #fbbf24;
-        background: rgba(251, 191, 36, 0.05);
+        border-color: var(--color-status-wip);
+        background: var(--color-callout-warning-start);
     }
     .hall-card.highlight {
-        border-color: #6366f1;
-        background: rgba(99, 102, 241, 0.05);
+        border-color: var(--color-link);
+        background: var(--color-status-info-soft);
     }
     .hall-title {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
+        font-size: 0.75rem;
         font-weight: 700;
         color: var(--color-ink-soft);
         margin-bottom: 0.5rem;
     }
-    .hall-card.gold .hall-title { color: #d97706; }
-    .hall-card.highlight .hall-title { color: #4f46e5; }
+    .hall-card.gold .hall-title { color: var(--color-callout-warning-text); }
+    .hall-card.highlight .hall-title { color: var(--color-callout-info-text); }
     
     .hall-card h4 {
         margin: 0 0 0.75rem;
         font-size: 1.25rem;
-        color: var(--color-binder);
+        color: var(--color-ink);
     }
     .hall-card p {
         font-size: 0.85rem;

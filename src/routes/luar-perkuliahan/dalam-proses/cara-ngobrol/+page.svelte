@@ -79,7 +79,7 @@
     <div data-section-id="rumus-ngobrol">
       <NoteSection title="1. Pendahuluan: Adakah Rumus Ngobrol Biar Enak?">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=0m13s"
             target="_blank"
@@ -110,7 +110,7 @@
     <div data-section-id="mendengar-memberi-ruang">
       <NoteSection title="2. Belajar Mendengar & Memberi Ruang (Space)">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=0m43s"
             target="_blank"
@@ -156,7 +156,7 @@
     <div data-section-id="memahami-lawan-bicara">
       <NoteSection title="3. Kenali dan Pahami Lawan Bicara Anda">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=1m30s"
             target="_blank"
@@ -209,7 +209,7 @@
     <div data-section-id="tempo-bicara-santai">
       <NoteSection title="4. Berbicara dengan Tempo yang Lebih Santai">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=2m59s"
             target="_blank"
@@ -248,7 +248,7 @@
     <div data-section-id="boundaries-sensitif">
       <NoteSection title="5. Menghormati Batasan (Boundaries) & Hal Sensitif">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=3m53s"
             target="_blank"
@@ -291,7 +291,7 @@
     <div data-section-id="mengatasi-gugup">
       <NoteSection title="6. Mengatasi Rasa Gugup dengan Sikap Profesional">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=5m25s"
             target="_blank"
@@ -322,7 +322,7 @@
     <div data-section-id="menjaga-relasi">
       <NoteSection title="7. Strategi Menjaga Relasi: Kombinasi Intensi & Waktu">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=6m22s"
             target="_blank"
@@ -365,7 +365,7 @@
     <div data-section-id="pentingnya-komunikasi">
       <NoteSection title="8. Mengapa Kita Harus Meningkatkan Skill Komunikasi?">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=8m02s"
             target="_blank"
@@ -402,7 +402,7 @@
     <div data-section-id="humble-jangan-sombong">
       <NoteSection title="9. Pesan Emas: Tetap Rendah Hati (Jangan Sombong)">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=8m57s"
             target="_blank"
@@ -445,63 +445,14 @@
   /* PREMIUM TYPOGRAPHY & INTEGRATED STYLES FOR THE "CARA NGOBROL" NOTE */
 
   /* 1. Header & Meta Timestamps styling */
-  .section-meta-timestamps {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.75rem;
-    background: var(--color-surface-soft);
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    width: fit-content;
-  }
-
-  .meta-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--color-ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: 0.25rem;
-  }
-
-  .timestamp-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    background: var(--color-status-info-soft);
-    border: 1px solid var(--color-callout-info-border);
-    color: var(--color-binder);
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease-in-out;
-  }
-
-  .timestamp-badge:hover {
-    background: var(--color-binder);
-    color: var(--color-surface) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
   /* 2. Custom premium card components */
   .highlight-box {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    background: linear-gradient(
-      135deg,
-      var(--color-status-success-soft),
-      var(--color-surface-elevated)
-    );
-    border-left: 4px solid var(--color-status-done-start);
+    background: var(--color-status-success-soft);
     padding: 1.25rem;
-    border-radius: 0 12px 12px 0;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
   }
 
@@ -513,20 +464,19 @@
   }
 
   .box-icon {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
     flex-shrink: 0;
     margin-top: 2px;
   }
 
   .quote-card {
     background: var(--color-surface-elevated);
-    border-left: 4px solid var(--color-binder);
     padding: 1.25rem 1.5rem;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
     font-style: italic;
     font-size: 1.05rem;
-    font-family: var(--font-handwriting, inherit);
+    font-family: var(--font-display);
   }
 
   .quote-card p {
@@ -545,7 +495,7 @@
 
   .role-card {
     padding: 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-elevated);
     transition:
@@ -553,17 +503,12 @@
       box-shadow 0.2s ease;
   }
 
-  .role-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
-  }
-
   .role-header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.75rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .role-header h4 {
@@ -589,7 +534,7 @@
 
   .comp-item {
     padding: 1.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
 
@@ -607,21 +552,19 @@
   }
 
   .comp-item.negative {
-    background: var(--color-status-danger-soft);
-    border-left: 4px solid var(--color-status-error-start);
+    background: var(--color-status-warning-soft);
   }
 
   .comp-item.negative h5 {
-    color: var(--color-status-error-start);
+    color: var(--color-status-warning-text);
   }
 
   .comp-item.positive {
     background: var(--color-status-success-soft);
-    border-left: 4px solid var(--color-status-done-start);
   }
 
   .comp-item.positive h5 {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
 
   /* 5. Pilar & Leverage layout */
@@ -634,7 +577,7 @@
 
   .pilar-card {
     padding: 1.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-elevated);
   }
@@ -644,7 +587,7 @@
     margin-bottom: 0.5rem;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .pilar-card p {
@@ -654,21 +597,17 @@
   }
 
   .leverage-card {
-    background: linear-gradient(
-      135deg,
-      var(--color-surface-elevated),
-      var(--color-status-info-soft)
-    );
-    border: 1px dashed var(--color-callout-info-border);
+    background: var(--color-status-info-soft);
+    border: 1px solid transparent;
     padding: 1.5rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
   }
 
   .leverage-content h4 {
     margin-top: 0;
     margin-bottom: 0.75rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1.1rem;
     font-weight: 700;
   }
@@ -686,9 +625,9 @@
     align-items: flex-start;
     gap: 0.75rem;
     background: var(--color-status-warning-soft);
-    border: 1px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
     padding: 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
   }
 
@@ -700,7 +639,7 @@
   }
 
   .warning-icon {
-    color: var(--color-status-warning-border);
+    color: var(--color-status-warning-text);
     flex-shrink: 0;
     margin-top: 2px;
   }

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import Sticker from "./Sticker.svelte";
     import ThemeIcon from "$lib/components/ThemeIcon.svelte";
 
     interface Question {
@@ -57,13 +56,12 @@
 </script>
 
 <div class="quiz-container">
-    <div class="tape"></div>
-
     <header class="quiz-header">
-        <h3><ThemeIcon name="edit" size={18} /> {title}</h3>
+        <h3>{title}</h3>
         {#if !showResult}
             <span class="progress"
-                >Soal {currentQuestion + 1} / {questions.length}</span
+                aria-label="Soal {currentQuestion + 1} dari {questions.length}"
+                >{currentQuestion + 1}/{questions.length}</span
             >
         {/if}
     </header>
@@ -71,30 +69,11 @@
     <div class="quiz-content">
         {#if showResult}
             <div class="result-card">
-                <div class="score-circle">
-                    <span class="score-val"
-                        >{Math.round((score / questions.length) * 100)}</span
-                    >
-                    <span class="score-label">Nilai</span>
-                </div>
-
-                <p class="feedback">
-                    {#if score === questions.length}
-                        <ThemeIcon name="check" size={16} /> Sempurna! Kamu menguasai materi ini.
-                    {:else if score > questions.length / 2}
-                        Bagus! Coba lagi untuk nilai sempurna.
-                    {:else}
-                        <ThemeIcon name="topics" size={16} /> Perlu belajar lagi sepertinya.
-                    {/if}
+                <p class="score">
+                    <b>{Math.round((score / questions.length) * 100)}</b>
+                    Benar {score} dari {questions.length}
                 </p>
-
-                <div class="result-stats">
-                    Benar {score} dari {questions.length} soal
-                </div>
-
-                <button class="action-btn restart" onclick={resetQuiz}>
-                    <ThemeIcon name="close" size={14} /> Ulangi Kuis
-                </button>
+                <button class="action-btn restart" onclick={resetQuiz}>Ulangi</button>
             </div>
         {:else}
             <!-- Question -->
@@ -143,8 +122,8 @@
                     <strong>
                         {selectedOption ===
                         questions[currentQuestion].correctIndex
-                            ? "Benar!"
-                            : "Kurang Tepat."}
+                            ? "Benar"
+                            : "Kurang tepat"}
                     </strong>
                     {#if questions[currentQuestion].explanation}
                         <p>{questions[currentQuestion].explanation}</p>
@@ -154,8 +133,8 @@
                 <div class="actions">
                     <button class="action-btn next" onclick={nextQuestion}>
                         {currentQuestion < questions.length - 1
-                            ? "Soal Selanjutnya →"
-                            : "Lihat Hasil"}
+                            ? "Lanjut"
+                            : "Hasil"}
                     </button>
                 </div>
             {:else}
@@ -165,7 +144,7 @@
                         disabled={selectedOption === null}
                         onclick={checkAnswer}
                     >
-                        Cek Jawaban
+                        Cek
                     </button>
                 </div>
             {/if}
@@ -175,120 +154,89 @@
 
 <style>
     .quiz-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 1.25rem;
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 4px; /* Slightly ragged feel but simpler with radius */
-        padding: 1.5rem;
-        margin: 2rem 0;
-        position: relative;
-        box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
-        font-family: var(--font-body);
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-        transform: rotate(-1deg); /* Sedikit miring */
-    }
-
-    .tape {
-        width: 100px;
-        height: 30px;
-        background: rgba(255, 255, 255, 0.4);
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        position: absolute;
-        top: -15px;
-        left: 50%;
-        transform: translateX(-50%) rotate(2deg);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(2px);
+        border-radius: var(--radius);
     }
 
     .quiz-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        border-bottom: 2px dashed var(--color-line);
-        padding-bottom: 0.75rem;
-        margin-bottom: 1rem;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 0.75rem;
     }
 
     .quiz-header h3 {
         margin: 0;
-        font-family: var(--font-handwriting);
-        color: var(--color-binder);
-        font-size: 1.5rem;
     }
 
     .progress {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--color-ink-muted);
-        background: rgba(139, 69, 19, 0.1);
-        padding: 0.2rem 0.5rem;
-        border-radius: 12px;
+        flex: none;
+        font: 500 0.8125rem var(--font-mono);
+        color: var(--color-ink-soft);
     }
 
     .question-text {
-        font-size: 1.1rem;
-        font-weight: 500;
-        margin-bottom: 1.5rem;
-        color: var(--color-ink-strong);
+        margin-bottom: 1rem;
+        font-size: 1.0625rem;
+        line-height: 1.6;
     }
 
     .options-list {
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 8px;
     }
 
     .option-btn {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1rem;
+        gap: 12px;
+        min-height: 48px;
+        padding: 10px 14px;
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-line);
-        border-radius: 8px;
-        text-align: left;
-        cursor: pointer;
-        transition: all 0.2s;
-        font-family: var(--font-body);
-        font-size: 0.95rem;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         color: var(--color-ink);
+        font: 400 0.9375rem/1.5 var(--font-body);
+        text-align: left;
+    }
+
+    .option-btn:disabled {
+        opacity: 1;
     }
 
     .option-btn:hover:not(:disabled) {
-        border-color: var(--color-binder);
-        background: var(--color-surface-soft);
+        border-color: var(--color-note-lines);
     }
 
     .option-btn.selected {
-        border-color: var(--color-callout-info-border);
-        background: var(--color-status-info-soft);
+        border-color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-ink);
     }
 
     .option-btn.correct {
-        border-color: var(--color-status-done-start);
+        border-color: var(--color-status-done);
+        box-shadow: none;
         background: var(--color-status-success-soft);
         color: var(--color-status-success-text);
     }
 
     .option-btn.wrong {
         border-color: var(--color-status-warning-border);
+        box-shadow: none;
         background: var(--color-status-warning-soft);
-        opacity: 0.7;
+        color: var(--color-status-warning-text);
     }
 
     .opt-letter {
-        font-weight: 700;
-        font-size: 0.85rem;
-        width: 24px;
-        height: 24px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(139, 69, 19, 0.08);
-        border-radius: 50%;
-        flex-shrink: 0;
+        flex: none;
+        width: 1rem;
+        font: 700 0.875rem var(--font-display);
     }
 
     .opt-text {
@@ -296,101 +244,61 @@
     }
 
     .actions {
-        margin-top: 1.5rem;
         display: flex;
         justify-content: flex-end;
+        margin-top: 1rem;
     }
 
     .action-btn {
-        padding: 0.6rem 1.2rem;
-        border: none;
-        border-radius: 6px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.1s;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
+        font-size: 0.9375rem;
     }
 
-    .action-btn:active {
-        transform: scale(0.95);
-    }
-
-    .action-btn.submit {
-        background: var(--color-callout-info-border);
-        color: var(--color-text-on-accent);
-    }
-
-    .action-btn.submit:disabled {
-        background: var(--color-status-neutral-border);
-        cursor: not-allowed;
-    }
-
-    .action-btn.next {
-        background: var(--color-ink);
-        color: var(--color-text-on-accent);
-    }
-
-    .action-btn.restart {
-        background: var(--color-ink-soft);
-        color: var(--color-text-on-accent);
-        margin-top: 1rem;
+    .action-btn:hover:not(:disabled) {
+        background: var(--color-line);
     }
 
     .explanation {
-        margin-top: 1rem;
-        padding: 1rem;
-        background: var(--color-status-neutral-soft);
-        border-radius: 8px;
-        font-size: 0.9rem;
-        animation: fadeIn 0.3s ease;
+        margin-top: 0.75rem;
+        padding: 0.875rem 1rem;
+        border-radius: var(--radius);
+        background: var(--color-status-warning-soft);
+        color: var(--color-status-warning-text);
+        font-size: 0.9375rem;
     }
 
     .explanation.correct {
         background: var(--color-status-success-soft);
-        border: 1px solid var(--color-status-success-border);
+        color: var(--color-status-success-text);
     }
 
-    /* Result State */
+    .explanation p {
+        margin: 0.25rem 0 0;
+        line-height: 1.6;
+    }
+
     .result-card {
-        text-align: center;
-        padding: 1rem;
-    }
-
-    .score-circle {
-        width: 100px;
-        height: 100px;
-        border-radius: 50%;
-        background: var(--color-surface-elevated);
-        border: 4px solid var(--color-binder);
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        margin: 0 auto 1.5rem;
-        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
     }
 
-    .score-val {
-        font-size: 2.5rem;
-        font-weight: 700;
-        line-height: 1;
+    .score {
+        margin: 0;
+        line-height: 1.3;
+        color: var(--color-ink-muted);
+    }
+
+    .score b {
+        display: block;
+        font: 800 2.25rem/1.1 var(--font-display);
         color: var(--color-ink);
-    }
-
-    .score-label {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        color: var(--color-ink-soft);
-        margin-top: 0.2rem;
-    }
-
-    .feedback {
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        color: var(--color-ink-strong);
-    }
-
-    .result-stats {
-        color: var(--color-ink-soft);
     }
 </style>

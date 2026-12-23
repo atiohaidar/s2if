@@ -113,7 +113,7 @@
         <div data-section-id="pendahuluan">
             <NoteSection title="Pendahuluan: Analogi Counterfeiter vs Cop">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=0m3s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 0:03 Intro
                     </a>
@@ -132,11 +132,11 @@
                     Luis Serrano menjelaskan konsep GANs dengan analogi yang sangat intuitif:
                 </p>
 
-                <div class="dialogue-block" style="background: var(--color-surface-soft); border-left: 4px solid var(--color-binder); padding: 1rem; border-radius: 4px; margin: 1.5rem 0;">
+                <div class="dialogue-block" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius-sm); margin: 1.5rem 0;">
                     <p style="margin: 0 0 0.5rem 0; font-style: italic;">
                         <strong>Analogi:</strong> "GANs terdiri dari dua neural network yang saling bertarung. Satu disebut <strong>Generator</strong> dan yang lain <strong>Discriminator</strong>."
                     </p>
-                    <p style="margin: 0; font-weight: 500; color: var(--color-binder);">
+                    <p style="margin: 0; font-weight: 500; color: var(--color-ink);">
                         Generator = <strong>Pemalsu Lukisan (Counterfeiter)</strong> yang terus berusaha membuat lukisan palsu.<br>
                         Discriminator = <strong>Polisi (Cop)</strong> yang terus berusaha menangkap hasil pemalsuan.
                     </p>
@@ -159,7 +159,7 @@
         <div data-section-id="slanted-land">
             <NoteSection title="Slanted Land: Dunia 2×2 Piksel">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=2m9s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 2:09 Slanted Land
                     </a>
@@ -194,9 +194,9 @@
                     Sedangkan <strong>gambar noise</strong> (bukan wajah) memiliki pola piksel yang acak — tidak membentuk garis diagonal.
                 </p>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Skala Nilai Piksel</h4>
-                    <code style="font-size: 1.05rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: 4px; border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-binder);">
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Skala Nilai Piksel</h4>
+                    <code style="font-size: 1.05rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-ink);">
                         Putih = 0 &nbsp;|&nbsp; Hitam = 1
                     </code>
                     <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: var(--color-ink-muted);">
@@ -209,7 +209,7 @@
         <div data-section-id="discriminator">
             <NoteSection title="Membangun Discriminator: Mengenali Wajah dari Noise">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=4m3s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 4:03 Building Discriminator
                     </a>
@@ -236,9 +236,9 @@
                     nilai piksel kanan-atas dan kiri-bawah.
                 </p>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Skor Discriminator</h4>
-                    <code style="font-size: 1.05rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: 4px; border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-binder);">
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Skor Discriminator</h4>
+                    <code style="font-size: 1.05rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-ink);">
                         Skor = (+1)×KiriAtas + (−1)×KananAtas + (−1)×KiriBawah + (+1)×KananBawah − Bias
                     </code>
                     <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: var(--color-ink-muted);">
@@ -261,11 +261,11 @@
                     Sigmoid mengirimkan angka besar mendekati 1 dan angka kecil mendekati 0.
                 </p>
 
-                <div class="dialogue-block" style="background: var(--color-surface-soft); border-left: 4px solid var(--color-binder); padding: 1rem; border-radius: 4px; margin: 1.5rem 0;">
+                <div class="dialogue-block" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius-sm); margin: 1.5rem 0;">
                     <p style="margin: 0 0 0.5rem 0; font-style: italic;">
                         <strong>Contoh:</strong> "sigmoid(1) = 0.73 → Discriminator memberikan probabilitas 73% bahwa gambar ini adalah wajah."
                     </p>
-                    <p style="margin: 0; font-weight: 500; color: var(--color-binder);">
+                    <p style="margin: 0; font-weight: 500; color: var(--color-ink);">
                         Karena 73% > 50%, Discriminator menyimpulkan gambar tersebut adalah wajah. Dan memang benar!
                     </p>
                 </div>
@@ -283,7 +283,7 @@
         <div data-section-id="generator">
             <NoteSection title="Membangun Generator: Menciptakan Wajah dari Noise">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=6m50s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 6:50 Building Generator
                     </a>
@@ -309,25 +309,25 @@
                 <h3>Contoh Perhitungan</h3>
                 <p>Dengan input Z = 0.7:</p>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Perhitungan Generator (Z = 0.7)</h4>
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Perhitungan Generator (Z = 0.7)</h4>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; text-align: center;">
-                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                             <strong>Kiri-Atas</strong><br>
                             <small>Skor = (+1)×0.7 + 1 = 1.7</small><br>
                             <small>sigmoid(1.7) = <strong>0.85</strong></small>
                         </div>
-                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                             <strong>Kanan-Atas</strong><br>
                             <small>Skor = (−1)×0.7 − 1 = −1.7</small><br>
                             <small>sigmoid(−1.7) = <strong>0.15</strong></small>
                         </div>
-                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                             <strong>Kiri-Bawah</strong><br>
                             <small>Skor = (−1)×0.7 − 1 = −1.7</small><br>
                             <small>sigmoid(−1.7) = <strong>0.15</strong></small>
                         </div>
-                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                        <div style="padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                             <strong>Kanan-Bawah</strong><br>
                             <small>Skor = (+1)×0.7 + 1 = 1.7</small><br>
                             <small>sigmoid(1.7) = <strong>0.85</strong></small>
@@ -354,7 +354,7 @@
         <div data-section-id="error-functions">
             <NoteSection title="Error Functions: Logarithmic Loss (Log Loss)">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=9m22s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 9:22 Konsep Error Function
                     </a>
@@ -385,9 +385,9 @@
                     </li>
                 </ul>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Error Function Label = 1</h4>
-                    <code style="font-size: 1.1rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: 4px; border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-binder);">
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Error Function Label = 1</h4>
+                    <code style="font-size: 1.1rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-ink);">
                         Error = −ln(prediksi)
                     </code>
                     <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: var(--color-ink-muted);">
@@ -410,9 +410,9 @@
                     </li>
                 </ul>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Error Function Label = 0</h4>
-                    <code style="font-size: 1.1rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: 4px; border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-binder);">
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Error Function Label = 0</h4>
+                    <code style="font-size: 1.1rem; display: inline-block; padding: 0.5rem 1rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); margin-top: 0.5rem; color: var(--color-ink);">
                         Error = −ln(1 − prediksi)
                     </code>
                     <p style="margin: 0.75rem 0 0 0; font-size: 0.85rem; color: var(--color-ink-muted);">
@@ -431,7 +431,7 @@
         <div data-section-id="training-process">
             <NoteSection title="Backpropagation & Training: Melatih Kedua Network">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=12m29s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 12:29 Backpropagation
                     </a>
@@ -460,34 +460,34 @@
 
                 <h3>Error Function yang Tepat untuk Setiap Network</h3>
 
-                <div class="dialogue-block" style="background: var(--color-surface-soft); border-left: 4px solid var(--color-binder); padding: 1rem; border-radius: 4px; margin: 1.5rem 0;">
+                <div class="dialogue-block" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius-sm); margin: 1.5rem 0;">
                     <p style="margin: 0 0 0.5rem 0; font-style: italic;">
                         <strong>Q:</strong> "Apa yang diinginkan Discriminator saat melihat gambar dari Generator?"
                     </p>
-                    <p style="margin: 0; font-weight: 500; color: var(--color-binder);">
+                    <p style="margin: 0; font-weight: 500; color: var(--color-ink);">
                         <strong>A:</strong> "Discriminator ingin mengatakan bahwa gambar itu PALSU (output = 0). Maka error function Discriminator: <code>−ln(1 − D(G(z)))</code>"
                     </p>
                 </div>
 
-                <div class="dialogue-block" style="background: var(--color-surface-soft); border-left: 4px solid var(--color-binder); padding: 1rem; border-radius: 4px; margin: 1.5rem 0;">
+                <div class="dialogue-block" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius-sm); margin: 1.5rem 0;">
                     <p style="margin: 0 0 0.5rem 0; font-style: italic;">
                         <strong>Q:</strong> "Apa impian terbesar Generator?"
                     </p>
-                    <p style="margin: 0; font-weight: 500; color: var(--color-binder);">
+                    <p style="margin: 0; font-weight: 500; color: var(--color-ink);">
                         <strong>A:</strong> "Generator bermimpi gambar palsunya dianggap ASLI oleh Discriminator (output = 1). Maka error function Generator: <code>−ln(D(G(z)))</code>"
                     </p>
                 </div>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Dua Error Function yang Saling Berlawanan</h4>
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Dua Error Function yang Saling Berlawanan</h4>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
-                        <div style="padding: 0.75rem; background: var(--color-status-info-soft); border: 1px solid var(--color-callout-info-border); border-radius: 6px;">
-                            <strong style="color: var(--color-binder);">Generator Error</strong><br>
+                        <div style="padding: 0.75rem; background: var(--color-status-info-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
+                            <strong style="color: var(--color-ink);">Generator Error</strong><br>
                             <code>−ln(D(G(z)))</code><br>
                             <small>Ingin output = 1</small>
                         </div>
-                        <div style="padding: 0.75rem; background: var(--color-status-warning-soft); border: 1px solid var(--color-status-warning-border); border-radius: 6px;">
-                            <strong style="color: var(--color-binder);">Discriminator Error</strong><br>
+                        <div style="padding: 0.75rem; background: var(--color-status-warning-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
+                            <strong style="color: var(--color-ink);">Discriminator Error</strong><br>
                             <code>−ln(1 − D(G(z)))</code><br>
                             <small>Ingin output = 0</small>
                         </div>
@@ -514,7 +514,7 @@
         <div data-section-id="hasil-dan-kode">
             <NoteSection title="Hasil Training & Implementasi Python">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=16m53s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 16:53 Training Results
                     </a>
@@ -566,15 +566,15 @@
                     Ini membuktikan bahwa sepasang GAN sederhana (hanya satu layer!) sudah cukup mampu menghasilkan wajah realistis di dunia 2×2 piksel.
                 </Callout>
 
-                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
-                    <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Perilaku Error Function Selama Training</h4>
+                <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; text-align: center;">
+                    <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Perilaku Error Function Selama Training</h4>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
-                        <div style="padding: 0.75rem; background: var(--color-status-success-soft); border: 1px solid var(--color-status-done-start); border-radius: 6px;">
+                        <div style="padding: 0.75rem; background: var(--color-status-success-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
                             <strong>Generator Error</strong><br>
                             <small>📉 Turun dan stabil</small><br>
                             <small style="color: var(--color-ink-muted);">Generator semakin mahir</small>
                         </div>
-                        <div style="padding: 0.75rem; background: var(--color-status-warning-soft); border: 1px solid var(--color-status-warning-border); border-radius: 6px;">
+                        <div style="padding: 0.75rem; background: var(--color-status-warning-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
                             <strong>Discriminator Error</strong><br>
                             <small>📈 Naik di akhir</small><br>
                             <small style="color: var(--color-ink-muted);">Generator berhasil mengelabui</small>
@@ -596,53 +596,8 @@
 
 <style>
     /* Video Timestamp Badges & Containers */
-    .section-meta-timestamps {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 1.25rem;
-        padding: 0.35rem 0.75rem;
-        background: var(--color-surface-soft);
-        border: 1px solid var(--color-line);
-        border-radius: 20px;
-        width: fit-content;
-    }
-
-    .meta-label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--color-ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-right: 0.25rem;
-    }
-
-    .timestamp-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        background: var(--color-status-info-soft);
-        border: 1px solid var(--color-callout-info-border);
-        color: var(--color-binder);
-        padding: 0.15rem 0.55rem;
-        border-radius: 9999px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-decoration: none !important;
-        transition: all 0.2s ease-in-out;
-        vertical-align: middle;
-    }
-
-    .timestamp-badge:hover {
-        background: var(--color-binder);
-        color: var(--color-surface) !important;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
     h3 .timestamp-badge {
         margin-left: 0.5rem;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
     }
 </style>

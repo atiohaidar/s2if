@@ -160,11 +160,11 @@ print(correlation_matrix)
     }
     th, td {
         padding: 0.75rem;
-        border: 1px solid var(--color-border, #e2e8f0);
+        border: 1px solid var(--color-line);
         text-align: left;
     }
     th {
-        background: color-mix(in oklab, var(--color-surface, #f8efdf) 90%, black);
+        background: color-mix(in oklab, var(--color-surface) 90%, var(--color-ink));
         font-weight: 700;
     }
 </style>

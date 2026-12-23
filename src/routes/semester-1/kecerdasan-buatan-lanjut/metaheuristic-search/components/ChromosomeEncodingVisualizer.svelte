@@ -52,7 +52,7 @@
 <div class="visual-card">
   <div class="visual-header">
     <div>
-      <h4>Visualisasi Representasi Kromosom</h4>
+      <h4>Representasi Kromosom</h4>
       <p>Lihat bagaimana satu solusi yang sama bisa ditulis dengan format kromosom yang berbeda.</p>
     </div>
     <span class="badge">Genotype -> Phenotype</span>
@@ -106,12 +106,11 @@
 
 <style>
   .visual-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+    background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 1.1rem;
     margin: 1rem 0 1.5rem;
-    box-shadow: var(--shadow-lg);
   }
 
   .visual-header {
@@ -151,7 +150,7 @@
 
   .tab-row button {
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 0.55rem 0.9rem;
     background: var(--color-surface);
     cursor: pointer;
@@ -174,15 +173,13 @@
   .panel {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 1rem;
   }
 
   .panel-label {
     display: inline-block;
     font-size: 0.76rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-ink-soft);
     margin-bottom: 0.35rem;
   }
@@ -196,9 +193,9 @@
   .helper-text {
     margin: 0 0 0.9rem;
     padding: 0.75rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--color-status-info-soft);
-    border: 1px solid var(--color-status-info-border);
+    border: 1px solid transparent;
     line-height: 1.55;
   }
 
@@ -209,7 +206,7 @@
   }
 
   .gene-box {
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
     padding: 0.7rem 0.55rem;
@@ -223,9 +220,9 @@
   }
 
   .gene-box strong {
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     font-size: 1.05rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .info-block + .info-block {
@@ -239,8 +236,8 @@
 
   .info-block.note {
     background: var(--color-callout-warning-start);
-    border: 1px solid var(--color-callout-warning-border);
-    border-radius: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     padding: 0.8rem;
   }
 

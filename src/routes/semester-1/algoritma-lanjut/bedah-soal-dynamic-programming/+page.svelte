@@ -238,13 +238,13 @@ def lcs_recursive(A, B, n, m):
                 </p>
                 <ul>
                     <li><strong>Untaian (Sequence):</strong> Anggap saja ini adalah barisan angka atau huruf yang dirangkai seperti kalung. Urutannya penting!
-                        <br><span style="color: var(--color-primary-light);">Contoh: [A, B, C, D]</span>
+                        <br><span style="color: var(--color-link);">Contoh: [A, B, C, D]</span>
                     </li>
                     <li><strong>Subsekuen (Subsequence):</strong> Ini adalah cara mengambil "beberapa" anggota dari untaian tadi, <strong>TAPI</strong> syaratnya urutan aslinya tidak boleh ditukar-tukar. Kita boleh melompati anggota, tapi tidak boleh putar balik.
                     </li>
                 </ul>
 
-                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                <div style="background: var(--color-surface-elevated); padding: 1rem; border-radius: var(--radius); margin-top: 1rem;">
                     <p><strong>Beda Subsekuen vs Substring:</strong></p>
                     <p>Misal untaiannya: <code>[S, E, K, U, E, N]</code></p>
                     <ul>
@@ -297,21 +297,20 @@ def lcs_recursive(A, B, n, m):
     }
 
     .example-box {
-        background: rgba(0, 0, 0, 0.2);
+        background: var(--color-surface-soft);
         padding: 1rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
         margin-top: 1rem;
-        border-left: 4px solid var(--color-primary);
     }
 
     .example-box pre {
         margin: 0.5rem 0;
-        color: var(--color-primary-light);
+        color: var(--color-link);
     }
 
     .explanation-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
         margin: 2rem 0;
     }
@@ -319,40 +318,40 @@ def lcs_recursive(A, B, n, m):
     .explanation-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
 
     .explanation-card h3 {
         margin-top: 0;
-        color: var(--color-primary);
+        color: var(--color-link);
         font-size: 1.1rem;
         margin-bottom: 0.75rem;
     }
 
     @media (max-width: 768px) {
         .explanation-grid, .code-comparison {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
     .code-comparison {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
         margin: 2rem 0;
     }
 
     .code-column h4 {
         margin-top: 0;
-        color: var(--color-ink-medium);
+        color: var(--color-ink-muted);
         font-size: 1rem;
         margin-bottom: 0.5rem;
     }
 
     .code-column p {
         font-size: 0.9rem;
-        color: var(--color-ink-low);
+        color: var(--color-ink-soft);
         margin-bottom: 1rem;
     }
 </style>

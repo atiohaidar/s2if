@@ -133,15 +133,15 @@
         <!-- Grid -->
         {#each Array(7) as _, i}
             {@const val = i * 10}
-            <line x1={sx(val)} y1={pad} x2={sx(val)} y2={chartH - pad} stroke="#e2e8f0" stroke-width="1" />
-            <line x1={pad} y1={sy(val)} x2={chartW - pad} y2={sy(val)} stroke="#e2e8f0" stroke-width="1" />
-            <text x={sx(val)} y={chartH - pad + 15} font-size="10" text-anchor="middle" fill="#94a3b8">{val}</text>
-            <text x={pad - 10} y={sy(val) + 4} font-size="10" text-anchor="end" fill="#94a3b8">{val}</text>
+            <line x1={sx(val)} y1={pad} x2={sx(val)} y2={chartH - pad} stroke="var(--color-line)" stroke-width="1" />
+            <line x1={pad} y1={sy(val)} x2={chartW - pad} y2={sy(val)} stroke="var(--color-line)" stroke-width="1" />
+            <text x={sx(val)} y={chartH - pad + 15} font-size="10" text-anchor="middle" fill="var(--color-ink-soft)">{val}</text>
+            <text x={pad - 10} y={sy(val) + 4} font-size="10" text-anchor="end" fill="var(--color-ink-soft)">{val}</text>
         {/each}
 
         <!-- Axes -->
-        <line x1={pad} y1={chartH - pad} x2={chartW - pad} y2={chartH - pad} stroke="#475569" stroke-width="2" />
-        <line x1={pad} y1={pad} x2={pad} y2={chartH - pad} stroke="#475569" stroke-width="2" />
+        <line x1={pad} y1={chartH - pad} x2={chartW - pad} y2={chartH - pad} stroke="var(--color-ink-muted)" stroke-width="2" />
+        <line x1={pad} y1={pad} x2={pad} y2={chartH - pad} stroke="var(--color-ink-muted)" stroke-width="2" />
 
         <!-- Points -->
         {#each data as p, i}
@@ -169,12 +169,11 @@
 
 <style>
     .viz-container {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
-        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     }
 
     .header {
@@ -185,20 +184,20 @@
     }
 
     .r-value {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         font-size: 1.5rem;
         font-weight: 700;
         padding: 0.5rem 1rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
     }
 
-    .positive { background: #dcfce7; color: #166534; }
-    .negative { background: #fee2e2; color: #991b1b; }
-    .neutral { background: #f1f5f9; color: #475569; }
+    .positive { background: var(--color-status-success-soft); color: var(--color-status-success-text); }
+    .negative { background: var(--color-status-warning-soft); color: var(--color-status-warning-text); }
+    .neutral { background: var(--color-surface-soft); color: var(--color-ink-muted); }
 
     .interpretation {
         font-weight: 600;
-        color: #64748b;
+        color: var(--color-ink-muted);
     }
 
     svg {
@@ -213,20 +212,20 @@
     }
 
     .point {
-        fill: #3b82f6;
-        stroke: white;
+        fill: var(--color-link);
+        stroke: var(--color-surface-elevated);
         stroke-width: 2;
         cursor: grab;
         transition: r 0.2s, fill 0.2s;
     }
 
     .point:hover {
-        fill: #2563eb;
+        fill: var(--color-link);
         r: 8;
     }
 
     .point.active {
-        fill: #1d4ed8;
+        fill: var(--color-link);
         cursor: grabbing;
     }
 
@@ -239,23 +238,24 @@
 
     button {
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-        background: white;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-line);
+        background: var(--color-surface-elevated);
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
         transition: all 0.2s;
+        color: var(--color-ink);
     }
 
     button:hover {
-        background: #f8fafc;
-        border-color: #94a3b8;
+        background: var(--color-line);
+        border-color: var(--color-note-lines);
     }
 
     .hint {
         font-size: 0.8rem;
-        color: #94a3b8;
+        color: var(--color-ink-soft);
         margin-top: 0.5rem;
         text-align: center;
     }

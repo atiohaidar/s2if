@@ -33,7 +33,7 @@
 
     let highlightedNodes: number[] = [];
     let highlightEdges: boolean = false;
-    let infoText = "Pilih salah satu tombol di bawah untuk melihat istilah atau simulasi traversal.";
+    let infoText = "Belum mulai";
     let inorderResult: number[] = [];
     let isPlaying = false;
 
@@ -42,7 +42,7 @@
         inorderResult = [];
         highlightEdges = false;
         isPlaying = false;
-        infoText = "Pilih salah satu tombol di bawah untuk melihat istilah atau simulasi traversal.";
+        infoText = "Belum mulai";
     }
 
     function showRoot() {
@@ -132,10 +132,10 @@
     </div>
 
     <div class="controls">
-        <button class="btn-info" on:click={showRoot}>Show Root</button>
-        <button class="btn-info" on:click={showLeaves}>Show Leaves</button>
-        <button class="btn-info" on:click={showParentChild}>Show Parent-Child</button>
-        <button class="btn-play" on:click={playInorder} disabled={isPlaying}>Play Inorder Traversal</button>
+        <button class="btn-info" on:click={showRoot}>Root</button>
+        <button class="btn-info" on:click={showLeaves}>Leaves</button>
+        <button class="btn-info" on:click={showParentChild}>Parent-Child</button>
+        <button class="btn-play" on:click={playInorder} disabled={isPlaying}>Inorder</button>
         <button class="btn-reset" on:click={reset}>Reset</button>
     </div>
 </div>
@@ -144,7 +144,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1rem 0;
         font-family: inherit;
@@ -156,7 +156,7 @@
     .info-panel {
         background: var(--color-surface);
         border: 1px dashed var(--color-link);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         padding: 1rem;
         width: 100%;
         margin-bottom: 1rem;
@@ -176,13 +176,13 @@
 
     .result-box {
         margin-top: 10px;
-        background: var(--color-callout-success-end);
+        background: var(--color-status-success-soft);
         color: var(--color-status-success-text);
         padding: 6px 16px;
-        border-radius: 20px;
+        border-radius: 999px;
         display: inline-block;
         font-size: 1.1rem;
-        border: 1px solid var(--color-status-success-border);
+        border: 1px solid transparent;
     }
 
     .visual-area {
@@ -248,19 +248,16 @@
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
         font-size: 0.85rem;
     }
     
-    button:active:not(:disabled) { transform: scale(0.95); }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-info { background: var(--color-link); }
-    .btn-play { background: var(--color-status-success-border); }
-    .btn-reset { background: var(--color-ink-muted); }
+    .btn-info { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-play { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-reset { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 </style>

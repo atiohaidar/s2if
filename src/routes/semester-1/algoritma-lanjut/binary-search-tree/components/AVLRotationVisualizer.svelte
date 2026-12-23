@@ -60,7 +60,7 @@
 
 <div class="viz-container">
   <div class="viz-header">
-    <h4>⚖️ Visualisasi Rotasi AVL Tree</h4>
+    <h4>Rotasi AVL Tree</h4>
     <div class="tabs">
       {#each ['LL', 'RR', 'LR', 'RL'] as m}
         <button class:active={mode === m} onclick={() => setMode(m as Mode)}>{m}</button>
@@ -111,7 +111,7 @@
                 font-size="10"
                 font-weight="700"
                 fill={Math.abs(step < 2 ? node.bf : node.bf2) > 1
-                  ? 'var(--color-status-danger)'
+                  ? 'var(--color-status-warning-border)'
                   : 'var(--color-ink-soft)'}
               >
                 BF: {step < 2 ? node.bf : node.bf2}
@@ -134,8 +134,7 @@
       </div>
       <p class="step-desc">
         {#if step === 0}
-          Penyisipan simpul baru membuat pohon miring ke satu sisi. Klik "Cek Saldo" untuk melihat faktor
-          keseimbangan.
+          Penyisipan simpul baru membuat pohon miring ke satu sisi.
         {:else if step === 1}
           Simpul {current.nodes[0].val} memiliki <strong>BF = {current.nodes[0].bf}</strong>. Karena > 1 atau
           &lt; -1, maka perlu <strong>{current.type}</strong>.
@@ -145,11 +144,11 @@
       </p>
       <div class="step-nav">
         {#if step === 0}
-          <button class="viz-btn primary" onclick={() => (step = 1)}>Cek Saldo (BF) →</button>
+          <button class="viz-btn primary" onclick={() => (step = 1)}>Cek Saldo (BF)</button>
         {:else if step === 1}
-          <button class="viz-btn primary" onclick={() => (step = 2)}>Lakukan Rotasi →</button>
+          <button class="viz-btn primary" onclick={() => (step = 2)}>Lakukan Rotasi</button>
         {:else}
-          <button class="viz-btn secondary" onclick={() => (step = 0)}>↺ Reset</button>
+          <button class="viz-btn secondary" onclick={() => (step = 0)}>Reset</button>
         {/if}
       </div>
     </div>
@@ -160,7 +159,7 @@
   .viz-container {
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin: 1.5rem 0;
   }
@@ -175,21 +174,21 @@
     gap: 0.25rem;
     background: var(--color-surface);
     padding: 0.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
   .tabs button {
     border: none;
     background: none;
     padding: 0.35rem 0.7rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-ink-soft);
   }
   .tabs button.active {
-    background: var(--color-link);
+    background: var(--color-binder);
     color: var(--color-text-on-accent);
   }
   .viz-body {
@@ -204,13 +203,13 @@
   }
   .tree-canvas {
     background: var(--color-surface);
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     padding: 0.5rem;
   }
   .step-panel {
     background: var(--color-surface);
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     padding: 1rem;
     display: flex;
@@ -231,18 +230,18 @@
   .viz-btn {
     border: none;
     padding: 0.5rem 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
     width: 100%;
     transition: 0.2s;
   }
   .viz-btn.primary {
-    background: var(--color-link);
-    color: var(--color-text-on-accent);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
   }
   .viz-btn.secondary {
-    background: var(--color-surface-soft);
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
   }
 </style>

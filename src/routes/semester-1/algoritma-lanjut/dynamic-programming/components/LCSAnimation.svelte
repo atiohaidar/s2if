@@ -54,7 +54,7 @@
     let currentDp = $state<number[][]>(Array.from({length: n + 1}, () => new Array(m + 1).fill(0)));
     let currentI = $state(-1);
     let currentJ = $state(-1);
-    let message = $state("Klik 'Next' untuk mulai mengisi tabel LCS.");
+    let message = $state("Belum mulai");
     let matchType = $state<"match"|"mismatch"|"init">("init");
     let isFinished = $state(false);
 
@@ -81,7 +81,7 @@
         currentDp = Array.from({length: n + 1}, () => new Array(m + 1).fill(0));
         currentI = -1;
         currentJ = -1;
-        message = "Klik 'Next' untuk mulai mengisi tabel LCS.";
+        message = "Belum mulai";
         matchType = "init";
         isFinished = false;
     }
@@ -149,7 +149,7 @@
 
     <div class="controls">
         <button class="btn-play" onclick={nextStep} disabled={isFinished}>Next</button>
-        <button class="btn-auto" onclick={autoPlay} disabled={isFinished}>Auto Play</button>
+        <button class="btn-auto" onclick={autoPlay} disabled={isFinished}>Auto</button>
         <button class="btn-reset" onclick={reset}>Reset</button>
     </div>
 </div>
@@ -158,7 +158,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
     }
@@ -172,13 +172,13 @@
         padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
     }
     .info-panel {
-        border: 1px dashed var(--color-line); border-radius: 6px;
+        border: 1px dashed var(--color-line); border-radius: var(--radius-sm);
         padding: 0.8rem 1rem; margin-bottom: 1rem; min-height: 48px;
         display: flex; align-items: center; background: var(--color-surface);
         transition: border-color 0.3s, background 0.3s;
     }
     .match-panel { border-color: var(--color-status-success-border); background: var(--color-status-success-soft); }
-    .miss-panel { border-color: var(--color-status-warning-border, #e2a73b); }
+    .miss-panel { border-color: var(--color-status-warning-border); }
     .info-panel p { margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--color-ink); }
 
     .table-area { overflow-x: auto; margin-bottom: 1rem; }
@@ -192,26 +192,23 @@
 
     .current { font-weight: bold; }
     .match-cell { background: var(--color-status-success-soft) !important; outline: 2px solid var(--color-status-success-border); }
-    .miss-cell { background: #fff3cd !important; outline: 2px solid #e2a73b; }
-    .source-diag { background: #d4edda !important; }
-    .source-up, .source-left { background: #fef3cd !important; }
+    .miss-cell { background: var(--color-callout-warning-start) !important; outline: 2px solid var(--color-status-wip); }
+    .source-diag { background: var(--color-status-success-soft) !important; }
+    .source-up, .source-left { background: var(--color-callout-warning-start) !important; }
 
     .legend { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--color-ink-muted); }
     .legend-item { display: flex; align-items: center; gap: 0.3rem; }
     .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
     .match-dot { background: var(--color-status-success-soft); border: 1px solid var(--color-status-success-border); }
-    .miss-dot { background: #fff3cd; border: 1px solid #e2a73b; }
-    .source-dot { background: #d4edda; border: 1px solid #28a745; }
+    .miss-dot { background: var(--color-callout-warning-start); border: 1px solid var(--color-status-wip); }
+    .source-dot { background: var(--color-status-success-soft); border: 1px solid var(--color-status-done); }
 
     .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     button {
-        padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;
-        font-weight: bold; color: white; transition: transform 0.1s, opacity 0.2s;
+        padding: 0.5rem 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer;
+        font-weight: 700; color: var(--color-text-on-accent); transition: transform 0.1s, opacity 0.2s;
     }
-    button:active:not(:disabled) { transform: scale(0.95); }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-play { background: var(--color-link); }
-    .btn-auto { background: var(--color-status-success-text, #38a169); }
-    .btn-reset { background: var(--color-ink-muted); }
+    .btn-play { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-auto { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-reset { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 </style>

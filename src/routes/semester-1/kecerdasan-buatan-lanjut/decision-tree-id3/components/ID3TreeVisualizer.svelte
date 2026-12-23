@@ -115,7 +115,7 @@
         padding: 1rem;
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
     }
 
     .controls {
@@ -128,18 +128,13 @@
 
     button {
         border: none;
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.5rem 0.9rem;
         font-size: 0.9rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
-        color: var(--color-text-on-accent);
-        background: var(--color-binder);
-    }
-
-    button:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
+        color: var(--color-ink);
+        background: var(--color-surface-muted);
     }
 
     .step-label {
@@ -168,7 +163,7 @@
     }
 
     .connectors line {
-        stroke: var(--color-line-dark);
+        stroke: var(--color-note-lines);
         stroke-width: 3;
         stroke-linecap: round;
         opacity: 0.95;
@@ -180,8 +175,6 @@
         text-align: center;
         color: var(--color-ink-soft);
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
     }
 
     .root-left { left: 140px; top: 198px; }
@@ -196,7 +189,7 @@
         position: absolute;
         width: 260px;
         border: 1px solid var(--color-line);
-        border-radius: 10px;
+        border-radius: var(--radius);
         padding: 0.65rem 0.75rem;
         text-align: center;
         background: var(--color-surface-soft);

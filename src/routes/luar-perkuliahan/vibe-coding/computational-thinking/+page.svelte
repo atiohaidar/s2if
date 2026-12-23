@@ -137,25 +137,18 @@
 </article>
 
 <style>
-  .note-article {
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
   .highlight-text {
     font-size: 1.05rem;
     color: var(--color-ink-strong);
     background: var(--color-surface-soft);
-    border-left: 4px solid var(--color-binder);
     padding: 0.85rem 1.15rem;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     margin: 1rem 0;
   }
 
   h3 {
     margin-top: 1.5rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1.15rem;
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.35rem;
@@ -180,10 +173,9 @@
   .pillar-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   }
 
   .pillar-card h3 {
@@ -197,8 +189,7 @@
   .analogy-box {
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-left: 3px solid var(--color-binder);
-    border-radius: 0 6px 6px 0;
+    border-radius: var(--radius);
     padding: 0.85rem 1rem;
     margin-top: 0.75rem;
   }
@@ -207,9 +198,7 @@
     display: block;
     font-weight: 700;
     font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-binder);
+    color: var(--color-ink);
     margin-bottom: 0.4rem;
   }
 

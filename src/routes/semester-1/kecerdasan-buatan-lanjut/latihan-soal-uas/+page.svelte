@@ -2,7 +2,6 @@
     import NoteSection from "$lib/components/NoteSection.svelte";
     import NoteHeader from "$lib/components/NoteHeader.svelte";
     import BackLink from "$lib/components/BackLink.svelte";
-    import Callout from "$lib/components/Callout.svelte";
     import MathBlock from "$lib/components/MathBlock.svelte";
     import { CheckCircle2, XCircle, Award, BookOpen, RefreshCw } from "lucide-svelte";
 
@@ -886,162 +885,124 @@
             Selamat datang di pusat latihan UAS Kecerdasan Buatan Lanjut. Kuis ini dirancang untuk menguji pemahaman komprehensif kamu terhadap semua detail dari 11 slide kuliah.
         </p>
         <p>Pilih mode belajarmu:</p>
-        <div class="mode-selector" style="display: flex; gap: 1rem; margin: 1rem 0;">
+        <div class="mode-selector" role="group" aria-label="Mode belajar">
             <button
                 class="mode-btn"
                 class:active={testMode === "study"}
+                aria-pressed={testMode === "study"}
                 onclick={() => changeMode("study")}
-                style="flex: 1; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--color-line); background: {testMode === 'study' ? 'var(--color-status-info-soft)' : 'var(--color-surface-soft)'}; color: {testMode === 'study' ? 'var(--color-binder)' : 'var(--color-ink)'}; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;"
             >
-                BookOpen Study Mode (Instant Feedback)
+                Study
+                <small>Instant feedback</small>
             </button>
             <button
                 class="mode-btn"
                 class:active={testMode === "exam"}
+                aria-pressed={testMode === "exam"}
                 onclick={() => changeMode("exam")}
-                style="flex: 1; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--color-line); background: {testMode === 'exam' ? 'var(--color-status-warning-soft)' : 'var(--color-surface-soft)'}; color: {testMode === 'exam' ? 'var(--color-status-warning-border)' : 'var(--color-ink)'}; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;"
             >
-                Award Exam Mode (Submit at the End)
+                Exam
+                <small>Submit at the end</small>
             </button>
         </div>
     </NoteSection>
 
-    <div class="quiz-layout" style="display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; margin-top: 1.5rem;">
-        <!-- Left Sidebar: Question Navigation -->
-        <aside class="q-sidebar" style="background: var(--color-surface-elevated); padding: 1rem; border-radius: 8px; border: 1px solid var(--color-line); max-height: 700px; overflow-y: auto;">
-            <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); border-bottom: 2px solid var(--color-line); padding-bottom: 0.5rem;">Daftar Soal</h4>
-            <div class="q-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+    <div class="quiz-layout">
+        <!-- Question list -->
+        <aside class="q-sidebar" aria-label="Daftar soal">
+            <div class="q-grid">
                 {#each questions as q, idx}
                     {@const isAnswered = userAnswers[q.id] !== undefined}
-                    {@const isCurrent = activeQuestionIndex === idx}
-                    {@const isCorrect = testMode === "study" && userAnswers[q.id] === q.correctIndex}
-                    {@const isWrong = testMode === "study" && isAnswered && userAnswers[q.id] !== q.correctIndex}
-                    {@const isExamCorrect = examSubmitted && userAnswers[q.id] === q.correctIndex}
-                    {@const isExamWrong = examSubmitted && isAnswered && userAnswers[q.id] !== q.correctIndex}
+                    {@const showsResult = isAnswered && (testMode === "study" || examSubmitted)}
+                    {@const isCorrect = userAnswers[q.id] === q.correctIndex}
                     <button
+                        class="q-number"
+                        class:current={activeQuestionIndex === idx}
+                        class:answered={isAnswered}
+                        class:correct={showsResult && isCorrect}
+                        class:wrong={showsResult && !isCorrect}
+                        aria-current={activeQuestionIndex === idx}
+                        aria-label="Soal {q.id}{showsResult ? (isCorrect ? ', benar' : ', salah') : ''}"
                         onclick={() => activeQuestionIndex = idx}
-                        style="aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--color-line); font-weight: bold; cursor: pointer; font-size: 0.85rem;
-                        background: {
-                            isCurrent ? 'var(--color-binder)' :
-                            (testMode === 'study' && isCorrect) || (testMode === 'exam' && isExamCorrect) ? 'var(--color-status-done-start)' :
-                            (testMode === 'study' && isWrong) || (testMode === 'exam' && isExamWrong) ? 'var(--color-status-error-start)' :
-                            isAnswered ? 'var(--color-surface-soft)' : 'var(--color-surface-elevated)'
-                        };
-                        color: {isCurrent || (testMode === 'study' && isAnswered) || examSubmitted ? '#fff' : 'var(--color-ink)'};"
                     >
                         {q.id}
                     </button>
                 {/each}
             </div>
-            
-            <div class="sidebar-footer" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-line);">
+
+            <div class="sidebar-footer">
                 {#if testMode === "exam"}
                     {#if !examSubmitted}
-                        <button
-                            onclick={submitExam}
-                            disabled={!isCompleted}
-                            style="width: 100%; padding: 0.75rem; border-radius: 6px; background: {isCompleted ? 'var(--color-status-done-start)' : 'var(--color-line)'}; color: #fff; border: none; font-weight: bold; cursor: {isCompleted ? 'pointer' : 'not-allowed'};"
-                        >
-                            Submit Exam
-                        </button>
-                        <p style="font-size: 0.75rem; color: var(--color-ink-muted); text-align: center; margin-top: 0.5rem;">
-                            {!isCompleted ? `Jawab semua soal (${Object.keys(userAnswers).length}/${questions.length}) untuk submit.` : "Semua soal telah dijawab!"}
-                        </p>
+                        <button class="action" onclick={submitExam} disabled={!isCompleted}>Submit</button>
+                        <p class="answered-count">{Object.keys(userAnswers).length}/{questions.length} dijawab</p>
                     {:else}
-                        <div style="text-align: center;">
-                            <div style="font-size: 2rem; font-weight: 800; color: var(--color-binder);">{score} / {questions.length}</div>
-                            <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem;">Skor Kamu ({(score/questions.length*100).toFixed(1)}%)</div>
-                            <button
-                                onclick={resetQuiz}
-                                style="width: 100%; padding: 0.5rem; border-radius: 6px; background: var(--color-surface-soft); border: 1px solid var(--color-line); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.25rem;"
-                            >
-                                Coba Lagi
-                            </button>
-                        </div>
+                        <p class="score">
+                            <b>{score}/{questions.length}</b>
+                            {(score/questions.length*100).toFixed(1)}% benar
+                        </p>
+                        <button class="action" onclick={resetQuiz}>Coba Lagi</button>
                     {/if}
                 {:else}
-                    <button
-                        onclick={resetQuiz}
-                        style="width: 100%; padding: 0.6rem; border-radius: 6px; background: var(--color-surface-soft); border: 1px solid var(--color-line); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.25rem; font-weight: bold;"
-                    >
-                        Reset Kuis
-                    </button>
+                    <button class="action" onclick={resetQuiz}>Reset</button>
                 {/if}
             </div>
         </aside>
 
-        <!-- Right Side: Active Question Display -->
-        <main class="question-container" style="background: var(--color-surface-elevated); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--color-line); display: flex; flex-direction: column; justify-content: space-between; min-height: 500px;">
-            <div>
-                <div class="q-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-line); padding-bottom: 0.75rem; margin-bottom: 1rem;">
-                    <span style="background: var(--color-surface-soft); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: var(--color-binder);">{q.topic}</span>
-                    <span style="font-size: 0.85rem; font-weight: bold; color: var(--color-ink-muted);">Soal {activeQuestionIndex + 1} dari {questions.length}</span>
-                </div>
-
-                <h3 style="margin-top: 0; line-height: 1.5; font-size: 1.15rem; color: var(--color-ink);">{q.question}</h3>
-
-                {#if q.latex}
-                    <div style="margin: 1rem 0; padding: 0.5rem; background: var(--color-surface-soft); border-radius: 6px;">
-                        <MathBlock latex={q.latex} />
-                    </div>
-                {/if}
-
-                <div class="options-list" style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
-                    {#each q.options as opt, optIdx}
-                        {@const isSelected = selectedOpt === optIdx}
-                        {@const isCorrect = q.correctIndex === optIdx}
-                        {@const isWrong = isSelected && !isCorrect}
-                        
-                        <button
-                            onclick={() => selectOption(q.id, optIdx)}
-                            style="text-align: left; padding: 1rem; border-radius: 8px; border: 1px solid var(--color-line); font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between;
-                            background: {
-                                isSelected && (testMode === 'study' || examSubmitted) ? 
-                                    (isCorrect ? 'var(--color-status-done-soft)' : 'var(--color-status-error-soft)') :
-                                    (testMode === 'study' || examSubmitted) && isCorrect ? 'var(--color-status-done-soft)' :
-                                    isSelected ? 'var(--color-surface-soft)' : 'var(--color-surface-elevated)'
-                            };
-                            border-color: {
-                                isSelected && (testMode === 'study' || examSubmitted) ? 
-                                    (isCorrect ? 'var(--color-status-done-start)' : 'var(--color-status-error-start)') :
-                                    (testMode === 'study' || examSubmitted) && isCorrect ? 'var(--color-status-done-start)' :
-                                    isSelected ? 'var(--color-binder)' : 'var(--color-line)'
-                            };"
-                        >
-                            <span>{opt}</span>
-                        </button>
-                    {/each}
-                </div>
+        <!-- Active question -->
+        <section class="question-container">
+            <div class="q-header">
+                <span>{q.topic}</span>
+                <span class="q-count" aria-label="Soal {activeQuestionIndex + 1} dari {questions.length}">{activeQuestionIndex + 1}/{questions.length}</span>
             </div>
 
-            <!-- Explanations / Feedback Footer -->
-            <div class="q-footer" style="margin-top: 2rem; border-top: 1px solid var(--color-line); padding-top: 1.5rem;">
-                {#if (testMode === "study" && showExpl[q.id]) || (testMode === "exam" && examSubmitted)}
-                    <Callout type={isCorrectAnswer ? "tip" : "danger"} title={isCorrectAnswer ? "Jawaban Benar! 🎉" : "Jawaban Kurang Tepat 💡"}>
-                        <p style="margin: 0; line-height: 1.6; font-size: 0.9rem;">
-                            <strong>Pembahasan:</strong> {q.explanation}
-                        </p>
-                    </Callout>
-                {/if}
+            <h3>{q.question}</h3>
 
-                <div class="navigation-buttons" style="display: flex; justify-content: space-between; margin-top: 1rem;">
+            {#if q.latex}
+                <MathBlock latex={q.latex} />
+            {/if}
+
+            <div class="options-list">
+                {#each q.options as opt, optIdx}
+                    {@const isSelected = selectedOpt === optIdx}
+                    {@const isCorrect = q.correctIndex === optIdx}
+                    {@const showsResult = testMode === "study" || examSubmitted}
+
                     <button
-                        onclick={() => activeQuestionIndex = Math.max(0, activeQuestionIndex - 1)}
-                        disabled={activeQuestionIndex === 0}
-                        style="padding: 0.5rem 1.25rem; border-radius: 6px; border: 1px solid var(--color-line); background: var(--color-surface-soft); cursor: {activeQuestionIndex === 0 ? 'not-allowed' : 'pointer'}; opacity: {activeQuestionIndex === 0 ? 0.5 : 1};"
+                        class="option"
+                        class:selected={isSelected}
+                        class:correct={showsResult && isCorrect}
+                        class:wrong={showsResult && isSelected && !isCorrect}
+                        onclick={() => selectOption(q.id, optIdx)}
                     >
-                        Sebelumnya
+                        {opt}
                     </button>
-                    <button
-                        onclick={() => activeQuestionIndex = Math.min(questions.length - 1, activeQuestionIndex + 1)}
-                        disabled={activeQuestionIndex === questions.length - 1}
-                        style="padding: 0.5rem 1.25rem; border-radius: 6px; border: 1px solid var(--color-line); background: var(--color-surface-soft); cursor: {activeQuestionIndex === questions.length - 1 ? 'not-allowed' : 'pointer'}; opacity: {activeQuestionIndex === questions.length - 1 ? 0.5 : 1};"
-                    >
-                        Berikutnya
-                    </button>
-                </div>
+                {/each}
             </div>
-        </main>
+
+            {#if (testMode === "study" && showExpl[q.id]) || (testMode === "exam" && examSubmitted)}
+                <div class="explanation" class:correct={isCorrectAnswer} role="status">
+                    <strong>{isCorrectAnswer ? "Benar" : "Kurang tepat"}</strong>
+                    <p>{q.explanation}</p>
+                </div>
+            {/if}
+
+            <div class="navigation-buttons">
+                <button
+                    class="action"
+                    onclick={() => activeQuestionIndex = Math.max(0, activeQuestionIndex - 1)}
+                    disabled={activeQuestionIndex === 0}
+                >
+                    Sebelumnya
+                </button>
+                <button
+                    class="action"
+                    onclick={() => activeQuestionIndex = Math.min(questions.length - 1, activeQuestionIndex + 1)}
+                    disabled={activeQuestionIndex === questions.length - 1}
+                >
+                    Berikutnya
+                </button>
+            </div>
+        </section>
     </div>
 
     <BackLink
@@ -1051,11 +1012,225 @@
 </article>
 
 <style>
-    .mode-btn {
-        transition: all 0.2s ease-in-out;
+    .mode-selector {
+        display: flex;
+        gap: 3px;
+        margin: 1rem 0;
+        padding: 3px;
+        border-radius: var(--radius);
+        background: var(--color-surface-muted);
     }
-    .mode-btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .mode-btn {
+        flex: 1;
+        min-height: 48px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--color-ink-muted);
+        font-size: 0.9375rem;
+    }
+
+    .mode-btn.active {
+        background: var(--color-surface);
+        color: var(--color-ink);
+        box-shadow: 0 0 0 1px var(--color-line);
+    }
+
+    .mode-btn small {
+        display: block;
+        font: 400 0.75rem var(--font-body);
+    }
+
+    .quiz-layout {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+        margin-top: 1.5rem;
+    }
+
+    .q-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+        max-height: 560px;
+        overflow-y: auto;
+        padding: 3px;
+    }
+
+    .q-number {
+        min-height: 40px;
+        padding: 0;
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        font: 500 0.8125rem var(--font-mono);
+    }
+
+    .q-number.answered {
+        background: var(--color-surface-muted);
+    }
+
+    .q-number.correct {
+        border-color: transparent;
+        background: var(--color-status-success-soft);
+        color: var(--color-status-success-text);
+    }
+
+    .q-number.wrong {
+        border-color: transparent;
+        background: var(--color-status-warning-soft);
+        color: var(--color-status-warning-text);
+    }
+
+    .q-number.current {
+        border-color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+
+    .sidebar-footer {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .answered-count {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--color-ink-soft);
+        text-align: center;
+    }
+
+    .score {
+        margin: 0;
+        color: var(--color-ink-muted);
+    }
+
+    .score b {
+        display: block;
+        font: 800 2rem/1.1 var(--font-display);
+        color: var(--color-ink);
+    }
+
+    .question-container {
+        min-width: 0;
+        padding: 1.25rem;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+    }
+
+    .q-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.8125rem;
+        color: var(--color-ink-soft);
+    }
+
+    .q-count {
+        font-family: var(--font-mono);
+    }
+
+    .question-container h3 {
+        margin: 0.5rem 0 1rem;
+        line-height: 1.5;
+    }
+
+    .options-list {
+        display: grid;
+        gap: 8px;
+    }
+
+    .option {
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background: var(--color-surface-elevated);
+        color: var(--color-ink);
+        font: 400 0.9375rem/1.5 var(--font-body);
+        text-align: left;
+    }
+
+    .option:hover {
+        border-color: var(--color-note-lines);
+    }
+
+    .option.selected {
+        border-color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+
+    .option.correct {
+        border-color: var(--color-status-done);
+        box-shadow: none;
+        background: var(--color-status-success-soft);
+        color: var(--color-status-success-text);
+    }
+
+    .option.wrong {
+        border-color: var(--color-status-warning-border);
+        box-shadow: none;
+        background: var(--color-status-warning-soft);
+        color: var(--color-status-warning-text);
+    }
+
+    .explanation {
+        margin-top: 12px;
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        background: var(--color-status-warning-soft);
+        color: var(--color-status-warning-text);
+    }
+
+    .explanation.correct {
+        background: var(--color-status-success-soft);
+        color: var(--color-status-success-text);
+    }
+
+    .explanation p {
+        margin: 4px 0 0;
+        line-height: 1.6;
+    }
+
+    .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .action {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
+        font-size: 0.9375rem;
+    }
+
+    .action:hover:not(:disabled) {
+        background: var(--color-line);
+    }
+
+    @media (max-width: 768px) {
+        .quiz-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .question-container {
+            order: -1;
+            padding: 1rem;
+        }
+
+        .q-grid {
+            grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+            max-height: none;
+        }
     }
 </style>

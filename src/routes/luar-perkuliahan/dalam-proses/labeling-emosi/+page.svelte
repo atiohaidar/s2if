@@ -709,14 +709,13 @@
      ============================ */
   .scenario-quote {
     background: var(--color-surface-elevated);
-    border-left: 4px solid var(--color-binder);
     padding: 1rem 1.5rem;
     margin: 1.25rem 0;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     font-style: italic;
     font-size: 1.1rem;
     color: var(--color-ink);
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
   }
 
   /* ============================
@@ -725,31 +724,31 @@
   .scenario-label {
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     font-size: 1.15rem;
   }
   .scenario-label--danger {
-    color: var(--color-status-warning-border);
+    color: var(--color-status-warning-text);
   }
   .scenario-label--success {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
 
   /* ============================
      PATHWAY CARDS
      ============================ */
   .pathway-card {
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin-bottom: 1.5rem;
   }
   .pathway-card--danger {
     background: var(--color-status-warning-soft);
-    border: 1px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
   }
   .pathway-card--success {
     background: var(--color-status-success-soft);
-    border: 1px solid var(--color-status-done-start);
+    border: 1px solid transparent;
   }
   .pathway-step {
     display: flex;
@@ -781,7 +780,7 @@
   .brain-card {
     flex: 1;
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     text-align: center;
   }
   .brain-card h4 {
@@ -802,11 +801,11 @@
   }
   .brain-card--amygdala {
     background: var(--color-status-warning-soft);
-    border: 2px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
   }
   .brain-card--prefrontal {
     background: var(--color-status-success-soft);
-    border: 2px solid var(--color-status-done-start);
+    border: 1px solid transparent;
   }
   .brain-vs {
     font-weight: 900;
@@ -833,7 +832,7 @@
   .qa-question,
   .qa-answer {
     padding: 0.75rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin-bottom: 0.35rem;
     line-height: 1.6;
   }
@@ -848,9 +847,9 @@
   }
   .qa-label {
     font-weight: 800;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     margin-right: 0.35rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   /* ============================
@@ -864,21 +863,21 @@
   }
   .fmri-card {
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     text-align: center;
   }
   .fmri-card h4 {
     margin-top: 0;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     font-size: 1.1rem;
   }
   .fmri-card--without {
     background: var(--color-status-warning-soft);
-    border: 1px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
   }
   .fmri-card--with {
     background: var(--color-status-success-soft);
-    border: 1px solid var(--color-status-done-start);
+    border: 1px solid transparent;
   }
   .fmri-metric {
     display: flex;
@@ -895,19 +894,19 @@
   }
   .metric-bar {
     height: 14px;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     flex: 1;
   }
   .metric-bar--high {
-    background: linear-gradient(90deg, #e57373 0%, #ef5350 100%);
+    background: var(--color-status-warning-border);
     max-width: 80%;
   }
   .metric-bar--low {
-    background: linear-gradient(90deg, #e0e0e0 0%, #bdbdbd 100%);
+    background: var(--color-surface-soft);
     max-width: 30%;
   }
   .metric-bar--high-good {
-    background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+    background: var(--color-status-done);
     max-width: 80%;
   }
   .metric-value {
@@ -932,9 +931,9 @@
   }
   .formula-row {
     padding: 0.85rem 1.25rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin-bottom: 0.5rem;
-    font-family: var(--font-mono, 'Courier New', monospace);
+    font-family: var(--font-mono);
     font-size: 0.9rem;
     display: flex;
     flex-wrap: wrap;
@@ -943,11 +942,9 @@
   }
   .formula-row--danger {
     background: var(--color-status-warning-soft);
-    border-left: 4px solid var(--color-status-warning-border);
   }
   .formula-row--success {
     background: var(--color-status-success-soft);
-    border-left: 4px solid var(--color-status-done-start);
   }
   .formula-label {
     font-weight: 700;
@@ -967,7 +964,7 @@
   .pathway-diagram {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.5rem;
     text-align: center;
   }
@@ -981,7 +978,7 @@
   }
   .diagram-node {
     padding: 0.5rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-weight: 600;
     font-size: 0.85rem;
     white-space: nowrap;
@@ -1009,7 +1006,7 @@
   .diagram-node--inhibit {
     background: var(--color-status-success-soft);
     border: 1px solid var(--color-status-done-start);
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
   .diagram-connector {
     font-size: 1.2rem;
@@ -1017,7 +1014,7 @@
     font-weight: 700;
   }
   .diagram-branch {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
     font-weight: 600;
     font-size: 0.85rem;
     padding: 0.25rem 0;
@@ -1034,19 +1031,19 @@
   }
   .loop-card {
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .loop-card h4 {
     margin-top: 0;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
   }
   .loop-card--negative {
     background: var(--color-status-warning-soft);
-    border: 1px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
   }
   .loop-card--positive {
     background: var(--color-status-success-soft);
-    border: 1px solid var(--color-status-done-start);
+    border: 1px solid transparent;
   }
   .loop-steps {
     display: flex;
@@ -1057,13 +1054,13 @@
   .loop-step {
     background: var(--color-surface);
     padding: 0.35rem 0.7rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 0.82rem;
     border: 1px solid var(--color-line);
   }
   .loop-step--highlight {
     font-weight: 700;
-    border: 2px solid var(--color-binder);
+    border: 1px solid var(--color-binder);
   }
   .loop-arrow {
     color: var(--color-ink-muted);
@@ -1082,11 +1079,11 @@
   }
   .analogy-card {
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
   .analogy-card h4 {
     margin-top: 0;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     font-size: 1.1rem;
   }
   .analogy-card p {
@@ -1096,11 +1093,11 @@
   }
   .analogy-card--without {
     background: var(--color-status-warning-soft);
-    border: 1px solid var(--color-status-warning-border);
+    border: 1px solid transparent;
   }
   .analogy-card--with {
     background: var(--color-status-success-soft);
-    border: 1px solid var(--color-status-done-start);
+    border: 1px solid transparent;
   }
 
   @media (max-width: 768px) {
@@ -1124,19 +1121,15 @@
     align-items: flex-start;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     transition:
       transform 0.2s,
       box-shadow 0.2s;
   }
-  .cheat-step:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  }
   .cheat-number {
     background: var(--color-binder);
-    color: var(--color-surface);
+    color: var(--color-text-on-accent);
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -1150,13 +1143,13 @@
   .cheat-content h4 {
     margin-top: 0;
     margin-bottom: 0.5rem;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     font-size: 1.1rem;
   }
   .cheat-content code {
     background: var(--color-surface-soft);
     padding: 0.15rem 0.4rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
     border: 1px solid var(--color-line);
   }
@@ -1173,7 +1166,7 @@
   .glossary-item {
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 1rem;
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -1187,8 +1180,8 @@
   }
   .glossary-term {
     font-weight: bold;
-    color: var(--color-binder);
-    font-family: var(--font-handwriting);
+    color: var(--color-ink);
+    font-family: var(--font-display);
     font-size: 1.1rem;
   }
   .glossary-definition {
@@ -1217,17 +1210,16 @@
     bottom: 130%;
     left: 50%;
     transform: translateX(-50%) scale(0.85);
-    background: #fff9c4;
-    color: #5d4037;
+    background: var(--color-callout-warning-start);
+    color: var(--color-ink);
     padding: 0.75rem 1rem;
-    border-radius: 12px;
-    border: 2px solid #fff176;
-    font-family: var(--font-handwriting);
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: normal;
     width: 260px;
     white-space: normal;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     opacity: 0;
     pointer-events: none;
     transition:
@@ -1249,7 +1241,7 @@
     transform: translateX(-50%);
     border-width: 8px 8px 0;
     border-style: solid;
-    border-color: #fff176 transparent;
+    border-color: var(--color-status-wip) transparent;
     opacity: 0;
     transition: opacity 0.2s;
     z-index: 100;
@@ -1265,12 +1257,12 @@
   .citation-tag {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--color-binder);
+    color: var(--color-ink);
     background: var(--color-surface-soft);
     padding: 0.15rem 0.35rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     margin-left: 0.25rem;
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     border: 1px solid var(--color-line);
     vertical-align: middle;
   }
@@ -1281,22 +1273,18 @@
     padding-top: 1.5rem;
   }
   .references-list h4 {
-    font-family: var(--font-handwriting);
-    font-size: 1.2rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
     margin-bottom: 1rem;
     color: var(--color-ink);
   }
   .reference-item {
     background: var(--color-surface-elevated);
-    border-left: 3px solid var(--color-binder);
     padding: 1rem 1.25rem;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     margin-bottom: 1rem;
     text-align: left;
     transition: transform 0.2s;
-  }
-  .reference-item:hover {
-    transform: translateX(4px);
   }
   .ref-meta {
     display: flex;
@@ -1307,7 +1295,7 @@
     margin-bottom: 0.25rem;
   }
   .ref-author {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
   .ref-journal {
     font-style: italic;
@@ -1339,7 +1327,7 @@
     gap: 1.25rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     align-items: flex-start;
     text-align: left;
@@ -1347,13 +1335,9 @@
       transform 0.2s,
       box-shadow 0.2s;
   }
-  .eq-step-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  }
   .eq-step-num {
     background: var(--color-status-done-start);
-    color: var(--color-surface);
+    color: var(--color-text-on-accent);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -1363,12 +1347,11 @@
     font-weight: 800;
     font-size: 0.95rem;
     flex-shrink: 0;
-    box-shadow: 0 2px 6px var(--color-status-success-soft);
   }
   .eq-step-content h4 {
     margin-top: 0;
     margin-bottom: 0.5rem;
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     font-size: 1.15rem;
     color: var(--color-ink);
     display: flex;
@@ -1379,10 +1362,10 @@
   .eq-time {
     font-size: 0.75rem;
     color: var(--color-ink-muted);
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     background: var(--color-surface-soft);
     padding: 0.15rem 0.4rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-line);
   }
   .eq-step-content p {

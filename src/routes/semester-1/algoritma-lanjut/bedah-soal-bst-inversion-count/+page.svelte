@@ -435,22 +435,21 @@ Total inversi = 5 ✓
     }
 
     .example-box {
-        background: rgba(0, 0, 0, 0.2);
+        background: var(--color-surface-soft);
         padding: 1rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
         margin-top: 1rem;
-        border-left: 4px solid var(--color-primary);
     }
 
     .example-box pre {
         margin: 0.5rem 0;
-        color: var(--color-primary-light);
+        color: var(--color-link);
         white-space: pre;
     }
 
     .explanation-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
         margin: 2rem 0;
     }
@@ -458,20 +457,20 @@ Total inversi = 5 ✓
     .explanation-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
 
     .explanation-card h3 {
         margin-top: 0;
-        color: var(--color-primary);
+        color: var(--color-link);
         font-size: 1.1rem;
         margin-bottom: 0.75rem;
     }
 
     @media (max-width: 768px) {
         .explanation-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 </style>

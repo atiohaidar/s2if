@@ -413,15 +413,14 @@
     display: flex;
     align-items: flex-start;
     gap: 0.85rem;
-    background: linear-gradient(135deg, var(--color-surface-elevated), var(--color-status-info-soft));
-    border-left: 4px solid var(--color-binder);
+    background: var(--color-status-info-soft);
     padding: 1.25rem 1.5rem;
-    border-radius: 0 12px 12px 0;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
   }
 
   .insight-box.primary {
-    background: linear-gradient(135deg, var(--color-status-success-soft), var(--color-surface-elevated));
+    background: var(--color-status-success-soft);
     border-left-color: var(--color-status-done-start);
   }
 
@@ -433,13 +432,13 @@
   }
 
   :global(.insight-icon) {
-    color: var(--color-binder);
+    color: var(--color-ink);
     flex-shrink: 0;
     margin-top: 2px;
   }
 
   .insight-box.primary :global(.insight-icon) {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
 
   /* =====================================================
@@ -453,7 +452,7 @@
   }
 
   .qa-block {
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--color-line);
   }
@@ -467,12 +466,10 @@
   .qa-label {
     font-size: 0.78rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
-  .closed-label { color: var(--color-status-error-start); }
-  .open-label { color: var(--color-status-done-start); }
+  .closed-label { color: var(--color-status-warning-text); }
+  .open-label { color: var(--color-status-success-text); }
 
   .qa-exchanges {
     padding: 1rem;
@@ -492,20 +489,20 @@
   .qa-bubble {
     max-width: 80%;
     padding: 0.5rem 0.85rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     line-height: 1.4;
   }
 
   .question-bubble {
     background: var(--color-binder);
-    color: #fff;
+    color: var(--color-text-on-accent);
     border-bottom-right-radius: 4px;
   }
 
   .open-q {
     background: var(--color-status-done-start);
-    color: #fff;
+    color: var(--color-text-on-accent);
   }
 
   .answer-bubble {
@@ -519,7 +516,7 @@
     text-align: center;
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--color-status-error-start);
+    color: var(--color-status-warning-text);
     padding: 0.5rem;
     margin-top: 0.25rem;
   }
@@ -528,7 +525,7 @@
     text-align: center;
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
     padding: 0.5rem;
     margin-top: 0.25rem;
   }
@@ -550,17 +547,12 @@
     align-items: center;
     gap: 0.5rem;
     padding: 1rem 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     min-width: 160px;
     flex: 1;
     text-align: center;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .funnel-step:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.06);
   }
 
   .funnel-icon {
@@ -600,20 +592,20 @@
   }
 
   .step-fakta { background: var(--color-surface-elevated); }
-  .step-fakta .funnel-icon { background: var(--color-status-info-soft); color: var(--color-binder); }
-  .step-fakta .funnel-label { color: var(--color-binder); }
+  .step-fakta .funnel-icon { background: var(--color-status-info-soft); color: var(--color-ink); }
+  .step-fakta .funnel-label { color: var(--color-ink); }
 
   .step-pengalaman { background: var(--color-surface-elevated); }
-  .step-pengalaman .funnel-icon { background: rgba(130, 80, 255, 0.1); color: #8250df; }
-  .step-pengalaman .funnel-label { color: #8250df; }
+  .step-pengalaman .funnel-icon { background: var(--color-plum-soft); color: var(--color-plum-text); }
+  .step-pengalaman .funnel-label { color: var(--color-plum-text); }
 
   .step-opini { background: var(--color-surface-elevated); }
-  .step-opini .funnel-icon { background: var(--color-status-warning-soft); color: var(--color-status-warning-border); }
-  .step-opini .funnel-label { color: var(--color-status-warning-border); }
+  .step-opini .funnel-icon { background: var(--color-status-warning-soft); color: var(--color-status-warning-text); }
+  .step-opini .funnel-label { color: var(--color-status-warning-text); }
 
   .step-cerita { background: var(--color-surface-elevated); }
-  .step-cerita .funnel-icon { background: var(--color-status-success-soft); color: var(--color-status-done-start); }
-  .step-cerita .funnel-label { color: var(--color-status-done-start); }
+  .step-cerita .funnel-icon { background: var(--color-status-success-soft); color: var(--color-status-success-text); }
+  .step-cerita .funnel-label { color: var(--color-status-success-text); }
 
   /* =====================================================
      HOOK GRID
@@ -632,21 +624,16 @@
     padding: 0.85rem 1rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     line-height: 1.4;
     color: var(--color-ink);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .hook-item:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-  }
-
   .hook-item-highlight {
     grid-column: 1 / -1;
-    background: linear-gradient(135deg, var(--color-status-success-soft), var(--color-surface-elevated));
+    background: var(--color-status-success-soft);
     border-color: var(--color-status-done-start);
     border-left-width: 3px;
     font-weight: 600;
@@ -665,7 +652,7 @@
     flex-direction: column;
     gap: 0.5rem;
     margin: 1.5rem 0;
-    border-left: 3px solid var(--color-line);
+    border-left: 2px solid var(--color-line);
     padding-left: 1.25rem;
   }
 
@@ -685,8 +672,7 @@
     font-weight: 500;
     padding: 0.5rem 0.85rem;
     background: var(--color-status-info-soft);
-    border-radius: 6px;
-    border-left: 3px solid var(--color-binder);
+    border-radius: var(--radius-sm);
     width: fit-content;
     max-width: 90%;
   }
@@ -708,14 +694,12 @@
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--color-ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     padding-left: 0.25rem;
   }
 
   .highlight-step {
     background: var(--color-surface-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0.75rem 1rem;
     margin-left: -1.25rem;
     padding-left: 1.25rem;
@@ -734,20 +718,15 @@
 
   .mode-card {
     padding: 1.5rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     text-align: center;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .mode-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.06);
-  }
-
   .mode-bad {
-    background: var(--color-status-danger-soft);
-    border-color: var(--color-status-error-start);
+    background: var(--color-status-warning-soft);
+    border-color: var(--color-status-warning-border);
   }
 
   .mode-good {
@@ -766,8 +745,8 @@
     font-weight: 700;
   }
 
-  .mode-bad h5 { color: var(--color-status-error-start); }
-  .mode-good h5 { color: var(--color-status-done-start); }
+  .mode-bad h5 { color: var(--color-status-warning-text); }
+  .mode-good h5 { color: var(--color-status-success-text); }
 
   .mode-flow {
     display: flex;
@@ -782,7 +761,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.2rem 0.5rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     color: var(--color-ink);
@@ -801,7 +780,7 @@
   .share-then-ask {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin: 1.25rem 0;
   }
@@ -809,8 +788,6 @@
   .sta-label {
     font-size: 0.75rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--color-ink-muted);
     margin-bottom: 0.75rem;
   }
@@ -822,17 +799,17 @@
   }
 
   .sta-person {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     flex-shrink: 0;
     margin-top: 2px;
   }
 
   .sta-person.you {
     background: var(--color-binder);
-    color: #fff;
+    color: var(--color-text-on-accent);
   }
 
   .sta-bubble {
@@ -841,7 +818,7 @@
     color: var(--color-ink);
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     padding: 0.75rem 1rem;
     flex: 1;
   }
@@ -850,9 +827,9 @@
      DON'T DO
   ===================================================== */
   .dont-do {
-    background: var(--color-status-danger-soft);
-    border: 1px solid var(--color-status-error-start);
-    border-radius: 10px;
+    background: var(--color-status-warning-soft);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin: 1.25rem 0;
   }
@@ -860,7 +837,7 @@
   .dont-label {
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--color-status-error-start);
+    color: var(--color-status-warning-text);
     margin-bottom: 0.75rem;
   }
 
@@ -876,7 +853,7 @@
     padding: 0.3rem 0.65rem;
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: var(--color-ink-muted);
   }
 
@@ -904,20 +881,15 @@
     align-items: center;
     gap: 1rem;
     padding: 0.9rem 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-elevated);
     width: 100%;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .formula-step:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-  }
-
   .step-cerita-final {
-    background: linear-gradient(135deg, var(--color-status-success-soft), var(--color-surface-elevated));
+    background: var(--color-status-success-soft);
     border-color: var(--color-status-done-start);
     border-left-width: 4px;
   }
@@ -935,7 +907,7 @@
     height: 28px;
     border-radius: 50%;
     background: var(--color-binder);
-    color: #fff;
+    color: var(--color-text-on-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -973,15 +945,15 @@
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    background: linear-gradient(135deg, var(--color-status-success-soft), var(--color-surface-elevated));
-    border: 1px solid var(--color-status-done-start);
-    border-radius: 12px;
+    background: var(--color-status-success-soft);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     padding: 1.5rem;
     margin: 1.5rem 0;
   }
 
   :global(.big-icon) {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -1002,7 +974,7 @@
     align-items: center;
     gap: 1rem;
     background: var(--color-surface-elevated);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 2rem;
     margin: 1.5rem 0;
     text-align: center;
@@ -1010,7 +982,7 @@
   }
 
   :global(.fq-icon) {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .final-quote blockquote {
@@ -1051,16 +1023,15 @@
     padding: 0.85rem 1.1rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.9rem;
     line-height: 1.55;
     color: var(--color-ink);
-    border-left: 4px solid var(--color-binder);
   }
 
   .key-points li::before {
     content: '→';
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -1070,9 +1041,8 @@
   ===================================================== */
   .quote-card {
     background: var(--color-surface-elevated);
-    border-left: 4px solid var(--color-binder);
     padding: 1rem 1.5rem;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     margin: 1.25rem 0;
     font-style: italic;
   }

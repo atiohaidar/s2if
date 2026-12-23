@@ -1,5 +1,6 @@
 <script lang="ts">
-    import { CALLOUT_ICONS, CALLOUT_TITLES } from "$lib/data/constants";
+    import { onMount } from "svelte";
+    import { CALLOUT_TITLES } from "$lib/data/constants";
     import ThemeIcon from "$lib/components/ThemeIcon.svelte";
 
     interface Props {
@@ -10,103 +11,130 @@
     }
 
     let { type = "tip", title, scrollX = false, children }: Props = $props();
+
+    // On a phone the body opens with a tap; on wider screens it is always there
+    let isPhone = $state(false);
+    let open = $state(false);
+    const heading = $derived(title ?? CALLOUT_TITLES[type]);
+
+    onMount(() => {
+        const phone = window.matchMedia("(max-width: 768px)");
+        const update = () => (isPhone = phone.matches);
+        update();
+        phone.addEventListener("change", update);
+        return () => phone.removeEventListener("change", update);
+    });
 </script>
 
-    <blockquote class="callout callout-{type}" class:scroll-x={scrollX}>
-    <span class="callout-icon">
-        <ThemeIcon name={CALLOUT_ICONS[type]} size={20} />
-    </span>
-    <div class="callout-content">
-        <strong class="callout-title">{title ?? CALLOUT_TITLES[type]}</strong>
-        {#if children}
-            <div class="callout-body">
-                {@render children()}
-            </div>
-        {/if}
-    </div>
+<blockquote class="callout callout-{type}" class:scroll-x={scrollX}>
+    {#if isPhone && children}
+        <button
+            type="button"
+            class="callout-title callout-toggle"
+            onclick={() => (open = !open)}
+            aria-expanded={open}
+        >
+            <span>{heading}</span>
+            <span class="chevron" class:open><ThemeIcon name="chevron-down" size={16} /></span>
+        </button>
+    {:else}
+        <strong class="callout-title">{heading}</strong>
+    {/if}
+    {#if children}
+        <div class="callout-body" class:open>
+            {@render children()}
+        </div>
+    {/if}
 </blockquote>
 
 <style>
     .callout {
-        display: flex;
-        gap: 0.75rem;
-        padding: 1rem 1.25rem;
-        margin: 1rem 0;
-        border-radius: 0 8px 8px 0;
-        border-left: 4px solid;
+        margin: 1.5rem 0;
+        padding: 1.125rem 1.375rem;
+        border-radius: 14px;
+        font-size: 1.0625rem;
         font-style: normal;
-    }
-
-    .callout-icon {
-        font-size: 1.25rem;
-        flex-shrink: 0;
-    }
-
-    .callout-content {
-        flex: 1;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .callout.scroll-x .callout-content {
-        overflow-x: auto;
-        overflow-y: hidden;
+        line-height: 1.65;
     }
 
     .callout-title {
         display: block;
-        margin-bottom: 0.25rem;
+        font: 800 1.0625rem/1.6 var(--font-display);
     }
 
-    .callout-body {
-        opacity: 0.9;
+    .callout-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 54px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        text-align: left;
     }
 
-    .callout-body :global(p) {
+    .chevron {
+        flex: none;
+        transition: transform 0.15s ease;
+    }
+
+    .chevron.open {
+        transform: rotate(180deg);
+    }
+
+    .callout.scroll-x .callout-body {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .callout-body > :global(p) {
         margin: 0.25rem 0;
     }
 
-    /* Tip - Yellow */
     .callout-tip {
-        background: linear-gradient(
-            135deg,
-            var(--color-callout-tip-start) 0%,
-            var(--color-callout-tip-end) 100%
-        );
-        border-color: var(--color-callout-tip-border);
+        background: var(--color-callout-tip-start);
         color: var(--color-callout-tip-text);
     }
 
-    /* Warning - Orange */
     .callout-warning {
-        background: linear-gradient(
-            135deg,
-            var(--color-callout-warning-start) 0%,
-            var(--color-callout-warning-end) 100%
-        );
-        border-color: var(--color-callout-warning-border);
+        background: var(--color-callout-warning-start);
         color: var(--color-callout-warning-text);
     }
 
-    /* Info - Blue */
     .callout-info {
-        background: linear-gradient(
-            135deg,
-            var(--color-callout-info-start) 0%,
-            var(--color-callout-info-end) 100%
-        );
-        border-color: var(--color-callout-info-border);
+        background: var(--color-callout-info-start);
         color: var(--color-callout-info-text);
     }
 
-    /* Danger - Red */
     .callout-danger {
-        background: linear-gradient(
-            135deg,
-            var(--color-callout-danger-start) 0%,
-            var(--color-callout-danger-end) 100%
-        );
-        border-color: var(--color-callout-danger-border);
+        background: var(--color-callout-danger-start);
         color: var(--color-callout-danger-text);
+    }
+
+    @media (max-width: 768px) {
+        .callout {
+            padding: 0 16px;
+            font-size: 1rem;
+        }
+
+        .callout-title {
+            padding: 14px 0;
+        }
+
+        .callout-toggle {
+            padding: 0;
+        }
+
+        .callout-body {
+            display: none;
+            padding-bottom: 14px;
+        }
+
+        .callout-body.open {
+            display: block;
+        }
     }
 </style>

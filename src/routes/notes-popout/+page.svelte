@@ -23,9 +23,8 @@
 
 <style>
   .popout-notes-container {
-    width: 100vw;
     height: 100vh;
-    background: var(--color-surface, #fffdf7);
+    background: var(--color-surface);
     overflow: hidden;
   }
 </style>

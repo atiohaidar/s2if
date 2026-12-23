@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { browser } from '$app/environment';
-  import { Play, RotateCcw, CheckCircle2, AlertCircle, Terminal, Sparkles } from 'lucide-svelte';
 
   import { EditorView, lineNumbers, highlightActiveLine, highlightActiveLineGutter, keymap } from '@codemirror/view';
   import { EditorState } from '@codemirror/state';
@@ -68,27 +67,26 @@
         EditorView.theme({
           '&': {
             fontSize: '13.5px',
-            fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)',
-            backgroundColor: '#ffffff',
-            color: '#2c3e50',
-            borderRadius: '6px 6px 0 0',
+            fontFamily: 'var(--font-mono)',
+            backgroundColor: 'var(--color-surface-elevated)',
+            color: 'var(--color-ink)',
             minHeight: '120px'
           },
           '.cm-content': {
             padding: '10px 0'
           },
           '.cm-gutters': {
-            backgroundColor: '#faf6ee',
-            color: '#8c786a',
-            borderRight: '1px solid #e8dcc8',
+            backgroundColor: 'var(--color-surface-elevated)',
+            color: 'var(--color-ink-soft)',
+            borderRight: '1px solid var(--color-line)',
             paddingRight: '8px'
           },
           '.cm-activeLine': {
-            backgroundColor: '#fbf8f0'
+            backgroundColor: 'transparent'
           },
           '.cm-activeLineGutter': {
-            backgroundColor: '#f3ece0',
-            color: '#3d2b1f'
+            backgroundColor: 'transparent',
+            color: 'var(--color-ink)'
           },
           '&.cm-focused': {
             outline: 'none'
@@ -215,10 +213,7 @@
 
   {#if challenge}
     <div class="challenge-box">
-      <div class="challenge-label">
-        <Sparkles size={14} />
-        <span>Coba Oprek Santai:</span>
-      </div>
+      <strong class="challenge-label">Coba</strong>
       <p>{challenge}</p>
     </div>
   {/if}
@@ -226,29 +221,23 @@
   <!-- Editor Container -->
   <div class="editor-wrapper">
     <div class="editor-toolbar">
-      <div class="file-tab">
-        <span class="dot"></span>
-        <span>snippet.js</span>
-      </div>
+      <span class="file-tab">snippet.js</span>
       <div class="toolbar-actions">
         <button
           type="button"
           class="btn-reset"
           onclick={resetCode}
-          title="Kembalikan kode awal"
         >
-          <RotateCcw size={13} />
-          <span>Reset</span>
+          Reset
         </button>
         <button
           type="button"
           class="btn-run"
           class:running={isRunning}
           onclick={runCode}
-          title="Jalankan kode (Ctrl+Enter)"
+          title="Ctrl+Enter"
         >
-          <Play size={13} fill="currentColor" />
-          <span>{isRunning ? 'Menjalankan...' : 'Jalankan Kode'}</span>
+          {isRunning ? 'Berjalan' : 'Jalankan Kode'}
         </button>
       </div>
     </div>
@@ -263,36 +252,26 @@
     <!-- Terminal Output -->
     <div class="terminal-panel">
       <div class="terminal-header">
-        <div class="terminal-title">
-          <Terminal size={14} />
-          <span>Terminal Output</span>
-        </div>
+        <span>Output</span>
         {#if hasRun}
           {#if isSuccess}
-            <span class="badge success">
-              <CheckCircle2 size={12} /> Sukses Dieksekusi
-            </span>
+            <span class="badge success">Sukses</span>
           {:else}
-            <span class="badge error">
-              <AlertCircle size={12} /> Ada Error
-            </span>
+            <span class="badge error">Error</span>
           {/if}
         {/if}
       </div>
 
       <div class="terminal-body">
         {#if !hasRun}
-          <div class="empty-terminal">
-            Tekan tombol <strong>"Jalankan Kode"</strong> (atau Ctrl+Enter) untuk melihat hasilnya di sini.
-          </div>
+          <div class="empty-terminal">Belum dijalankan</div>
         {:else if errorMessage}
           <div class="error-msg">
-            <span class="err-prefix">❌ Error:</span>
             <code>{errorMessage}</code>
           </div>
           {#if outputLogs.length > 0}
             <div class="partial-logs">
-              <span class="partial-label">Output sebelum error:</span>
+              <span class="partial-label">Sebelum error</span>
               {#each outputLogs as log}
                 <div class="log-line {log.type}">
                   <span class="prompt-symbol">&gt;</span>
@@ -303,7 +282,7 @@
           {/if}
         {:else if outputLogs.length === 0}
           <div class="empty-terminal success-empty">
-            Program berjalan sukses tanpa console.log.
+            Tidak ada output
           </div>
         {:else}
           <div class="log-entries">
@@ -324,10 +303,9 @@
   .playground-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     margin: 1.5rem 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
 
   .playground-header {
@@ -337,7 +315,7 @@
   .playground-header h4 {
     margin: 0 0 0.25rem 0;
     font-size: 1.15rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .playground-desc {
@@ -349,22 +327,16 @@
 
   .challenge-box {
     background: var(--color-surface-soft);
-    border-left: 3px solid #27ae60;
-    border-radius: 0 6px 6px 0;
+    border-radius: var(--radius);
     padding: 0.6rem 0.85rem;
     margin-bottom: 1rem;
     font-size: 0.9rem;
   }
 
   .challenge-label {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-weight: 700;
-    color: #27ae60;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    display: block;
+    font: 700 0.875rem var(--font-display);
+    color: var(--color-status-success-text);
     margin-bottom: 0.2rem;
   }
 
@@ -373,39 +345,31 @@
     color: var(--color-ink);
   }
 
-  /* Editor Wrapper (Light Mode) */
+  /* Editor */
   .editor-wrapper {
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--color-line, #e8dcc8);
-    background: #ffffff;
-    box-shadow: 0 2px 6px rgba(139, 69, 19, 0.05);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-elevated);
   }
 
   .editor-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--color-surface-soft, #faf7f0);
+    background: var(--color-surface-soft);
     padding: 0.45rem 0.85rem;
-    border-bottom: 1px solid var(--color-line, #e8dcc8);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .file-tab {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--color-ink-muted, #6d4c41);
-    font-family: var(--font-mono, monospace);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 600;
-  }
-
-  .file-tab .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #e67e22;
   }
 
   .toolbar-actions {
@@ -418,18 +382,18 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.35rem 0.65rem;
-    background: #ffffff;
-    color: var(--color-ink, #2c3e50);
-    border: 1px solid var(--color-line, #e8dcc8);
-    border-radius: 4px;
+    background: var(--color-surface-elevated);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
     font-size: 0.8rem;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .btn-reset:hover {
-    background: var(--color-surface-muted, #f5e6c8);
-    border-color: var(--color-binder, #8b4513);
+    background: var(--color-surface-soft);
+    border-color: var(--color-note-lines);
   }
 
   .btn-run {
@@ -437,20 +401,19 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.35rem 0.85rem;
-    background: #27ae60;
-    color: #ffffff;
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.15s ease;
   }
 
   .btn-run:hover:not(.running) {
-    background: #2ecc71;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(39, 174, 96, 0.25);
+    background: var(--color-line);
   }
 
   .btn-run.running {
@@ -461,23 +424,23 @@
   .editor-host {
     width: 100%;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--color-surface-elevated);
   }
 
   .fallback-pre {
     margin: 0;
     padding: 1rem;
-    background: #ffffff;
-    color: var(--color-ink, #2c3e50);
-    font-family: var(--font-mono, monospace);
+    background: var(--color-surface-elevated);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
     font-size: 0.85rem;
   }
 
-  /* Terminal Panel (Light Mode) */
+  /* Output */
   .terminal-panel {
-    background: #fbf9f5;
-    border-top: 1px solid var(--color-line, #e8dcc8);
-    font-family: var(--font-mono, monospace);
+    background: var(--color-surface-soft);
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-mono);
     font-size: 0.85rem;
   }
 
@@ -486,17 +449,11 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.4rem 0.85rem;
-    background: #f5efe4;
-    border-bottom: 1px solid var(--color-line, #e8dcc8);
-    color: var(--color-ink-muted, #6d4c41);
+    background: var(--color-surface-soft);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
     font-size: 0.78rem;
     font-weight: 600;
-  }
-
-  .terminal-title {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
   }
 
   .badge {
@@ -505,20 +462,18 @@
     gap: 0.3rem;
     padding: 0.15rem 0.5rem;
     border-radius: 9999px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
 
   .badge.success {
-    background: rgba(39, 174, 96, 0.12);
-    color: #1e8449;
-    border: 1px solid rgba(39, 174, 96, 0.25);
+    background: var(--color-status-success-soft);
+    color: var(--color-status-success-text);
   }
 
   .badge.error {
-    background: rgba(231, 76, 60, 0.12);
-    color: #c0392b;
-    border: 1px solid rgba(231, 76, 60, 0.25);
+    background: var(--color-status-warning-soft);
+    color: var(--color-status-warning-text);
   }
 
   .terminal-body {
@@ -526,17 +481,17 @@
     min-height: 50px;
     max-height: 220px;
     overflow-y: auto;
-    color: var(--color-ink-strong, #3d2b1f);
+    color: var(--color-ink-strong);
   }
 
   .empty-terminal {
-    color: var(--color-ink-muted, #8c786a);
+    color: var(--color-ink-muted);
     font-size: 0.82rem;
     font-style: italic;
   }
 
   .empty-terminal.success-empty {
-    color: #1e8449;
+    color: var(--color-status-success-text);
   }
 
   .log-entries {
@@ -553,7 +508,7 @@
   }
 
   .prompt-symbol {
-    color: #2980b9;
+    color: var(--color-callout-info-text);
     font-weight: 700;
     user-select: none;
   }
@@ -563,40 +518,34 @@
     white-space: pre-wrap;
     font-family: inherit;
     font-size: inherit;
-    color: var(--color-ink, #2c3e50);
+    color: var(--color-ink);
   }
 
   .error-msg {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    background: #fdf2f2;
-    border-left: 3px solid #e74c3c;
+    background: var(--color-status-warning-soft);
     padding: 0.5rem 0.75rem;
-    border-radius: 0 4px 4px 0;
-    color: #c0392b;
-  }
-
-  .err-prefix {
-    font-weight: 700;
-    font-size: 0.8rem;
+    border-radius: var(--radius);
+    color: var(--color-status-warning-text);
   }
 
   .error-msg code {
     white-space: pre-wrap;
     font-size: 0.82rem;
-    color: #c0392b;
+    color: var(--color-status-warning-text);
   }
 
   .partial-logs {
     margin-top: 0.5rem;
-    border-top: 1px dashed var(--color-line, #e8dcc8);
+    border-top: 1px dashed var(--color-line);
     padding-top: 0.5rem;
   }
 
   .partial-label {
     display: block;
-    color: var(--color-ink-muted, #6d4c41);
+    color: var(--color-ink-muted);
     font-size: 0.75rem;
     margin-bottom: 0.25rem;
   }

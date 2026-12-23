@@ -43,8 +43,10 @@
     let toggleButtonEl = $state<HTMLButtonElement | null>(null);
     let editorHostEl = $state<HTMLDivElement | null>(null);
     let importInputEl = $state<HTMLInputElement | null>(null);
+    let menuButtonEl = $state<HTMLButtonElement | null>(null);
     let editorView: EditorView | null = null;
     let isFullscreen = $state(false);
+    let menuOpen = $state(false);
     let popoutWindow: Window | null = null;
 
     function closePopoutOnUnload() {
@@ -212,7 +214,7 @@
             const saved = localStorage.getItem(key);
             notes = saved ?? "";
             lastSaved = null;
-            setFeedback("Catatan tersimpan lokal di browser ini.", "info");
+            setFeedback("");
             loadPreferences();
             
             // Explicitly sync editor if it exists
@@ -267,6 +269,7 @@
     $effect(() => {
         if (!isOpen) {
             isFullscreen = false;
+            menuOpen = false;
         }
     });
 
@@ -339,9 +342,9 @@
             isSaving = false;
             if (success) {
                 lastSaved = new Date();
-                setFeedback("Perubahan tersimpan otomatis.", "success");
+                setFeedback("");
             } else {
-                setFeedback("Memori browser penuh. Harap export & hapus catatan lama.", "error");
+                setFeedback("Memori browser penuh. Ekspor lalu hapus catatan lama.", "error");
             }
         }, 500);
     }
@@ -444,7 +447,7 @@
                 if (newVal !== notes) {
                     notes = newVal;
                     syncEditorContent(notes);
-                    setFeedback("Catatan disinkronkan dari tab lain.", "info");
+                    setFeedback("Diperbarui dari tab lain", "info");
                 }
             }
         }
@@ -490,7 +493,7 @@
 
             // DETECT POPUP BLOCKER
             if (!popoutWindow || popoutWindow.closed || typeof popoutWindow.closed === 'undefined') {
-                setFeedback("Browser memblokir jendela baru. Mohon izinkan pop-up untuk situs ini di URL bar ↗️", "error");
+                setFeedback("Browser memblokir jendela baru. Izinkan pop-up untuk situs ini, lalu coba lagi.", "error");
                 return;
             }
 
@@ -521,7 +524,7 @@
             lastSaved = null;
             typingStamps = [];
             typingMeterTick += 1;
-            setFeedback("Catatan halaman ini dihapus.", "info");
+            setFeedback("Catatan dihapus", "info");
             syncEditorContent("");
         }
     }
@@ -550,7 +553,7 @@
         link.click();
         link.remove();
         URL.revokeObjectURL(url);
-        setFeedback("Catatan berhasil diexport sebagai JSON.", "success");
+        setFeedback("Diekspor", "success");
     }
 
     function openImportDialog() {
@@ -581,10 +584,10 @@
                 lastSaved = new Date();
                 typingStamps = [];
                 typingMeterTick += 1;
-                setFeedback("Catatan berhasil diimport.", "success");
+                setFeedback("Diimpor", "success");
                 syncEditorContent(notes);
             } else {
-                setFeedback("Memori browser penuh. Harap hapus catatan lama dulu.", "error");
+                setFeedback("Memori browser penuh. Hapus catatan lama dulu.", "error");
             }
 
             if (
@@ -592,7 +595,7 @@
                 parsed.pagePath !== activePathname
             ) {
                 setFeedback(
-                    "Catatan diimport dari halaman lain, periksa kembali isinya.",
+                    "Diimpor dari halaman lain, periksa isinya",
                     "info",
                 );
             }
@@ -614,6 +617,28 @@
             window.removeEventListener('beforeunload', closePopoutOnUnload);
         }
     });
+
+    function closeMenuOutside(event: MouseEvent) {
+        const target = event.target as HTMLElement | null;
+        if (menuOpen && !target?.closest(".notes-more")) {
+            menuOpen = false;
+        }
+    }
+
+    function handleMenuKeydown(event: KeyboardEvent) {
+        if (event.key === "Escape" && menuOpen) {
+            // Only the menu closes, not the panel behind it
+            event.preventDefault();
+            event.stopPropagation();
+            menuOpen = false;
+            menuButtonEl?.focus();
+        }
+    }
+
+    function pickFromMenu(action: () => void) {
+        menuOpen = false;
+        action();
+    }
 
     function handleGlobalKeydown(event: KeyboardEvent) {
         if (!isOpen) return;
@@ -645,21 +670,20 @@
     }
 </script>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
+<svelte:window onkeydown={handleGlobalKeydown} onclick={closeMenuOutside} />
 
-<!-- Toggle Button (Right side) -->
+<!-- Button in the top strip -->
 {#if !overridePathname}
 <button
     bind:this={toggleButtonEl}
     class="notes-toggle"
     class:open={isOpen}
     onclick={togglePanel}
-    aria-label={isOpen ? "Tutup catatan" : "Buka catatan"}
     aria-expanded={isOpen}
     aria-controls={panelId}
-    title="Catatan Pribadi (Ctrl+.)"
+    title="Ctrl+."
 >
-    <ThemeIcon name={isOpen ? "close" : "note"} size={20} />
+    Catatan
 </button>
 {/if}
 
@@ -672,103 +696,97 @@
     class:is-resizing={isResizing}
     class:is-popout={!!overridePathname}
     style="--panel-width: {panelWidth}px;"
-    aria-label="Panel catatan pribadi"
+    aria-label="Catatan pribadi"
     aria-hidden={!isOpen}
+    inert={!isOpen}
 >
     {#if !isFullscreen && !overridePathname}
-        <!-- svelte-ignore a11y-no-noninteractive-element-interactions -->
-        <div 
-            class="resize-handle" 
-            onmousedown={startResize} 
-            role="separator" 
-            aria-orientation="vertical" 
-            aria-label="Geser untuk mengubah ukuran panel catatan">
+        <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+        <div
+            class="resize-handle"
+            onmousedown={startResize}
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Geser untuk mengubah lebar panel catatan">
         </div>
     {/if}
     <div class="notes-header">
-        <div class="notes-header-main">
-            <h3 id="notes-panel-title"><ThemeIcon name="note" size={18} /> Catatan Pribadi</h3>
-            <span class="page-indicator" title={activePathname}>
-                {activePathname.split("/").pop() || "Beranda"}
-            </span>
-        </div>
+        <h3 id="notes-panel-title">Catatan</h3>
 
-        <div class="notes-header-actions">
-            {#if !overridePathname}
-                <button
-                    class="icon-btn popout-btn"
-                    onclick={popoutNotes}
-                    title="Lepas catatan ke jendela baru (Dual-Monitor)"
-                >
-                    <ThemeIcon name="popout" size={16} />
-                </button>
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div class="notes-more" onkeydown={handleMenuKeydown}>
+            <button
+                bind:this={menuButtonEl}
+                class="icon-btn"
+                onclick={() => (menuOpen = !menuOpen)}
+                aria-label="Menu catatan"
+                aria-expanded={menuOpen}
+            >
+                <ThemeIcon name="more" size={18} />
+            </button>
+
+            {#if menuOpen}
+                <div class="notes-menu">
+                    <div class="mode-switch" role="group" aria-label="Mode editor">
+                        <button
+                            class:active={editorMode === "notes"}
+                            onclick={() => (editorMode = "notes")}
+                            aria-pressed={editorMode === "notes"}
+                            title="Ctrl+M"
+                        >
+                            Teks
+                        </button>
+                        <button
+                            class:active={editorMode === "code"}
+                            onclick={() => (editorMode = "code")}
+                            aria-pressed={editorMode === "code"}
+                            title="Ctrl+M"
+                        >
+                            Kode
+                        </button>
+                    </div>
+
+                    {#if editorMode === "code"}
+                        <label class="language-picker">
+                            <span>Bahasa</span>
+                            <select bind:value={codeLanguage}>
+                                <option value="javascript">JavaScript</option>
+                                <option value="typescript">TypeScript</option>
+                                <option value="python">Python</option>
+                                <option value="json">JSON</option>
+                            </select>
+                        </label>
+                    {/if}
+
+                    <button class="menu-item" onclick={() => pickFromMenu(toggleFullscreen)}>
+                        <span>{isFullscreen ? "Kecilkan" : "Layar penuh"}</span>
+                        <kbd>Alt+Z</kbd>
+                    </button>
+                    {#if !overridePathname}
+                        <button class="menu-item" onclick={() => pickFromMenu(popoutNotes)}>Jendela baru</button>
+                    {/if}
+                    <button class="menu-item" onclick={() => pickFromMenu(openImportDialog)}>Impor</button>
+                    <button class="menu-item" onclick={() => pickFromMenu(exportNotes)}>Ekspor</button>
+                    {#if notes.length > 0}
+                        <button class="menu-item danger" onclick={() => pickFromMenu(clearNotes)}>Hapus catatan</button>
+                    {/if}
+                </div>
             {/if}
-
-            <button
-                class="icon-btn mode-btn"
-                onclick={toggleEditorMode}
-                aria-pressed={editorMode === "code"}
-                title={editorMode === "notes" ? "Pindah ke mode kode (Ctrl+M)" : "Pindah ke mode catatan (Ctrl+M)"}
-            >
-                <ThemeIcon name={editorMode === "notes" ? "edit" : "topic-praktek"} size={16} />
-            </button>
-
-            <button
-                class="icon-btn fullscreen-btn"
-                onclick={toggleFullscreen}
-                aria-pressed={isFullscreen}
-                title={isFullscreen ? "Keluar fullscreen (Alt+Z)" : "Fullscreen (Alt+Z)"}
-            >
-                <ThemeIcon name={isFullscreen ? "minimize" : "maximize"} size={16} />
-            </button>
-
-            {#if !overridePathname}
-                <button
-                    class="icon-btn close-btn"
-                    onclick={closePanel}
-                    title="Tutup catatan"
-                >
-                    <ThemeIcon name="close" size={16} />
-                </button>
-            {/if}
-        </div>
-    </div>
-
-    <div class="notes-toolbar">
-        <div class="mode-switch" role="tablist" aria-label="Mode editor">
-            <button
-                class:active={editorMode === "notes"}
-                onclick={() => (editorMode = "notes")}
-                role="tab"
-                aria-selected={editorMode === "notes"}
-            >
-                Catatan
-            </button>
-            <button
-                class:active={editorMode === "code"}
-                onclick={() => (editorMode = "code")}
-                role="tab"
-                aria-selected={editorMode === "code"}
-            >
-                Kode
-            </button>
         </div>
 
-        {#if editorMode === "code"}
-            <label class="language-picker">
-                <span>Bahasa</span>
-                <select bind:value={codeLanguage} aria-label="Pilih bahasa kode">
-                    <option value="javascript">JavaScript</option>
-                    <option value="typescript">TypeScript</option>
-                    <option value="python">Python</option>
-                    <option value="json">JSON</option>
-                </select>
-            </label>
+        {#if !overridePathname}
+            <button class="icon-btn" onclick={closePanel} aria-label="Tutup catatan">
+                <ThemeIcon name="close" size={18} />
+            </button>
         {/if}
 
-        <span class="editor-hint">
-            Tab untuk indent, {isFullscreen ? "ESC untuk keluar fullscreen" : "Alt+Z untuk Fullscreen"}
-        </span>
+        <input
+            bind:this={importInputEl}
+            class="import-input"
+            type="file"
+            accept="application/json"
+            onchange={importNotes}
+        />
     </div>
 
     <div class="notes-body">
@@ -776,143 +794,100 @@
     </div>
 
     <div class="notes-footer">
-        <div class="notes-footer-main">
-            <div class="save-status" role="status" aria-live="polite">
-                {#if isSaving}
-                    <span class="saving"><ThemeIcon name="save" size={14} /> Menyimpan...</span>
-                {:else if lastSaved}
-                    <span class="saved"><ThemeIcon name="check" size={14} /> Tersimpan</span>
-                {:else if notes.length === 0}
-                    <span class="empty">Belum ada catatan</span>
-                {/if}
+        <p class="notes-status {feedback ? feedbackTone : ''}" role="status" aria-live="polite">
+            {#if isSaving}
+                Menyimpan
+            {:else if feedback}
+                {feedback}
+            {:else if lastSaved || notes.length > 0}
+                Tersimpan di browser ini
+            {:else}
+                Belum ada catatan
+            {/if}
+        </p>
+
+        {#if isFullscreen}
+            <div class="typing-meter {typingState}" role="group" aria-label="Ketikan per detik">
+                <span class="typing-track" aria-hidden="true">
+                    <span class="typing-fill" style={`--typing-fill:${typingFillWidth}%;`}></span>
+                </span>
+                <span class="typing-score">{typingRateLabel}</span>
             </div>
-
-            {#if isFullscreen}
-                <section class="writing-frenzy-line" class:calm={typingState === "calm"} class:warm={typingState === "warm"} class:active={typingState === "active"} class:overdrive={typingState === "overdrive"} aria-label="Ketikan per detik">
-                    <div class="writing-frenzy-track" aria-hidden="true">
-                        <span class="writing-frenzy-fill" style={`--typing-fill:${typingFillWidth}%;`}></span>
-                    </div>
-                    <span class="writing-frenzy-score">{typingRateLabel}</span>
-                </section>
-            {/if}
-        </div>
-
-        <div class="notes-actions">
-            <input
-                bind:this={importInputEl}
-                class="import-input"
-                type="file"
-                accept="application/json"
-                onchange={importNotes}
-            />
-            <button class="action-btn" onclick={openImportDialog} title="Import catatan JSON">
-                Import
-            </button>
-            <button class="action-btn" onclick={exportNotes} title="Export catatan JSON">
-                Export
-            </button>
-            {#if notes.length > 0}
-                <button
-                    class="clear-btn"
-                    onclick={clearNotes}
-                    title="Hapus catatan"
-                >
-                    <ThemeIcon name="trash" size={16} />
-                </button>
-            {/if}
-        </div>
+        {/if}
     </div>
-
-    <p class="notes-feedback {feedbackTone}" role="status" aria-live="polite">
-        {feedback}
-    </p>
 </aside>
 
-<!-- Backdrop for mobile -->
+<!-- Backdrop: behind the sheet on phones, behind the editor in full screen -->
 {#if isOpen}
     <button
         class="notes-backdrop"
         class:fullscreen={isFullscreen}
         onclick={togglePanel}
-        aria-label="Tutup panel catatan"
+        aria-label="Tutup catatan"
         tabindex="-1"
     ></button>
 {/if}
 
 <style>
-    /* Toggle Button - Right Side */
     .notes-toggle {
         position: fixed;
-        top: 1.5rem;
-        right: 0;
-        z-index: 101;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
-        border: none;
-        width: 48px;
-        height: 48px;
-        border-radius: 8px 0 0 8px;
-        font-size: 1.25rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.2);
+        top: 10px;
+        right: calc(var(--inset-right, 0px) + 20px);
+        z-index: 90;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        color: var(--color-ink);
+        font-size: 0.875rem;
+        transition: right 0.2s ease;
     }
 
     .notes-toggle:hover {
-        width: 56px;
-        background: var(--color-binder);
+        border-color: var(--color-note-lines);
     }
 
     .notes-toggle.open {
-        right: var(--notes-width, 320px);
-        background: var(--color-ink);
+        background: var(--color-surface-muted);
     }
 
-    .notes-toggle.fullscreen {
-        right: 1rem;
-        top: 1rem;
-        border-radius: 999px;
-        width: 42px;
-        height: 42px;
-        z-index: 201;
-    }
-
-    /* Notes Panel */
+    /* ===== Panel ===== */
     .notes-panel {
         position: fixed;
         top: 0;
         right: 0;
         bottom: 0;
-        width: var(--panel-width, 320px);
-        background: linear-gradient(
-            180deg,
-            var(--color-surface-alt) 0%,
-            var(--color-surface-muted) 100%
-        );
-        border-left: 3px solid var(--color-binder);
-        transform: translateX(100%);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 100;
+        box-sizing: border-box;
+        width: var(--panel-width, 320px);
         display: flex;
         flex-direction: column;
-        box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .notes-panel.is-popout {
-        position: static !important;
-        width: 100% !important;
-        max-width: none !important;
-        height: 100vh !important;
-        transform: none !important;
-        box-shadow: none !important;
-        border-left: none !important;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        border-left: 1px solid var(--color-line);
+        transform: translateX(100%);
+        transition: transform 0.2s ease;
     }
 
     .notes-panel.open {
-        transform: translateX(0);
+        transform: none;
+    }
+
+    .notes-panel.is-popout {
+        position: static;
+        width: 100%;
+        height: 100vh;
+        border-left: 0;
+    }
+
+    .notes-panel.fullscreen:not(.is-popout) {
+        inset: 0.75rem;
+        width: auto;
+        border: 1px solid var(--color-line);
+        border-radius: 20px;
+        box-shadow: var(--shadow-float);
+        z-index: 200;
     }
 
     .resize-handle {
@@ -922,257 +897,154 @@
         left: -4px;
         width: 8px;
         cursor: ew-resize;
-        z-index: 200;
-        background: transparent;
-        transition: background 0.2s ease;
+        z-index: 2;
     }
-    
+
     .resize-handle:hover,
     .notes-panel.is-resizing .resize-handle {
-        background: rgba(139, 69, 19, 0.4);
-    }
-
-    .notes-panel.fullscreen {
-        inset: 0.75rem;
-        width: auto;
-        max-width: none;
-        border-left: 3px solid var(--color-binder);
-        border-radius: 20px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-        z-index: 200;
-        bottom: env(safe-area-inset-bottom, 0.75rem);
-    }
-
-    .notes-panel.fullscreen .notes-body {
-        padding-bottom: 0.25rem;
-    }
-
-    .notes-panel.fullscreen .notes-footer {
-        margin-top: 0;
+        background: var(--color-line);
     }
 
     .notes-header {
-        padding: 1rem 1.25rem;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .notes-header-main {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
+        padding: 6px 8px 6px 16px;
     }
 
     .notes-header h3 {
+        flex: 1;
         margin: 0;
-        font-size: 1rem;
-        font-family: var(--font-handwriting);
-    }
-
-    .page-indicator {
-        font-size: 0.7rem;
-        background: rgba(255, 255, 255, 0.2);
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-        max-width: 100px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .notes-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        flex-wrap: wrap;
+        font-size: 1.0625rem;
     }
 
     .icon-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        background: rgba(255, 255, 255, 0.12);
-        color: var(--color-text-on-accent);
-        cursor: pointer;
-        transition: all 0.2s ease;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius);
+        background: none;
+        color: var(--color-ink);
     }
 
-    .icon-btn:hover,
-    .icon-btn:focus-visible {
-        background: rgba(255, 255, 255, 0.22);
-        transform: translateY(-1px);
+    .icon-btn:hover {
+        background: var(--color-surface-soft);
     }
 
-    .notes-toolbar {
+    /* ===== Menu ===== */
+    .notes-more {
+        position: relative;
+    }
+
+    .notes-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        z-index: 3;
+        box-sizing: border-box;
+        width: 220px;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        padding: 0.75rem 1rem;
-        border-bottom: 1px solid var(--color-line);
-        background: var(--color-surface-elevated);
+        flex-direction: column;
+        padding: 8px;
+        border: 1px solid var(--color-line);
+        border-radius: 12px;
+        background: var(--color-surface);
+        box-shadow: var(--shadow-float);
     }
 
     .mode-switch {
-        display: inline-flex;
-        gap: 0.35rem;
-        padding: 0.2rem;
-        background: var(--color-surface-soft);
-        border: 1px solid var(--color-line);
-        border-radius: 999px;
+        display: flex;
+        gap: 3px;
+        margin-bottom: 6px;
+        padding: 3px;
+        border-radius: 9px;
+        background: var(--color-surface-muted);
     }
 
     .mode-switch button {
-        border: none;
-        background: transparent;
+        flex: 1;
+        min-height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 7px;
+        background: none;
         color: var(--color-ink-muted);
-        border-radius: 999px;
-        padding: 0.4rem 0.8rem;
-        cursor: pointer;
-        font-size: 0.8rem;
-        transition: all 0.2s ease;
+        font-size: 0.8125rem;
     }
 
     .mode-switch button.active {
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
+        background: var(--color-surface);
+        color: var(--color-ink);
+        box-shadow: 0 0 0 1px var(--color-line);
     }
 
     .language-picker {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 0.45rem;
-        font-size: 0.75rem;
-        color: var(--color-ink-muted);
+        justify-content: space-between;
+        gap: 12px;
+        padding: 2px 8px 8px;
+        font-size: 0.875rem;
     }
 
     .language-picker select {
+        min-width: 0;
+        padding: 6px 8px;
         border: 1px solid var(--color-line);
         border-radius: 8px;
-        padding: 0.35rem 0.55rem;
         background: var(--color-surface-elevated);
-        color: var(--color-ink);
-        font: inherit;
+        font-size: 0.8125rem;
     }
 
-    .editor-hint {
-        font-size: 0.72rem;
+    .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 40px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--color-ink);
+        font-size: 0.875rem;
+        text-align: left;
+    }
+
+    .menu-item:hover {
+        background: var(--color-surface-soft);
+    }
+
+    .menu-item.danger {
+        color: var(--color-status-warning-text);
+    }
+
+    .menu-item kbd {
+        font: 0.75rem var(--font-mono);
         color: var(--color-ink-soft);
     }
 
+    .import-input {
+        display: none;
+    }
+
+    /* ===== Editor ===== */
     .notes-body {
         flex: 1;
-        padding: 0.75rem;
-        overflow: hidden;
         min-height: 0;
-    }
-
-    .writing-frenzy-line {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 0.7rem;
-        min-width: 0;
-        flex: 1;
-        transition: color 180ms ease, filter 180ms ease;
-    }
-
-    .writing-frenzy-track {
-        position: relative;
-        display: block;
-        align-items: center;
-        min-width: 0;
-        width: 100%;
-        min-width: 10rem;
-        height: 0.58rem;
-        border-radius: 999px;
         overflow: hidden;
-        background: linear-gradient(90deg, rgba(139, 69, 19, 0.18), rgba(255, 196, 112, 0.22));
-        box-shadow: inset 0 0 0 1px rgba(139, 69, 19, 0.08);
-    }
-
-    .writing-frenzy-track::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
-        height: 0.08rem;
-        border-radius: 999px;
-        transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.32);
-    }
-
-    .writing-frenzy-fill {
-        display: block;
-        position: relative;
-        z-index: 1;
-        height: 100%;
-        width: var(--typing-fill);
-        border-radius: 999px;
-        background: linear-gradient(90deg, rgba(196, 205, 214, 0.95), rgba(139, 69, 19, 0.5));
-        transition: width 180ms ease, background 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-    }
-
-    .writing-frenzy-line.calm .writing-frenzy-fill {
-        background: linear-gradient(90deg, rgba(196, 205, 214, 0.95), rgba(139, 69, 19, 0.42));
-    }
-
-    .writing-frenzy-line.warm .writing-frenzy-fill {
-        background: linear-gradient(90deg, rgba(255, 214, 145, 0.98), rgba(214, 122, 33, 0.98));
-    }
-
-    .writing-frenzy-line.active .writing-frenzy-fill {
-        background: linear-gradient(90deg, rgba(255, 196, 112, 0.98), rgba(255, 138, 61, 1));
-        box-shadow: 0 0 12px rgba(255, 138, 61, 0.24);
-    }
-
-    .writing-frenzy-line.overdrive .writing-frenzy-fill {
-        background: linear-gradient(90deg, rgba(255, 117, 89, 1), rgba(204, 51, 63, 1));
-        box-shadow: 0 0 16px rgba(204, 51, 63, 0.34);
-    }
-
-    .writing-frenzy-line .writing-frenzy-score {
-        min-width: 2.75rem;
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--color-binder);
-        text-align: right;
-    }
-
-    .writing-frenzy-line.calm .writing-frenzy-score {
-        color: #8b95a1;
-    }
-
-    .writing-frenzy-line.warm .writing-frenzy-score {
-        color: #b8751f;
-    }
-
-    .writing-frenzy-line.active .writing-frenzy-score {
-        color: #c36b1f;
-    }
-
-    .writing-frenzy-line.overdrive .writing-frenzy-score {
-        color: #c83c31;
+        padding: 0 12px;
     }
 
     .notes-editor {
+        box-sizing: border-box;
         width: 100%;
         height: 100%;
         min-height: 0;
         border: 1px solid var(--color-line);
-        border-radius: 14px;
+        border-radius: var(--radius);
         overflow: hidden;
         background: var(--color-surface-elevated);
     }
@@ -1180,7 +1052,7 @@
     .notes-editor :global(.cm-editor) {
         height: 100%;
         background: transparent;
-        color: var(--color-ink-strong);
+        color: var(--color-ink);
     }
 
     .notes-editor :global(.cm-scroller) {
@@ -1189,31 +1061,21 @@
     }
 
     .notes-editor :global(.cm-gutters) {
-        background: rgba(0, 0, 0, 0.02);
+        background: var(--color-surface-soft);
         border: none;
         color: var(--color-ink-soft);
     }
 
     .notes-editor :global(.cm-content) {
         min-height: 100%;
-        padding: 1rem 1rem 25vh;
-        caret-color: var(--color-ink-strong);
+        padding: 12px 14px 25vh;
+        caret-color: var(--color-ink);
     }
 
     .notes-editor[data-mode="notes"] :global(.cm-content) {
-        font-family: var(--font-handwriting);
-        font-size: 1.15rem;
-        line-height: 2rem;
-        padding-top: 1.15rem;
-        padding-bottom: 1.15rem;
-        background-image: repeating-linear-gradient(
-            transparent,
-            transparent calc(2rem - 2px),
-            var(--color-note-lines) calc(2rem - 2px),
-            var(--color-note-lines) 2rem
-        );
-        background-size: 100% 2rem;
-        background-position: 0 0.7rem;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     .notes-editor[data-mode="notes"] :global(.cm-gutters) {
@@ -1228,179 +1090,163 @@
 
     .notes-editor[data-mode="code"] :global(.cm-content) {
         font-family: var(--font-mono);
-        font-size: 0.9rem;
+        font-size: 0.875rem;
         line-height: 1.65rem;
-    }
-
-    .notes-editor[data-mode="code"] :global(.cm-gutters) {
-        background: var(--color-surface-soft);
     }
 
     .notes-editor :global(.cm-focused) {
         outline: none;
     }
 
-    .notes-editor :global(.cm-activeLine) {
-        background: rgba(139, 69, 19, 0.06);
+    .notes-editor:focus-within {
+        border-color: var(--color-ink);
+    }
+
+    .notes-editor :global(.cm-activeLine),
+    .notes-editor :global(.cm-activeLineGutter) {
+        background: var(--color-surface-soft);
     }
 
     .notes-editor :global(.cm-selectionBackground) {
-        background: rgba(52, 152, 219, 0.18) !important;
+        background: var(--color-status-info-soft) !important;
     }
 
     .notes-editor :global(.cm-cursor) {
-        border-left-color: var(--color-ink-strong);
+        border-left-color: var(--color-ink);
     }
 
-    .notes-editor :global(.cm-placeholder) {
-        color: var(--color-ink-soft);
-        font-style: italic;
-    }
-
+    /* ===== Status ===== */
     .notes-footer {
-        padding: 0.75rem 1rem;
-        border-top: 1px solid var(--color-line);
         display: flex;
-        justify-content: space-between;
-        gap: 0.75rem;
         align-items: center;
-        background: var(--color-surface-elevated);
+        gap: 16px;
+        min-height: 44px;
+        padding: 0 16px;
     }
 
-    .notes-footer-main {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.8rem;
-    }
-
-    .save-status {
-        font-size: 0.75rem;
-        white-space: nowrap;
-        flex: 0 0 auto;
-    }
-
-    .saving {
-        color: var(--color-status-wip-end);
-    }
-
-    .saved {
-        color: var(--color-status-done-start);
-    }
-
-    .empty {
+    .notes-status {
+        margin: 0;
+        font-size: 0.8125rem;
+        line-height: 1.4;
         color: var(--color-ink-soft);
     }
 
-    .clear-btn {
-        background: transparent;
-        border: 1px solid var(--color-callout-danger-border);
-        color: var(--color-callout-danger-border);
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 0.875rem;
-        transition: all 0.2s;
+    .notes-status.success {
+        color: var(--color-status-success-text);
     }
 
-    .notes-actions {
+    .notes-status.error {
+        color: var(--color-status-warning-text);
+    }
+
+    .typing-meter {
+        --meter: var(--color-note-lines);
+        flex: 1;
         display: flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: 12px;
+        min-width: 0;
     }
 
-    .import-input {
-        display: none;
+    .typing-meter.warm {
+        --meter: var(--color-status-done);
     }
 
-    .action-btn {
-        background: transparent;
-        border: 1px solid var(--color-binder);
-        color: var(--color-binder);
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 0.75rem;
-        padding: 0.25rem 0.45rem;
-        transition: all 0.2s;
+    .typing-meter.active {
+        --meter: var(--color-status-wip);
     }
 
-    .action-btn:hover {
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
+    .typing-meter.overdrive {
+        --meter: var(--color-status-important);
     }
 
-    .clear-btn:hover {
-        background: var(--color-callout-danger-border);
-        color: var(--color-text-on-accent);
+    .typing-track {
+        flex: 1;
+        height: 4px;
+        border-radius: 99px;
+        overflow: hidden;
+        background: var(--color-surface-muted);
     }
 
-    .notes-feedback {
-        margin: 0;
-        padding: 0.45rem 1rem 0.8rem;
-        font-size: 0.72rem;
-        border-top: 1px dashed var(--color-line);
+    .typing-fill {
+        display: block;
+        height: 100%;
+        width: var(--typing-fill);
+        background: var(--meter);
+        transition: width 180ms ease;
     }
 
-    .notes-feedback.info {
-        color: var(--color-ink-muted);
+    .typing-score {
+        font: 0.8125rem var(--font-mono);
+        color: var(--color-ink-soft);
+        white-space: nowrap;
     }
 
-    .notes-feedback.success {
-        color: var(--color-status-done-start);
-    }
-
-    .notes-feedback.error {
-        color: var(--color-status-important-start);
-    }
-
-    /* Backdrop */
     .notes-backdrop {
         display: none;
-        border: none;
-        cursor: pointer;
+        border: 0;
     }
 
     .notes-backdrop.fullscreen {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.55);
         z-index: 180;
+        background: rgba(28, 29, 27, 0.36);
     }
 
-    /* Mobile */
+    /* ===== Phone: a sheet from the bottom ===== */
     @media (max-width: 768px) {
-        .notes-panel {
+        .notes-toggle {
+            top: 6px;
+            right: 8px;
+            min-height: 44px;
+            padding: 0 12px;
+            border-color: transparent;
+            background: none;
+        }
+
+        .notes-panel:not(.is-popout, .fullscreen) {
+            top: auto;
+            left: 0;
             width: 100%;
-            max-width: 320px;
+            height: 85vh;
+            height: 85dvh;
+            padding-bottom: env(safe-area-inset-bottom);
+            border-left: 0;
+            border-radius: 20px 20px 0 0;
         }
 
-        .notes-toggle.open {
-            right: 280px;
+        .notes-panel.open:not(.is-popout) {
+            box-shadow: var(--shadow-float);
         }
 
-        .notes-panel.fullscreen {
+        .notes-panel:not(.is-popout, .open) {
+            transform: translateY(100%);
+        }
+
+        .notes-panel.fullscreen:not(.is-popout) {
             inset: 0;
+            border: 0;
             border-radius: 0;
+        }
+
+        .resize-handle,
+        .menu-item kbd {
+            display: none;
+        }
+
+        .mode-switch button,
+        .menu-item {
+            min-height: 44px;
         }
 
         .notes-backdrop {
             display: block;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
             z-index: 99;
-            border: none;
-        }
-
-        .notes-backdrop.fullscreen {
-            z-index: 180;
-        }
-
-        .notes-toolbar {
-            align-items: flex-start;
+            background: rgba(28, 29, 27, 0.36);
         }
     }
 </style>

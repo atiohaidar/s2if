@@ -91,12 +91,11 @@
 
 <style>
   .visual-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+    background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 1rem;
     margin: 1rem 0 1.5rem;
-    box-shadow: var(--shadow-lg);
   }
 
   .header-row {
@@ -124,7 +123,7 @@
 
   .toggle-row button {
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 0.5rem 0.85rem;
     background: var(--color-surface);
     cursor: pointer;
@@ -146,15 +145,13 @@
   .panel {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 1rem;
   }
 
   .label {
     display: inline-block;
     margin-bottom: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     font-size: 0.78rem;
     color: var(--color-ink-soft);
   }
@@ -167,18 +164,18 @@
   .helper-text {
     margin: 0 0 0.8rem;
     padding: 0.75rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--color-status-info-soft);
-    border: 1px solid var(--color-status-info-border);
+    border: 1px solid transparent;
     line-height: 1.55;
   }
 
   .individual {
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 0.75rem;
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
   }
 
   .individual.var-a {
@@ -230,11 +227,11 @@
   }
 
   .fill.good {
-    background: linear-gradient(90deg, #43a047, #81c784);
+    background: var(--color-status-done);
   }
 
   .fill.warning {
-    background: linear-gradient(90deg, #ef6c00, #ffb74d);
+    background: var(--color-status-wip);
   }
 
   .metric strong {
@@ -244,7 +241,7 @@
 
   .note-box {
     margin-top: 1rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
     padding: 0.85rem;

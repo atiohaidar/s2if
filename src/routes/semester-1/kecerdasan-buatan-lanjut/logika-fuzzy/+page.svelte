@@ -1006,8 +1006,8 @@
 
 <style>
     .fuzzy-article {
-        --fuzzy-surface: color-mix(in srgb, var(--color-surface-elevated) 78%, #ffffff 22%);
-        --fuzzy-border: color-mix(in srgb, var(--color-line) 72%, #6aa9ff 28%);
+        --fuzzy-surface: var(--color-surface-elevated);
+        --fuzzy-border: var(--color-line);
     }
 
     /* ── Grid containers ── */
@@ -1041,8 +1041,7 @@
     .ops-card {
         background: var(--fuzzy-surface);
         border: 1px solid var(--fuzzy-border);
-        border-radius: 16px;
-        box-shadow: 0 10px 24px rgba(38, 50, 56, 0.05);
+        border-radius: var(--radius);
     }
 
     .comparison-card,
@@ -1073,7 +1072,7 @@
         margin-top: 1.5rem;
         margin-bottom: 0.5rem;
         padding-bottom: 0.3rem;
-        border-bottom: 2px solid var(--fuzzy-border);
+        border-bottom: 1px solid var(--fuzzy-border);
         font-size: 1.15rem;
     }
 
@@ -1097,7 +1096,7 @@
     .axis,
     .grid-lines line,
     .flow-line {
-        stroke: var(--color-line-dark);
+        stroke: var(--color-note-lines);
         stroke-width: 2;
         fill: none;
     }
@@ -1115,20 +1114,20 @@
     }
 
     .curve.cold {
-        stroke: #3178c6;
+        stroke: var(--color-link);
     }
 
     .curve.warm {
-        stroke: #d98f1f;
+        stroke: var(--color-status-wip);
     }
 
     .curve.hot {
-        stroke: #d64545;
+        stroke: var(--color-status-warning-border);
     }
 
     .tri-curve {
         fill: none;
-        stroke: #2f855a;
+        stroke: var(--color-status-done);
         stroke-width: 6;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -1136,7 +1135,7 @@
 
     .trap-curve {
         fill: none;
-        stroke: #6366f1;
+        stroke: var(--color-link);
         stroke-width: 6;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -1144,20 +1143,20 @@
 
     .gauss-curve {
         fill: none;
-        stroke: #e27d60;
+        stroke: var(--color-status-warning-border);
         stroke-width: 6;
         stroke-linecap: round;
         stroke-linejoin: round;
     }
 
     .sigma-line {
-        stroke: #94a3b8;
+        stroke: var(--color-note-lines);
         stroke-width: 2;
         stroke-dasharray: 6 4;
     }
 
     .tri-guide {
-        stroke: #94a3b8;
+        stroke: var(--color-note-lines);
         stroke-width: 2;
         stroke-dasharray: 6 7;
     }
@@ -1176,11 +1175,11 @@
 
     .tri-point.a,
     .tri-point.c {
-        fill: #94a3b8;
+        fill: var(--color-ink-soft);
     }
 
     .tri-point.b {
-        fill: #2f855a;
+        fill: var(--color-status-done);
     }
 
     .tri-point.sample {
@@ -1188,30 +1187,30 @@
     }
 
     .point.sample-cold {
-        fill: #3178c6;
+        fill: var(--color-link);
         stroke: var(--color-surface-elevated);
         stroke-width: 2;
     }
 
     .point.sample-warm {
-        fill: #d98f1f;
+        fill: var(--color-status-wip);
         stroke: var(--color-surface-elevated);
         stroke-width: 2;
     }
 
     .tri-label {
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         font-size: 14px;
         font-weight: 700;
         fill: var(--color-ink-strong);
     }
 
     .tri-label.peak {
-        fill: #2f855a;
+        fill: var(--color-status-success-text);
     }
 
     .tri-label.sigma {
-        fill: #94a3b8;
+        fill: var(--color-ink-soft);
     }
 
     .tri-label.sample {
@@ -1230,7 +1229,7 @@
     .axis-title,
     .curve-label,
     .flow-node text {
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         fill: var(--color-ink-strong);
         font-size: 14px;
     }
@@ -1254,15 +1253,15 @@
     }
 
     .curve-label.cold {
-        fill: #3178c6;
+        fill: var(--color-callout-info-text);
     }
 
     .curve-label.warm {
-        fill: #d98f1f;
+        fill: var(--color-callout-warning-text);
     }
 
     .curve-label.hot {
-        fill: #d64545;
+        fill: var(--color-status-warning-text);
     }
 
     /* ── Membership bars ── */
@@ -1289,7 +1288,7 @@
     .membership-track {
         height: 14px;
         border-radius: 999px;
-        background: color-mix(in srgb, var(--color-surface-soft) 82%, #ffffff 18%);
+        background: var(--color-surface-soft);
         overflow: hidden;
         border: 1px solid var(--color-line);
     }
@@ -1300,15 +1299,15 @@
     }
 
     .membership-fill.dingin {
-        background: #3178c6;
+        background: var(--color-link);
     }
 
     .membership-fill.hangat {
-        background: #d98f1f;
+        background: var(--color-status-wip);
     }
 
     .membership-fill.panas {
-        background: #d64545;
+        background: var(--color-status-warning-border);
     }
 
     /* ── Phase grid ── */
@@ -1326,13 +1325,13 @@
 
     .flow-node rect {
         fill: var(--color-surface-elevated);
-        stroke: var(--color-line-dark);
+        stroke: var(--color-note-lines);
         stroke-width: 2;
     }
 
     .flow-node.accent rect {
-        fill: color-mix(in srgb, var(--color-highlight) 50%, #ffffff 50%);
-        stroke: #8da8ff;
+        fill: color-mix(in srgb, var(--color-highlight) 50%, var(--color-surface-elevated) 50%);
+        stroke: var(--color-link);
     }
 
     .flow-node text {
@@ -1349,10 +1348,9 @@
     }
 
     .rule-item {
-        background: color-mix(in srgb, var(--color-surface-soft) 82%, #ffffff 18%);
+        background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-left: 4px solid var(--color-binder);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 0.85rem 1rem;
         font-family: var(--font-mono);
         overflow-x: auto;
@@ -1362,7 +1360,7 @@
         font-size: 0.88rem;
         padding: 0.65rem 0.85rem;
         margin: 0.5rem 0;
-        border-radius: 8px;
+        border-radius: var(--radius);
     }
 
     /* ── Result panel ── */
@@ -1382,8 +1380,6 @@
 
     .result-label {
         font-size: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: var(--color-ink-soft);
     }
 
@@ -1399,9 +1395,8 @@
     .formula-card {
         background: var(--fuzzy-surface);
         border: 1px solid var(--fuzzy-border);
-        border-radius: 16px;
+        border-radius: var(--radius);
         padding: 1rem 1.1rem;
-        box-shadow: 0 10px 24px rgba(38, 50, 56, 0.05);
     }
 
     .formula-card h3 {
@@ -1416,11 +1411,11 @@
     /* ── Mamdani / Sugeno accent ── */
 
     .mamdani-card {
-        border-left: 4px solid #d98f1f;
+        border-left: 3px solid var(--color-status-wip);
     }
 
     .sugeno-card {
-        border-left: 4px solid #6366f1;
+        border-left: 3px solid var(--color-link);
     }
 
     /* ── References ── */
@@ -1445,17 +1440,16 @@
         align-items: start;
         background: var(--fuzzy-surface);
         border: 1px solid var(--fuzzy-border);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 0.75rem 1rem;
     }
 
     .layer-num {
         font-weight: 800;
         font-size: 0.78rem;
-        letter-spacing: 0.04em;
-        color: var(--color-binder);
+        color: var(--color-ink);
         background: color-mix(in srgb, var(--color-binder) 14%, transparent);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         display: flex;
         align-items: center;
         justify-content: center;

@@ -162,18 +162,15 @@
     .ds-card {
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         overflow: hidden;
-        box-shadow: var(--shadow-sm);
         transition: transform 0.2s, box-shadow 0.2s;
         display: flex;
         flex-direction: column;
     }
 
     .ds-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--color-link);
+        border-color: var(--color-note-lines);
     }
 
     .ds-card h3 {
@@ -206,7 +203,7 @@
         align-items: center;
         border-left: 3px solid var(--color-ink-muted);
         border-right: 3px solid var(--color-ink-muted);
-        border-bottom: 3px solid var(--color-ink-muted);
+        border-bottom: 1px solid var(--color-ink-muted);
         border-radius: 0 0 8px 8px;
         padding: 4px;
         width: 80px;
@@ -221,7 +218,7 @@
         text-align: center;
         font-weight: bold;
         margin-bottom: 4px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
     }
     
     .stack-item.top {
@@ -261,7 +258,7 @@
     .queue-box {
         display: flex;
         border-top: 3px solid var(--color-ink-muted);
-        border-bottom: 3px solid var(--color-ink-muted);
+        border-bottom: 1px solid var(--color-ink-muted);
         padding: 4px;
         gap: 4px;
     }
@@ -276,7 +273,7 @@
         align-items: center;
         justify-content: center;
         font-weight: bold;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
     }
 
     .queue-arrow {
@@ -311,7 +308,7 @@
     .ll-node {
         display: flex;
         border: 2px solid var(--color-status-wip);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         background: var(--color-surface-elevated);
     }
@@ -325,14 +322,14 @@
 
     .ll-ptr {
         padding: 6px;
-        background: rgba(0, 0, 0, 0.03);
+        background: var(--color-surface-soft);
         display: flex;
         align-items: center;
         justify-content: center;
     }
     
     .null-ptr {
-        color: var(--color-status-error);
+        color: var(--color-status-warning-text);
         font-weight: bold;
     }
 
@@ -363,7 +360,7 @@
         justify-content: center;
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         margin-right: 12px;
         font-weight: bold;
         color: var(--color-ink-muted);
@@ -372,8 +369,8 @@
     .bucket-val {
         padding: 4px 10px;
         background: var(--color-callout-info-end);
-        border: 1px solid var(--color-link);
-        border-radius: 4px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
         font-size: 0.85rem;
         font-weight: bold;
         color: var(--color-ink);
@@ -404,7 +401,7 @@
     
     .node.root {
         stroke: var(--color-accent);
-        fill: rgba(255, 99, 71, 0.1);
+        fill: var(--color-status-warning-soft);
     }
     
     .node.leaf {

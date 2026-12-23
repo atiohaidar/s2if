@@ -212,10 +212,10 @@
 
 <style>
     .viz-wrap {
-        border: 1px solid var(--color-border, #d6c9b7);
-        border-radius: 16px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1rem;
-        background: color-mix(in oklab, var(--color-surface, #f8efdf) 95%, white);
+        background: color-mix(in oklab, var(--color-surface) 95%, var(--color-surface-elevated));
     }
 
     .controls {
@@ -234,10 +234,10 @@
     }
 
     input {
-        border: 1px solid var(--color-border, #d6c9b7);
-        border-radius: 10px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 0.45rem 0.55rem;
-        background: #fffdf8;
+        background: var(--color-surface-elevated);
         color: inherit;
     }
 
@@ -250,16 +250,18 @@
 
     button {
         border: 0;
-        border-radius: 10px;
+        border-radius: var(--radius);
         padding: 0.45rem 0.75rem;
         cursor: pointer;
-        font-weight: 600;
-        background: #2f5a82;
-        color: #f7fafc;
+        font-weight: 700;
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
     }
 
     button.ghost {
-        background: #866953;
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-line);
+        color: var(--color-ink);
     }
 
     .stats {
@@ -274,31 +276,31 @@
 
     svg {
         width: 100%;
-        border-radius: 12px;
-        background: #fffdf9;
-        border: 1px solid #dbc8ad;
+        border-radius: var(--radius);
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-note-lines);
     }
 
     .axis {
-        stroke: #8e7a62;
+        stroke: var(--color-note-lines);
         stroke-width: 1.3;
     }
 
     .fit-line {
-        stroke: #b95b34;
+        stroke: var(--color-status-wip);
         stroke-width: 2.2;
     }
 
     .dot-true {
-        fill: #2f5a82;
+        fill: var(--color-link);
     }
 
     .dot-pred {
-        fill: #d7862f;
+        fill: var(--color-status-wip);
     }
 
     .res-line {
-        stroke: #a73e3e;
+        stroke: var(--color-status-warning-border);
         stroke-dasharray: 3 3;
     }
 
@@ -308,21 +310,21 @@
     }
 
     .zero-line {
-        stroke: #888;
+        stroke: var(--color-note-lines);
         stroke-dasharray: 4 4;
     }
 
     .res-stick {
-        stroke: #b45555;
+        stroke: var(--color-status-warning-border);
         stroke-width: 2;
     }
 
     .res-dot {
-        fill: #7f2f2f;
+        fill: var(--color-status-warning-border);
     }
 
     .loss-line {
-        stroke: #2f7a52;
+        stroke: var(--color-status-done);
         stroke-width: 2.2;
     }
 

@@ -522,15 +522,9 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
 </article>
 
 <style>
-  .note-article {
-    max-width: 840px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
   h3 {
     margin-top: 1.75rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1.15rem;
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.35rem;
@@ -559,8 +553,8 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
   code {
     background: var(--color-surface-soft);
     padding: 0.15rem 0.35rem;
-    border-radius: 4px;
-    font-family: var(--font-mono, monospace);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
     font-size: 0.88em;
     color: var(--color-ink-strong);
     border: 1px solid var(--color-line);
@@ -574,8 +568,7 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
     margin-bottom: 1.25rem;
     padding: 0.4rem 0.75rem;
     background: var(--color-surface-soft);
-    border-radius: 6px;
-    border-left: 3px solid var(--color-binder);
+    border-radius: var(--radius-sm);
   }
 
   .ref-hint a {
@@ -586,7 +579,7 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
   }
 
   .ref-hint a:hover {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   /* Reference Cards Grid */
@@ -604,33 +597,29 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
     padding: 0.85rem 1rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     text-decoration: none;
     color: inherit;
     transition: all 0.2s ease;
   }
 
   .ref-card:hover {
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
     background: var(--color-surface-soft);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
   }
 
   .ref-badge {
-    background: #04aa6d;
-    color: #ffffff;
-    font-size: 0.7rem;
+    background: var(--color-status-done);
+    color: var(--color-text-on-accent);
+    font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    border-radius: var(--radius-sm);
     flex-shrink: 0;
   }
 
   .ref-badge.mdn {
-    background: #1b1b1b;
+    background: var(--color-binder);
   }
 
   .ref-info {
@@ -658,7 +647,7 @@ console.log("Data yang Tersimpan:", responsePost.payloadDiterima);`}
   }
 
   .ref-card:hover :global(.ref-ext) {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   @media (max-width: 640px) {

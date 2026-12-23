@@ -111,7 +111,7 @@
         <div data-section-id="intro">
             <NoteSection title="Intro">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=0m0s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 0:00 Intro
                     </a>
@@ -127,7 +127,7 @@
         <div data-section-id="eliminasi-distraksi">
             <NoteSection title="Eliminasi Distraksi">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=1m31s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 1:31 Eliminasi Distraksi
                     </a>
@@ -149,7 +149,7 @@
         <div data-section-id="target-yang-jelas">
             <NoteSection title="Target yang Jelas">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=2m44s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 2:44 Target yang Jelas
                     </a>
@@ -171,7 +171,7 @@
         <div data-section-id="aturan-4-persen">
             <NoteSection title="Aturan 4% (State of Flow)">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=4m4s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 4:04 Aturan 4%
                     </a>
@@ -196,7 +196,7 @@
         <div data-section-id="stasiun-pengecasan">
             <NoteSection title="Stasiun Pengecasan (Charging Station)">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=7m16s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 7:16 Stasiun Pengecasan
                     </a>
@@ -223,7 +223,7 @@
         <div data-section-id="mindset-tanggung">
             <NoteSection title="Mindset 'Tanggung'">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=9m30s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 9:30 Mindset "Tanggung"
                     </a>
@@ -241,7 +241,7 @@
         <div data-section-id="tingkatkan-standar">
             <NoteSection title="Tingkatkan Standar">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=10m3s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 10:03 Tingkatkan Standar
                     </a>
@@ -256,7 +256,7 @@
         <div data-section-id="what-to-expect">
             <NoteSection title="Ekspektasi (What to Expect)">
                 <div class="section-meta-timestamps">
-                    <span class="meta-label">Materi Video:</span>
+                    <span class="meta-label">Video</span>
                     <a href="{videoBaseUrl}&t=10m33s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                         <Play size={12} /> 10:33 What to Expect
                     </a>
@@ -317,7 +317,7 @@
     .glossary-item {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1rem;
         display: grid;
         grid-template-columns: 220px 1fr;
@@ -331,8 +331,8 @@
     }
     .glossary-term {
         font-weight: bold;
-        color: var(--color-binder);
-        font-family: var(--font-handwriting);
+        color: var(--color-ink);
+        font-family: var(--font-display);
         font-size: 1.1rem;
     }
     .glossary-definition {
@@ -364,17 +364,16 @@
         bottom: 130%;
         left: 50%;
         transform: translateX(-50%) scale(0.85);
-        background: #fff9c4; /* soft pastel baby yellow */
-        color: #5d4037; /* warm cozy brown text for perfect readability */
+        background: var(--color-callout-warning-start); /* soft pastel baby yellow */
+        color: var(--color-ink); /* warm cozy brown text for perfect readability */
         padding: 0.75rem 1rem;
-        border-radius: 12px;
-        border: 2px solid #fff176;
-        font-family: var(--font-handwriting);
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        font-family: var(--font-display);
         font-size: 0.95rem;
         font-weight: normal;
         width: 260px;
         white-space: normal;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s, transform 0.2s;
@@ -397,7 +396,7 @@
         transform: translateX(-50%);
         border-width: 8px 8px 0;
         border-style: solid;
-        border-color: #fff176 transparent;
+        border-color: var(--color-status-wip) transparent;
         opacity: 0;
         transition: opacity 0.2s;
         z-index: 100;
@@ -409,53 +408,8 @@
     }
 
     /* Video Timestamp Badges & Containers */
-    .section-meta-timestamps {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 1.25rem;
-        padding: 0.35rem 0.75rem;
-        background: var(--color-surface-soft);
-        border: 1px solid var(--color-line);
-        border-radius: 20px;
-        width: fit-content;
-    }
-
-    .meta-label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--color-ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-right: 0.25rem;
-    }
-
-    .timestamp-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        background: var(--color-status-info-soft);
-        border: 1px solid var(--color-callout-info-border);
-        color: var(--color-binder);
-        padding: 0.15rem 0.55rem;
-        border-radius: 9999px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-decoration: none !important;
-        transition: all 0.2s ease-in-out;
-        vertical-align: middle;
-    }
-
-    .timestamp-badge:hover {
-        background: var(--color-binder);
-        color: var(--color-surface) !important;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
     h3 .timestamp-badge {
         margin-left: 0.5rem;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
     }
 </style>

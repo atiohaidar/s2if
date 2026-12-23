@@ -118,12 +118,11 @@
 
 <style>
   .visual-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+    background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 1rem;
     margin: 1rem 0 1.5rem;
-    box-shadow: var(--shadow-lg);
   }
 
   .header-row {
@@ -163,21 +162,16 @@
 
   button {
     border: none;
-    border-radius: 9px;
+    border-radius: var(--radius);
     padding: 0.52rem 0.95rem;
-    background: var(--color-binder);
-    color: var(--color-text-on-accent);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
     cursor: pointer;
     font-weight: 700;
   }
 
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
   button.ghost {
-    background: var(--color-surface-soft);
+    background: var(--color-surface-elevated);
     color: var(--color-ink);
     border: 1px solid var(--color-line);
   }
@@ -191,7 +185,7 @@
   .panel {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 1rem;
   }
 
@@ -223,15 +217,13 @@
     text-anchor: middle;
     font-weight: 800;
     fill: var(--color-ink-strong);
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
   }
 
   .label {
     display: inline-block;
     margin-bottom: 0.7rem;
     font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-ink-soft);
   }
 
@@ -244,9 +236,9 @@
   .helper-text {
     margin: 0 0 0.85rem;
     padding: 0.75rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--color-status-info-soft);
-    border: 1px solid var(--color-status-info-border);
+    border: 1px solid transparent;
     line-height: 1.55;
   }
 
@@ -254,20 +246,20 @@
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
     padding: 0.5rem 0.65rem;
   }
 
   .route-chip strong {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .stat-box {
     margin-top: 1rem;
-    border-radius: 12px;
-    border: 1px solid var(--color-status-success-border);
+    border-radius: var(--radius);
+    border: 1px solid transparent;
     background: var(--color-status-success-soft);
     padding: 0.8rem;
   }
@@ -285,7 +277,7 @@
 
   .note-box {
     margin-top: 1rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
     padding: 0.85rem;

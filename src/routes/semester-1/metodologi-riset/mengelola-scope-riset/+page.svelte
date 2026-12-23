@@ -403,7 +403,7 @@ Scope:
       {/if}
 
       {#if dtAnswer1 !== null}
-        <button class="dt-reset-btn" onclick={resetDecisionTree}> Reset Decision Tree </button>
+        <button class="dt-reset-btn" onclick={resetDecisionTree}>Ulangi</button>
       {/if}
     </div>
 
@@ -760,7 +760,7 @@ yang mereka do best"
   /* Comparison Grid */
   .comparison-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     margin: 2rem 0;
   }
@@ -769,18 +769,15 @@ yang mereka do best"
   .mindset-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
   }
 
   .mindset-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .badge-status-red,
@@ -810,11 +807,12 @@ yang mereka do best"
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-family: var(--font-mono);
     font-size: 0.85rem;
     line-height: 1.5;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--color-ink-strong);
     margin-bottom: 1.25rem;
   }
@@ -823,15 +821,9 @@ yang mereka do best"
   .scope-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
-  }
-
-  .scope-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
   }
 
   .scope-header {
@@ -871,15 +863,14 @@ yang mereka do best"
   .complexity-widget {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     margin: 2rem 0;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
   }
 
   .complexity-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     background: var(--color-surface-soft);
     border-bottom: 1px solid var(--color-line);
   }
@@ -889,8 +880,8 @@ yang mereka do best"
     border: none;
     background: transparent;
     cursor: pointer;
-    font-family: var(--font-body);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 0.9rem;
     display: flex;
     align-items: center;
@@ -902,12 +893,12 @@ yang mereka do best"
   }
 
   .complexity-tab-btn:hover {
-    color: var(--color-binder);
-    background: rgba(139, 69, 19, 0.03);
+    color: var(--color-ink);
+    background: var(--color-line);
   }
 
   .complexity-tab-btn.active {
-    color: var(--color-binder);
+    color: var(--color-ink);
     background: var(--color-surface-elevated);
     border-bottom-color: var(--color-binder);
   }
@@ -922,10 +913,9 @@ yang mereka do best"
     display: inline-block;
     font-weight: 800;
     font-size: 0.85rem;
-    letter-spacing: 0.1em;
     padding: 0.3rem 0.8rem;
     border: 2px solid;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     margin-bottom: 1rem;
   }
 
@@ -953,7 +943,7 @@ yang mereka do best"
   .decision-tree-box {
     background: var(--color-surface);
     border: 1px dashed var(--color-note-lines);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 2rem;
     margin: 2rem 0;
     display: flex;
@@ -976,11 +966,11 @@ yang mereka do best"
 
   .dt-badge {
     background: var(--color-binder);
-    color: #fff;
+    color: var(--color-text-on-accent);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.6rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -995,23 +985,18 @@ yang mereka do best"
     padding: 0.6rem 1.5rem;
     border: 2px solid var(--color-status-success-border);
     background: var(--color-surface-elevated);
-    border-radius: 10px;
+    border-radius: var(--radius);
     font-weight: 700;
     cursor: pointer;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     font-size: 0.9rem;
-    color: var(--color-status-success-text);
+    color: var(--color-ink);
     transition: all 0.2s ease;
-  }
-
-  .dt-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
   }
 
   .dt-btn.selected {
     background: var(--color-status-success-soft);
-    border-color: var(--color-status-success-text);
+    border-color: var(--color-binder);
   }
 
   .dt-btn-no {
@@ -1029,7 +1014,7 @@ yang mereka do best"
     align-items: flex-start;
     gap: 0.75rem;
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     margin-left: 3rem;
   }
 
@@ -1058,20 +1043,20 @@ yang mereka do best"
   .dt-reset-btn {
     align-self: center;
     padding: 0.5rem 1.25rem;
-    background: var(--color-surface-soft);
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     color: var(--color-ink-soft);
     transition: all 0.2s ease;
-    font-family: var(--font-body);
+    font-family: var(--font-display);
   }
 
   .dt-reset-btn:hover {
-    background: var(--color-surface-elevated);
-    color: var(--color-binder);
+    background: var(--color-surface-soft);
+    color: var(--color-ink);
   }
 
   /* Examples Grid */
@@ -1083,7 +1068,7 @@ yang mereka do best"
 
   .examples-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     margin-bottom: 1rem;
   }
@@ -1091,9 +1076,8 @@ yang mereka do best"
   .example-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
     min-width: 0;
   }
 
@@ -1133,9 +1117,8 @@ yang mereka do best"
   .critic-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
   }
 
   .critic-header {
@@ -1150,13 +1133,11 @@ yang mereka do best"
   }
 
   .critic-badge {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #fff;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-on-accent);
   }
 
   .fair-badge {
@@ -1173,9 +1154,8 @@ yang mereka do best"
 
   .critic-quote {
     background: var(--color-surface-soft);
-    border-left: 4px solid var(--color-line);
     padding: 1rem 1.25rem;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
     margin-bottom: 1.25rem;
   }
 
@@ -1203,7 +1183,7 @@ yang mereka do best"
 
   .wrong-right-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1rem;
   }
 
@@ -1217,7 +1197,7 @@ yang mereka do best"
   }
 
   .wrong-label {
-    color: var(--color-status-important-start);
+    color: var(--color-status-warning-text);
   }
 
   .right-label {
@@ -1228,15 +1208,9 @@ yang mereka do best"
   .lw-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.5rem;
-    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
-  }
-
-  .lw-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
   }
 
   .lw-conclusion {
@@ -1250,7 +1224,7 @@ yang mereka do best"
   /* Mindset Shift Visual */
   .mindset-shift-visual {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 1.5rem;
     align-items: center;
     margin: 2rem 0;
@@ -1260,9 +1234,8 @@ yang mereka do best"
   .shift-to {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.5rem;
-    box-shadow: var(--shadow-sm);
   }
 
   .shift-label {
@@ -1275,7 +1248,7 @@ yang mereka do best"
   }
 
   .from-label {
-    color: var(--color-status-important-start);
+    color: var(--color-status-warning-text);
   }
 
   .to-label {
@@ -1286,7 +1259,7 @@ yang mereka do best"
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-binder);
+    color: var(--color-ink);
     opacity: 0.7;
   }
 
@@ -1294,7 +1267,7 @@ yang mereka do best"
   .analogy-box {
     background: var(--color-surface);
     border: 1px dashed var(--color-note-lines);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 2rem;
     margin: 2rem 0;
   }
@@ -1302,15 +1275,14 @@ yang mereka do best"
   .analogy-box h5 {
     margin: 0 0 1.25rem 0;
     font-size: 1.15rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .analogy-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
-    box-shadow: var(--shadow-sm);
   }
 
   .analogy-card strong {
@@ -1338,13 +1310,12 @@ yang mereka do best"
   .checklist-box {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.5rem;
     margin: 2rem 0;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    box-shadow: var(--shadow-sm);
   }
 
   .checklist-item {
@@ -1354,19 +1325,18 @@ yang mereka do best"
     font-size: 0.95rem;
     padding: 0.75rem 1rem;
     background: var(--color-surface-elevated);
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     transition: all 0.2s ease;
   }
 
   .checklist-item:hover {
-    border-color: var(--color-binder);
-    transform: translateX(4px);
+    border-color: var(--color-note-lines);
   }
 
   .check-num {
     background: var(--color-binder);
-    color: #fff;
+    color: var(--color-text-on-accent);
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -1382,12 +1352,11 @@ yang mereka do best"
   .feynman-box {
     display: flex;
     gap: 1.5rem;
-    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+    background: var(--color-surface);
     border: 1px dashed var(--color-binder);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.75rem;
     margin: 2rem 0;
-    box-shadow: var(--shadow-sm);
   }
 
   .feynman-avatar {
@@ -1400,7 +1369,7 @@ yang mereka do best"
   .feynman-content h5 {
     margin: 0 0 0.5rem 0;
     font-size: 1.15rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .feynman-content p {
@@ -1434,19 +1403,19 @@ yang mereka do best"
   /* Responsive */
   @media (max-width: 768px) {
     .comparison-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .examples-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .wrong-right-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .mindset-shift-visual {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .shift-arrow {
@@ -1454,7 +1423,7 @@ yang mereka do best"
     }
 
     .complexity-tabs {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

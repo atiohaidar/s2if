@@ -69,7 +69,7 @@
 
                     if (node.id === "G") {
                         found = true;
-                        snaps.push({ currentNode: node.id, visited: currentPath, memory: [], action: `🎯 Goal G Ditemukan!`, limit, fValue: f });
+                        snaps.push({ currentNode: node.id, visited: currentPath, memory: [], action: `Goal G Ditemukan!`, limit, fValue: f });
                         return;
                     }
 
@@ -102,7 +102,7 @@
 
             // Step 4: Expand F to G
             memory = ["S", "F", "G"];
-            snaps.push({ currentNode: "G", visited: ["S", "B", "F", "G"], memory: [...memory], action: "🎯 Goal G Ditemukan!" });
+            snaps.push({ currentNode: "G", visited: ["S", "B", "F", "G"], memory: [...memory], action: "Goal G Ditemukan!" });
         }
         return snaps;
     }
@@ -174,8 +174,8 @@
                 <!-- IDA* Limit Line -->
                 {#if algorithm === 'IDAStar' && snap.limit}
                     <g transform="translate(450, 40)">
-                        <rect width="120" height="30" rx="5" fill="#fee2e2" stroke="#ef4444" />
-                        <text x="10" y="20" font-size="12" font-weight="bold" fill="#b91c1c">f-limit: {snap.limit}</text>
+                        <rect width="120" height="30" rx="5" fill="var(--color-status-warning-soft)" stroke="var(--color-status-warning-border)" />
+                        <text x="10" y="20" font-size="12" font-weight="bold" fill="var(--color-status-warning-text)">f-limit: {snap.limit}</text>
                     </g>
                 {/if}
             </svg>
@@ -219,52 +219,52 @@
     .mb-visualizer {
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 16px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
     }
     .vis-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
     .algo-info { display: flex; align-items: center; gap: 1rem; }
-    .badge { background: var(--color-binder); color: white; padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 0.8rem; }
+    .badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 4px 10px; border-radius: var(--radius-sm); font-weight: 800; font-size: 0.8rem; }
     .status { font-size: 0.9rem; font-weight: 600; color: var(--color-ink-soft); }
 
     .controls { display: flex; gap: 0.5rem; }
     .controls button {
         padding: 6px 12px;
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         background: var(--color-surface-soft);
         font-size: 0.8rem;
         cursor: pointer;
     }
-    .play-btn { background: var(--color-binder) !important; color: white; border: none !important; min-width: 70px; }
+    .play-btn { background: var(--color-surface-muted); color: var(--color-ink); border: none !important; min-width: 70px; }
 
     .vis-content { display: grid; grid-template-columns: 1fr 220px; gap: 1.5rem; }
-    .canvas-area { background: var(--color-surface-soft); border-radius: 12px; }
+    .canvas-area { background: var(--color-surface-soft); border-radius: var(--radius); }
     svg { width: 100%; height: auto; }
 
-    .edge { stroke: #cbd5e1; stroke-width: 2; }
+    .edge { stroke: var(--color-line); stroke-width: 2; }
     .edge.active { stroke: var(--color-binder); stroke-width: 4; transition: all 0.3s; }
-    .edge-label { font-size: 12px; fill: #64748b; font-weight: bold; }
+    .edge-label { font-size: 12px; fill: var(--color-ink-muted); font-weight: bold; }
 
-    .node circle { fill: var(--color-surface-elevated); stroke: #cbd5e1; stroke-width: 2; transition: all 0.3s; }
+    .node circle { fill: var(--color-surface-elevated); stroke: var(--color-line); stroke-width: 2; transition: all 0.3s; }
     .node .label { text-anchor: middle; font-weight: 800; font-size: 14px; fill: var(--color-ink-strong); }
-    .node .h-val { text-anchor: middle; font-size: 10px; fill: #64748b; font-weight: bold; }
+    .node .h-val { text-anchor: middle; font-size: 10px; fill: var(--color-ink-muted); font-weight: bold; }
 
     .node.visited circle { stroke: var(--color-binder); }
     .node.current circle { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 4; }
-    .node.in-memory circle { fill: #dcfce7; stroke: #22c55e; }
+    .node.in-memory circle { fill: var(--color-status-success-soft); stroke: var(--color-status-done); }
 
     .side-panel { display: flex; flex-direction: column; gap: 1rem; }
-    .panel-box { background: var(--color-surface-soft); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
-    .panel-box h4 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--color-binder); }
+    .panel-box { background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+    .panel-box h4 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--color-ink); }
     .panel-box p { font-size: 0.75rem; margin: 0; line-height: 1.4; color: var(--color-ink-soft); }
 
     .limit-indicator { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.75rem; font-size: 0.85rem; }
     .mem-list { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
-    .mem-tag { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
+    .mem-tag { background: var(--color-status-success-soft); color: var(--color-status-success-text); padding: 2px 8px; border-radius: var(--radius-sm); font-weight: bold; font-size: 0.8rem; }
 
-    .explanation { font-size: 0.8rem; line-height: 1.5; padding: 0.5rem; border-left: 3px solid var(--color-line); }
+    .explanation { font-size: 0.8rem; line-height: 1.5; padding: 0.5rem; border-left: 2px solid var(--color-line); }
 
     @media (max-width: 768px) {
         .vis-content { grid-template-columns: 1fr; }

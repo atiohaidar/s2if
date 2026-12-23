@@ -455,7 +455,7 @@
     const visitedNow = $derived(currentSnapshot?.visited ?? []);
     const currentNode = $derived(currentSnapshot?.node ?? "-");
     const goalReached = $derived(Boolean(currentSnapshot?.goalReached));
-    const action = $derived(currentSnapshot?.action ?? "Tekan Play untuk mulai animasi.");
+    const action = $derived(currentSnapshot?.action ?? "Belum mulai");
     const frontier = $derived(currentSnapshot?.frontier ?? []);
     const currentPath = $derived(currentSnapshot?.currentPath ?? []);
     const expansionEdges = $derived(currentSnapshot?.expandedEdges ?? []);
@@ -528,10 +528,10 @@
         </div>
 
         <div class="playback-controls">
-            <button class="action-btn" onclick={prevStep} disabled={step === 0}>
+            <button class="action-btn" onclick={prevStep} disabled={step === 0} aria-label="Mundur">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            <button class="action-btn play-btn" onclick={togglePlay}>
+            <button class="action-btn play-btn" onclick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
                 {#if isPlaying}
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                 {:else}
@@ -539,7 +539,7 @@
                 {/if}
                 {isPlaying ? "Pause" : "Play"}
             </button>
-            <button class="action-btn" onclick={nextStep} disabled={step >= snapshots.length - 1}>
+            <button class="action-btn" onclick={nextStep} disabled={step >= snapshots.length - 1} aria-label="Maju">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
             </button>
             <button class="action-btn" onclick={reset}>Reset</button>
@@ -683,7 +683,7 @@
 
             {#if algorithm === "BDS" && currentSnapshot.direction}
                 <div class="ucs-explain">
-                    <p class="decision"><strong>Arah:</strong> {currentSnapshot.direction === "forward" ? "→ Forward" : currentSnapshot.direction === "backward" ? "← Backward" : currentSnapshot.direction === "meet" ? "🤝 Bertemu!" : "Dua arah"}</p>
+                    <p class="decision"><strong>Arah:</strong> {currentSnapshot.direction === "forward" ? "→ Forward" : currentSnapshot.direction === "backward" ? "← Backward" : currentSnapshot.direction === "meet" ? "Bertemu!" : "Dua arah"}</p>
                 </div>
             {/if}
         </div>
@@ -694,9 +694,8 @@
     .visualizer-card {
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 16px;
+        border-radius: var(--radius);
         margin: 1.5rem 0;
-        box-shadow: var(--shadow-lg);
         overflow: hidden;
     }
 
@@ -709,7 +708,7 @@
         align-items: center;
         padding: 1rem 1.25rem;
         border-bottom: 1px solid var(--color-line);
-        background: color-mix(in srgb, var(--color-surface-elevated) 95%, black);
+        background: color-mix(in srgb, var(--color-surface-elevated) 95%, var(--color-ink));
     }
 
     .algo-tabs, .playback-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
@@ -718,15 +717,15 @@
         border: 1px solid var(--color-line);
         background: var(--color-surface-elevated);
         color: var(--color-ink);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.5rem 0.8rem;
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         transition: all 0.2s;
     }
 
-    .algo-btn.active { background: var(--color-binder); color: white; border-color: var(--color-binder); }
-    .play-btn { min-width: 100px; background: var(--color-binder); color: white; border: none; }
+    .algo-btn.active { background: var(--color-binder); color: var(--color-text-on-accent); border-color: var(--color-binder); }
+    .play-btn { min-width: 100px; background: var(--color-surface-muted); color: var(--color-ink); border: none; }
 
     .speed-control {
         display: flex;
@@ -754,25 +753,25 @@
     .status-panel {
         background: var(--color-surface-elevated);
         padding: 1rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
 
-    .node-badge { background: var(--color-binder); color: white; padding: 2px 8px; border-radius: 6px; }
-    .memory-badge { color: var(--color-status-error-text); font-weight: bold; }
-    .goal-alert { margin-top: 0.75rem; background: var(--color-status-success-soft); padding: 0.5rem; border-radius: 6px; text-align: center; animation: pulse-green 2s infinite; }
+    .node-badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 2px 8px; border-radius: var(--radius-sm); }
+    .memory-badge { color: var(--color-status-warning-text); font-weight: bold; }
+    .goal-alert { margin-top: 0.75rem; background: var(--color-status-success-soft); padding: 0.5rem; border-radius: var(--radius-sm); text-align: center; }
 
     .frontier-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
-    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; }
     .frontier-item.is-head { border-color: var(--color-callout-warning-border); background: var(--color-highlight); position: relative; }
-    .frontier-item.is-head::after { content: 'TOP / NEXT'; position: absolute; right: 8px; font-size: 10px; color: var(--color-callout-warning-border); }
+    .frontier-item.is-head::after { content: 'TOP / NEXT'; position: absolute; right: 8px; font-size: 0.75rem; color: var(--color-callout-warning-text); }
     .frontier-item.is-hovered { border-color: var(--color-binder); }
 
     .main-canvas { padding: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
     .tree-svg { width: 100%; height: auto; overflow: visible; }
     
     .edge-line { 
-        stroke: #444; 
+        stroke: var(--color-note-lines);
         stroke-width: 3; 
         transition: all 0.3s; 
         opacity: 0.8;
@@ -786,13 +785,13 @@
     .edge-labels:not(.show-costs) { display: none; }
 
     .node circle { fill: var(--color-surface-elevated); stroke: var(--color-line); stroke-width: 2; transition: all 0.3s; }
-    .node text { fill: var(--color-ink-strong); font-size: 18px; text-anchor: middle; dominant-baseline: middle; font-family: var(--font-handwriting); font-weight: bold; }
+    .node text { fill: var(--color-ink-strong); font-size: 18px; text-anchor: middle; dominant-baseline: middle; font-family: var(--font-display); font-weight: bold; }
     .node.visited circle { fill: var(--color-status-success-soft); stroke: var(--color-status-success-border); }
     .node.current circle { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; animation: node-pulse 1.5s infinite; }
     .node.is-hovered circle { stroke: var(--color-binder); stroke-width: 4; }
 
-    .path-display { margin-top: 1rem; padding: 0.75rem; background: var(--color-surface-soft); border-radius: 8px; font-family: monospace; border-left: 3px solid var(--color-binder); }
-    .ucs-explain { margin-top: 1rem; padding: 0.75rem; background: var(--color-status-info-soft); border-radius: 8px; font-size: 0.85rem; border-left: 3px solid var(--color-status-info-border); }
+    .path-display { margin-top: 1rem; padding: 0.75rem; background: var(--color-surface-soft); border-radius: var(--radius); font-family: var(--font-mono); }
+    .ucs-explain { margin-top: 1rem; padding: 0.75rem; background: var(--color-status-info-soft); border-radius: var(--radius); font-size: 0.85rem; }
     .ucs-explain .decision { color: var(--color-ink-strong); margin-bottom: 0.5rem; }
     .ucs-explain .updates { margin: 0; padding-left: 1.2rem; color: var(--color-ink-soft); }
     .ucs-explain li { margin-bottom: 0.2rem; }
@@ -800,9 +799,11 @@
     .legend-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-line); }
     .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.75rem; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid var(--color-line); }
-    .dot.visited { background: var(--color-status-success-soft); }
-    .dot.current { background: var(--color-highlight); }
-    .dot.goal { background: white; border: 2px dashed #ff4444; }
+    .dot.visited { background: var(--color-status-success-soft); border-color: var(--color-status-success-border); }
+    .dot.current { background: var(--color-highlight); border-color: var(--color-callout-warning-border); }
+    .dot.edge-expansion { background: var(--color-status-success-start); }
+    .dot.edge-solution { background: var(--color-callout-warning-border); }
+    .dot.goal { background: var(--color-surface-elevated); border: 2px dashed var(--color-status-warning-border); }
 
     @keyframes node-pulse {
         0% { filter: drop-shadow(0 0 2px var(--color-callout-warning-border)); }

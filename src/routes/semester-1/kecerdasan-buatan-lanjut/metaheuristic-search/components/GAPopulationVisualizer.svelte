@@ -170,12 +170,11 @@
 
 <style>
   .visual-card {
-    background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
+    background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 1rem;
     margin: 1rem 0 1.5rem;
-    box-shadow: var(--shadow-lg);
   }
 
   .header-row {
@@ -214,21 +213,16 @@
 
   button {
     border: none;
-    border-radius: 9px;
+    border-radius: var(--radius);
     padding: 0.52rem 0.95rem;
-    background: var(--color-binder);
-    color: var(--color-text-on-accent);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
     cursor: pointer;
     font-weight: 700;
   }
 
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
   button.ghost {
-    background: var(--color-surface-soft);
+    background: var(--color-surface-elevated);
     color: var(--color-ink);
     border: 1px solid var(--color-line);
   }
@@ -256,7 +250,7 @@
   }
 
   .metric-card {
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 0.9rem;
     border: 1px solid var(--color-line);
     background: var(--color-paper);
@@ -291,7 +285,7 @@
   }
 
   .individual-card {
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     padding: 0.8rem;
     background: var(--color-paper);
@@ -307,7 +301,7 @@
     justify-content: space-between;
     gap: 0.6rem;
     align-items: center;
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     margin-bottom: 0.45rem;
   }
 
@@ -327,7 +321,7 @@
   .bar {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    background: var(--color-status-done);
   }
 
   .trend-grid {
@@ -338,7 +332,7 @@
   }
 
   .trend-card {
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 0.7rem 0.55rem;
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
@@ -363,7 +357,7 @@
 
   .note-box {
     margin-top: 0.9rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-paper);
     padding: 0.9rem;

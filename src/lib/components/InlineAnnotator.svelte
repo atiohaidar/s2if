@@ -3,7 +3,7 @@
     import { browser } from "$app/environment";
     import { beforeNavigate } from "$app/navigation";
     import { onMount, onDestroy } from "svelte";
-    import { Copy, MessageSquarePlus, Palette, Trash2, PenLine, X } from "lucide-svelte";
+    import { Trash2, PenLine, X } from "lucide-svelte";
 
     interface TextAnnotation {
         id: string;
@@ -361,17 +361,9 @@
                 {/each}
             </div>
         {:else}
-            <button class="ann-tool-btn" onclick={() => showColorPicker = true} title="Highlight teks">
-                <Palette size={15} /> <span>Highlight</span>
-            </button>
-            <span class="ann-divider"></span>
-            <button class="ann-tool-btn" onclick={() => createHighlight('yellow', true)} title="Highlight + tambah catatan">
-                <MessageSquarePlus size={15} /> <span>Catatan</span>
-            </button>
-            <span class="ann-divider"></span>
-            <button class="ann-tool-btn" onclick={copySelectedText} title="Salin teks">
-                <Copy size={15} />
-            </button>
+            <button class="ann-tool-btn" onclick={() => showColorPicker = true}>Highlight</button>
+            <button class="ann-tool-btn" onclick={() => createHighlight('yellow', true)}>Catatan</button>
+            <button class="ann-tool-btn" onclick={copySelectedText}>Salin</button>
         {/if}
     </div>
 {/if}
@@ -408,37 +400,30 @@
             <textarea
                 class="ann-comment-input"
                 bind:value={commentText}
-                placeholder="Tulis catatan di sini..."
+                aria-label="Catatan"
                 rows="3"
                 onkeydown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveComment(); }}
             ></textarea>
             <div class="ann-comment-actions">
-                <span class="ann-hint">Ctrl+Enter untuk simpan</span>
-                <div class="ann-actions-right">
-                    <button class="ann-btn secondary" onclick={() => { isEditingComment = false; if (!activeAnn.comment) { showComment = false; } }}>Batal</button>
-                    <button class="ann-btn primary" onclick={saveComment}>Simpan</button>
-                </div>
+                <button class="ann-btn" onclick={() => { isEditingComment = false; if (!activeAnn.comment) { showComment = false; } }}>Batal</button>
+                <button class="ann-btn primary" onclick={saveComment} title="Ctrl+Enter">Simpan</button>
             </div>
         {:else if activeAnn.comment}
             <p class="ann-comment-body">{activeAnn.comment}</p>
             <div class="ann-comment-actions">
                 <span class="ann-comment-date">{new Date(activeAnn.updatedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-                <div class="ann-actions-right">
-                    <button class="ann-btn icon" onclick={() => { isEditingComment = true; commentText = activeAnn.comment; }} title="Edit catatan">
-                        <PenLine size={13} />
-                    </button>
-                    <button class="ann-btn icon danger" onclick={() => deleteAnnotation(activeAnn.id)} title="Hapus highlight">
-                        <Trash2 size={13} />
-                    </button>
-                </div>
+                <button class="ann-btn icon" onclick={() => { isEditingComment = true; commentText = activeAnn.comment; }} aria-label="Edit catatan">
+                    <PenLine size={15} />
+                </button>
+                <button class="ann-btn icon danger" onclick={() => deleteAnnotation(activeAnn.id)} aria-label="Hapus highlight">
+                    <Trash2 size={15} />
+                </button>
             </div>
         {:else}
             <div class="ann-comment-actions no-comment">
-                <button class="ann-btn secondary" onclick={() => { isEditingComment = true; commentText = ""; }}>
-                    <MessageSquarePlus size={13} /> Tambah Catatan
-                </button>
-                <button class="ann-btn icon danger" onclick={() => deleteAnnotation(activeAnn.id)} title="Hapus highlight">
-                    <Trash2 size={13} />
+                <button class="ann-btn" onclick={() => { isEditingComment = true; commentText = ""; }}>Tambah catatan</button>
+                <button class="ann-btn icon danger" onclick={() => deleteAnnotation(activeAnn.id)} aria-label="Hapus highlight">
+                    <Trash2 size={15} />
                 </button>
             </div>
         {/if}
@@ -446,96 +431,84 @@
 {/if}
 
 <style>
-    /* === Selection Toolbar === */
+    /* === Selection toolbar === */
     .ann-selection-toolbar {
         position: fixed;
         transform: translate(-50%, -100%);
         z-index: 9999;
         display: flex;
         align-items: center;
-        gap: 2px;
-        background: var(--color-surface-elevated, #fff);
-        border: 1px solid var(--color-line, #e0d6c8);
-        border-radius: 10px;
-        padding: 4px 6px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.08);
-        animation: ann-pop-in 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes ann-pop-in {
-        from { opacity: 0; transform: translate(-50%, -100%) scale(0.9); }
-        to   { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+        padding: 4px;
+        border-radius: 12px;
+        background: var(--color-inverse);
+        color: var(--color-on-inverse);
+        box-shadow: var(--shadow-float);
     }
 
     .ann-tool-btn {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 6px 10px;
-        border: none;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 8px;
         background: none;
-        color: var(--color-ink, #333);
-        font-size: 0.8rem;
-        font-family: var(--font-body, sans-serif);
-        font-weight: 500;
-        border-radius: 7px;
-        cursor: pointer;
-        transition: background 0.15s;
+        color: inherit;
+        font-size: 0.8125rem;
         white-space: nowrap;
     }
-    .ann-tool-btn:hover { background: var(--color-surface-muted, #f0e8d8); }
 
-    .ann-divider {
-        width: 1px;
-        height: 18px;
-        background: var(--color-line, #ddd);
-        margin: 0 2px;
+    .ann-tool-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
     }
 
-    /* === Color Picker Row === */
+    /* === Highlight colours === */
     .ann-color-row {
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 6px;
+        gap: 8px;
+        padding: 4px 8px;
     }
+
     .ann-color-row.compact {
-        padding: 0 0 6px 0;
-        border-bottom: 1px solid var(--color-line, #e8dcc8);
-        margin-bottom: 6px;
+        padding: 0;
+        margin-bottom: 10px;
     }
 
     .ann-color-dot {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        cursor: pointer;
-        transition: transform 0.15s, border-color 0.15s;
+        width: 26px;
+        height: 26px;
         padding: 0;
+        border: 1px solid var(--color-note-lines);
+        border-radius: 50%;
     }
-    .ann-color-dot:hover { transform: scale(1.2); }
-    .ann-color-dot.active { border-color: var(--color-ink, #333); transform: scale(1.15); }
-    .ann-color-dot.color-yellow { background: rgba(241, 196, 15, 0.7); }
-    .ann-color-dot.color-blue   { background: rgba(52, 152, 219, 0.6); }
-    .ann-color-dot.color-green  { background: rgba(39, 174, 96, 0.6); }
-    .ann-color-dot.color-purple { background: rgba(155, 89, 182, 0.6); }
-    .ann-color-dot.color-red    { background: rgba(231, 76, 60, 0.55); }
 
-    /* === Comment Popover === */
+    .ann-color-dot.active {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+
+    .ann-color-dot.color-yellow { background: var(--color-mark-yellow); }
+    .ann-color-dot.color-blue   { background: var(--color-mark-blue); }
+    .ann-color-dot.color-green  { background: var(--color-mark-green); }
+    .ann-color-dot.color-purple { background: var(--color-mark-purple); }
+    .ann-color-dot.color-red    { background: var(--color-mark-red); }
+
+    /* === Comment popover === */
     .ann-comment-popover {
         position: fixed;
         transform: translateX(-50%);
         z-index: 9999;
+        box-sizing: border-box;
         width: 300px;
         max-width: calc(100vw - 32px);
-        background: var(--color-surface-elevated, #fff);
-        border: 1px solid var(--color-line, #e0d6c8);
+        padding: 14px;
+        border: 1px solid var(--color-line);
         border-radius: 12px;
-        padding: 12px 14px;
-        box-shadow: 0 8px 30px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.08);
-        animation: ann-pop-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-        font-family: var(--font-body, sans-serif);
+        background: var(--color-surface);
+        color: var(--color-ink);
+        box-shadow: var(--shadow-float);
     }
 
     .ann-comment-header {
@@ -543,15 +516,14 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 8px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
     }
 
     .ann-comment-quote {
-        font-size: 0.78rem;
-        color: var(--color-ink-muted, #6d4c41);
-        font-style: italic;
-        line-height: 1.4;
         flex: 1;
+        font-size: 0.8125rem;
+        line-height: 1.45;
+        color: var(--color-ink-soft);
         overflow: hidden;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -560,114 +532,114 @@
     }
 
     .ann-close-btn {
-        border: none;
-        background: none;
-        color: var(--color-ink-soft, #999);
-        cursor: pointer;
-        padding: 2px;
-        border-radius: 4px;
         display: flex;
-        flex-shrink: 0;
+        flex: none;
+        padding: 8px;
+        margin: -8px -8px 0 0;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--color-ink);
     }
-    .ann-close-btn:hover { color: var(--color-ink, #333); background: var(--color-surface-muted, #f0e8d8); }
+
+    .ann-close-btn:hover {
+        background: var(--color-surface-soft);
+    }
 
     .ann-comment-input {
         width: 100%;
         box-sizing: border-box;
-        border: 1px solid var(--color-line, #ddd);
-        border-radius: 8px;
+        min-height: 72px;
         padding: 8px 10px;
-        font-size: 0.85rem;
-        font-family: var(--font-body, sans-serif);
-        resize: vertical;
-        min-height: 60px;
-        background: var(--color-surface-soft, #faf7f0);
-        color: var(--color-ink, #333);
+        border: 1px solid var(--color-line);
+        border-radius: 8px;
+        background: var(--color-surface-elevated);
+        font-size: 0.875rem;
         line-height: 1.5;
+        resize: vertical;
     }
+
     .ann-comment-input:focus {
-        outline: none;
-        border-color: var(--color-binder, #8b4513);
-        box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.15);
+        outline: 2px solid var(--color-ink);
+        outline-offset: -1px;
     }
 
     .ann-comment-body {
-        font-size: 0.85rem;
-        line-height: 1.6;
-        color: var(--color-ink, #333);
-        margin: 0 0 8px 0;
-        white-space: pre-wrap;
+        margin: 0;
         max-height: 250px;
         overflow-y: auto;
-        padding-right: 4px;
-    }
-    .ann-comment-body::-webkit-scrollbar {
-        width: 4px;
-    }
-    .ann-comment-body::-webkit-scrollbar-thumb {
-        background: var(--color-line, #ddd);
-        border-radius: 4px;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
     }
 
     .ann-comment-actions {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 8px;
-    }
-    .ann-comment-actions.no-comment {
-        margin-top: 4px;
-        justify-content: flex-start;
-    }
-
-    .ann-actions-right {
-        display: flex;
-        align-items: center;
+        justify-content: flex-end;
         gap: 4px;
+        margin-top: 10px;
     }
 
-    .ann-hint {
-        font-size: 0.7rem;
-        color: var(--color-ink-soft, #999);
+    .ann-comment-actions.no-comment {
+        justify-content: space-between;
+        margin-top: 0;
     }
 
     .ann-comment-date {
-        font-size: 0.7rem;
-        color: var(--color-ink-soft, #999);
+        flex: 1;
+        font-size: 0.75rem;
+        color: var(--color-ink-soft);
     }
 
     .ann-btn {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 0.78rem;
-        font-family: var(--font-body, sans-serif);
-        font-weight: 500;
-        transition: background 0.15s, color 0.15s;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--color-ink);
+        font-size: 0.8125rem;
     }
-    .ann-btn.primary {
-        background: var(--color-binder, #8b4513);
-        color: #fff;
-        padding: 5px 14px;
-    }
-    .ann-btn.primary:hover { background: #6d3710; }
 
-    .ann-btn.secondary {
-        background: var(--color-surface-muted, #f0e8d8);
-        color: var(--color-ink, #333);
-        padding: 5px 12px;
+    .ann-btn:hover {
+        background: var(--color-surface-soft);
     }
-    .ann-btn.secondary:hover { background: var(--color-line, #e8dcc8); }
+
+    .ann-btn.primary {
+        background: var(--color-binder);
+        color: var(--color-text-on-accent);
+    }
+
+    .ann-btn.primary:hover {
+        background: var(--color-binder-hover);
+    }
 
     .ann-btn.icon {
-        background: none;
-        padding: 4px 6px;
-        color: var(--color-ink-soft, #999);
+        padding: 0 10px;
     }
-    .ann-btn.icon:hover { background: var(--color-surface-muted, #f0e8d8); color: var(--color-ink, #333); }
-    .ann-btn.icon.danger:hover { color: #e74c3c; background: rgba(231,76,60,0.08); }
+
+    .ann-btn.danger {
+        color: var(--color-status-warning-text);
+    }
+
+    @media (max-width: 768px) {
+        .ann-tool-btn,
+        .ann-btn {
+            min-height: 44px;
+        }
+
+        .ann-close-btn {
+            padding: 13px;
+            margin: -13px -13px 0 0;
+        }
+
+        .ann-color-dot {
+            width: 36px;
+            height: 36px;
+        }
+    }
 </style>

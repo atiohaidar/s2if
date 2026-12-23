@@ -8,7 +8,7 @@
     let currentX = $state(-1);
     let currentCoin = $state(-1);
     let step = $state(0);
-    let message = $state("Klik 'Next' untuk mulai mengisi tabel DP Coin Change.");
+    let message = $state("Belum mulai");
     let isFinished = $state(false);
     let highlightCells = $state<number[]>([]);
 
@@ -89,7 +89,7 @@
         currentX = -1;
         currentCoin = -1;
         step = 0;
-        message = "Klik 'Next' untuk mulai mengisi tabel DP Coin Change.";
+        message = "Belum mulai";
         isFinished = false;
         highlightCells = [];
     }
@@ -166,7 +166,7 @@
 
     <div class="controls">
         <button class="btn-play" onclick={nextStep} disabled={isFinished}>Next</button>
-        <button class="btn-auto" onclick={autoPlay} disabled={isFinished}>Auto Play</button>
+        <button class="btn-auto" onclick={autoPlay} disabled={isFinished}>Auto</button>
         <button class="btn-reset" onclick={reset}>Reset</button>
     </div>
 </div>
@@ -175,7 +175,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
         font-family: inherit;
@@ -204,7 +204,7 @@
     .info-panel {
         background: var(--color-surface);
         border: 1px dashed var(--color-link);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         padding: 0.8rem 1rem;
         margin-bottom: 1rem;
         min-height: 48px;
@@ -275,7 +275,7 @@
         height: 32px;
         border-radius: 50%;
         background: var(--color-surface);
-        border: 2px solid var(--color-line);
+        border: 1px solid var(--color-line);
         font-weight: bold;
         font-size: 0.9rem;
         transition: all 0.3s;
@@ -283,7 +283,7 @@
 
     .active-coin {
         background: var(--color-link);
-        color: white;
+        color: var(--color-text-on-accent);
         border-color: var(--color-link);
         transform: scale(1.15);
     }
@@ -293,17 +293,14 @@
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
     }
-    button:active:not(:disabled) { transform: scale(0.95); }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .btn-play { background: var(--color-link); }
-    .btn-auto { background: var(--color-status-success-text, #38a169); }
-    .btn-reset { background: var(--color-ink-muted); }
+    .btn-play { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-auto { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-reset { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 </style>

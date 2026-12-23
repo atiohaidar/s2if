@@ -52,7 +52,7 @@
 
 <div class="demo-container">
     <div class="controls">
-        <input type="text" bind:value={inputValue} placeholder="Nilai..." on:keydown={(e) => e.key === 'Enter' && insertTail()} maxlength="5" />
+        <input type="text" bind:value={inputValue} placeholder="Nilai" aria-label="Nilai" on:keydown={(e) => e.key === 'Enter' && insertTail()} maxlength="5" />
         <button class="btn-head" on:click={insertHead}>Insert Head</button>
         <button class="btn-tail" on:click={insertTail}>Insert Tail</button>
         <button class="btn-del" on:click={deleteHead}>Delete Head</button>
@@ -97,7 +97,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1rem 0;
         font-family: inherit;
@@ -115,31 +115,30 @@
         width: 70px;
         padding: 0.5rem;
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         text-align: center;
     }
 
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
         font-size: 0.9rem;
     }
     
-    button:active { transform: scale(0.95); }
     button:hover { opacity: 0.9; }
 
-    .btn-head { background: var(--color-status-success-text); }
-    .btn-tail { background: var(--color-link); }
-    .btn-del { background: var(--color-status-error-text, #e53e3e); }
+    .btn-head { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-tail { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-del { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 
     .error {
         text-align: center;
-        color: var(--color-status-error);
+        color: var(--color-status-warning-text);
         font-size: 0.85rem;
         margin-bottom: 1rem;
         font-weight: bold;
@@ -168,7 +167,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        color: var(--color-accent);
+        color: var(--color-status-warning-text);
         font-weight: bold;
     }
     
@@ -190,10 +189,9 @@
     .ll-node {
         display: flex;
         border: 2px solid var(--color-status-wip);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         background: var(--color-surface-elevated);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
     .ll-data {
@@ -201,14 +199,14 @@
         font-weight: bold;
         font-size: 1.1rem;
         color: var(--color-ink);
-        border-right: 2px solid var(--color-status-wip);
+        border-right: 1px solid var(--color-status-wip);
         min-width: 30px;
         text-align: center;
     }
 
     .ll-ptr {
         padding: 10px;
-        background: rgba(0, 0, 0, 0.03);
+        background: var(--color-surface-soft);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -217,7 +215,7 @@
     }
     
     .null-ptr {
-        color: var(--color-status-error);
+        color: var(--color-status-warning-text);
         font-size: 0.8rem;
     }
 

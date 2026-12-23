@@ -118,7 +118,7 @@
                 // Sort remaining frontier for display
                 const remainingSorted = [...frontier].sort((a, b) => a.f - b.f || a.node.localeCompare(b.node)).map(fmt);
                 snaps.push({
-                    node: cur.node, action: `🎯 Goal H ditemukan!`,
+                    node: cur.node, action: `Goal H ditemukan!`,
                     frontier: remainingSorted, visited: [...visited],
                     currentPath: path, expandedEdges: [],
                     goalReached: true, nodesExpanded: expandedCount,
@@ -201,10 +201,10 @@
             <span class="metric-badge">Expanded: {snap.nodesExpanded}</span>
         </div>
         <div class="playback-controls">
-            <button class="action-btn" onclick={prev} disabled={step === 0}>
+            <button class="action-btn" onclick={prev} disabled={step === 0} aria-label="Mundur">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            <button class="action-btn play-btn" onclick={togglePlay}>
+            <button class="action-btn play-btn" onclick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
                 {#if isPlaying}
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                 {:else}
@@ -212,7 +212,7 @@
                 {/if}
                 {isPlaying ? "Pause" : "Play"}
             </button>
-            <button class="action-btn" onclick={next} disabled={step >= maxStep}>
+            <button class="action-btn" onclick={next} disabled={step >= maxStep} aria-label="Maju">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
             </button>
             <button class="action-btn" onclick={reset}>Reset</button>
@@ -225,7 +225,7 @@
                 <p><strong>Langkah:</strong> {step}/{maxStep}</p>
                 <p class="action-text"><strong>Aksi:</strong> {snap.action}</p>
             </div>
-            {#if snap.decision}<div class="decision-panel"><p class="decision-text">🧠 {snap.decision}</p></div>{/if}
+            {#if snap.decision}<div class="decision-panel"><p class="decision-text">{snap.decision}</p></div>{/if}
             <div class="frontier-panel">
                 <p><strong>Priority Queue:</strong></p>
                 <div class="frontier-list">
@@ -249,7 +249,7 @@
                     {#each treeEdges as [from, to]}
                         {@const fP = nodePos[from]} {@const tP = nodePos[to]}
                         <g transform="translate({(fP.x+tP.x)/2 + 14},{(fP.y+tP.y)/2})" class="edge-weight">
-                            <rect x="-10" y="-10" width="20" height="20" rx="4" fill="white" stroke="#ccc"></rect>
+                            <rect x="-10" y="-10" width="20" height="20" rx="4" fill="var(--color-surface-elevated)" stroke="var(--color-line)"></rect>
                             <text dy=".3em" font-size="10" text-anchor="middle">{edgeCosts[`${from}-${to}`]}</text>
                         </g>
                     {/each}
@@ -277,38 +277,38 @@
 </div>
 
 <style>
-    .visualizer-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 16px; margin: 1.5rem 0; box-shadow: var(--shadow-lg); overflow: hidden; --color-status-success-start: #4ade80; }
+    .visualizer-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); margin: 1.5rem 0; overflow: hidden; --color-status-success-start: var(--color-status-done); }
     .progress-container { height: 6px; background: var(--color-surface-soft); }
     .progress-bar { height: 100%; background: var(--color-binder); transition: width 0.3s ease; }
-    .top-controls { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-surface-elevated) 95%, black); }
+    .top-controls { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-surface-elevated) 95%, var(--color-ink)); }
     .algo-label { display: flex; align-items: center; gap: 0.75rem; }
-    .algo-badge { background: var(--color-binder); color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
-    .goal-label, .metric-badge { font-size: 0.85rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: 6px; border: 1px solid var(--color-line); }
-    .metric-badge { color: var(--color-status-error-text); font-weight: 700; }
+    .algo-badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 0.4rem 0.8rem; border-radius: var(--radius); font-weight: 700; font-size: 0.9rem; }
+    .goal-label, .metric-badge { font-size: 0.85rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); }
+    .metric-badge { color: var(--color-status-warning-text); font-weight: 700; }
     .playback-controls { display: flex; gap: 0.5rem; }
-    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); border-radius: 8px; padding: 0.5rem 0.8rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
-    .play-btn { min-width: 100px; background: var(--color-binder); color: white; border: none; }
+    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); border-radius: var(--radius); padding: 0.5rem 0.8rem; cursor: pointer; font-weight: 700; transition: all 0.2s; }
+    .play-btn { min-width: 100px; background: var(--color-surface-muted); color: var(--color-ink); border: none; }
     .visualizer-grid { display: grid; grid-template-columns: 280px 1fr; min-height: 400px; }
     .side-panel { background: var(--color-surface-soft); padding: 1.25rem; border-right: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; max-height: 520px; }
-    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
+    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
     .action-text { font-size: 0.85rem; line-height: 1.4; margin-top: 0.5rem; }
-    .decision-panel { background: var(--color-status-info-soft); padding: 0.75rem; border-radius: 10px; border-left: 3px solid var(--color-status-info-border); font-size: 0.85rem; }
+    .decision-panel { background: var(--color-status-info-soft); padding: 0.75rem; border-radius: var(--radius); font-size: 0.85rem; }
     .decision-text { color: var(--color-ink-strong); margin: 0; line-height: 1.4; }
     .frontier-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
-    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; }
     .frontier-item.is-head { border-color: var(--color-callout-warning-border); background: var(--color-highlight); }
     .main-canvas { padding: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
     .tree-svg { width: 100%; height: auto; overflow: visible; }
-    .edge-line { stroke: #444; stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
+    .edge-line { stroke: var(--color-note-lines); stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
     .edge-line.edge-visited { opacity: 1; stroke: var(--color-ink-strong); }
     .edge-line.edge-expansion { stroke: var(--color-status-success-start); stroke-width: 5; opacity: 1; }
     .edge-line.edge-solution { stroke: var(--color-callout-warning-border); stroke-width: 6; opacity: 1; }
     .edge-weight rect { fill: var(--color-surface-elevated); stroke: var(--color-line); }
     .edge-weight text { font-weight: bold; fill: var(--color-ink-strong); }
     .node circle { fill: var(--color-surface-elevated); stroke: var(--color-line); stroke-width: 2; transition: all 0.3s; }
-    .node .node-label { fill: var(--color-ink-strong); font-size: 16px; text-anchor: middle; font-family: var(--font-handwriting); font-weight: bold; }
-    .node .h-label { font-size: 10px; fill: var(--color-binder); text-anchor: middle; font-family: var(--font-mono, monospace); font-weight: 700; }
+    .node .node-label { fill: var(--color-ink-strong); font-size: 16px; text-anchor: middle; font-family: var(--font-display); font-weight: bold; }
+    .node .h-label { font-size: 10px; fill: var(--color-ink); text-anchor: middle; font-family: var(--font-mono); font-weight: 700; }
     .node.visited circle { fill: var(--color-status-success-soft); stroke: var(--color-status-success-border); }
     .node.current circle { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; }
-    .node.goal circle { stroke: #ff4444; stroke-dasharray: 4 3; }
+    .node.goal circle { stroke: var(--color-status-warning-border); stroke-dasharray: 4 3; }
 </style>

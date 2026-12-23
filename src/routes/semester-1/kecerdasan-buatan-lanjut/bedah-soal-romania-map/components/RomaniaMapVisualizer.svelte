@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onDestroy } from "svelte";
+    import ThemeIcon from "$lib/components/ThemeIcon.svelte";
 
     type CityId = string;
     type Algo = "BFS" | "DFS" | "UCS" | "Greedy" | "AStar" | "IDS" | "BiDirectional" | "IDAStar" | "HillClimbing";
@@ -102,7 +103,7 @@
                 visited.add(cur); expanded++;
                 if (cur === goal) {
                     const p = getPath(parents, goal);
-                    snaps.push({ current: cur, frontier: [...queue], visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "🎯 Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: {} });
+                    snaps.push({ current: cur, frontier: [...queue], visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: {} });
                     break;
                 }
                 const newE: [CityId, CityId][] = [];
@@ -124,7 +125,7 @@
                 visited.add(cur.node); expanded++;
                 if (cur.node === goal) {
                     const p = getPath(parents, goal);
-                    snaps.push({ current: cur.node, frontier: pq.map(i => i.node), visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "🎯 Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: { ...nodeInfo } });
+                    snaps.push({ current: cur.node, frontier: pq.map(i => i.node), visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: { ...nodeInfo } });
                     break;
                 }
                 const newE: [CityId, CityId][] = [];
@@ -153,7 +154,7 @@
                     vLocal.add(cur.node); expanded++;
                     if (cur.node === goal) {
                         const p = getPath(pLocal, goal);
-                        snaps.push({ current: cur.node, frontier: stack.map(s => s.node), visited: [...vLocal], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `🎯 Ketemu!`, done: true, nodesExpanded: expanded, currentLimit: depth, nodeInfo: {} });
+                        snaps.push({ current: cur.node, frontier: stack.map(s => s.node), visited: [...vLocal], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `Ketemu!`, done: true, nodesExpanded: expanded, currentLimit: depth, nodeInfo: {} });
                         found = true; break;
                     }
                     if (cur.d < depth) {
@@ -174,7 +175,7 @@
                 const fCur = fQ.shift()!; fV.add(fCur); expanded++;
                 if (bV.has(fCur)) {
                     const p = [...getPath(fP, fCur), ...getPath(bP, fCur).reverse().slice(1)];
-                    snaps.push({ current: fCur, secondaryCurrent: fCur, frontier: [...fQ, ...bQ], visited: [...fV, ...bV], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `🤝 Bertemu di ${fCur}!`, done: true, nodesExpanded: expanded, nodeInfo: {} });
+                    snaps.push({ current: fCur, secondaryCurrent: fCur, frontier: [...fQ, ...bQ], visited: [...fV, ...bV], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `Bertemu di ${fCur}!`, done: true, nodesExpanded: expanded, nodeInfo: {} });
                     break;
                 }
                 const newEf: [CityId, CityId][] = [];
@@ -184,7 +185,7 @@
                 const bCur = bQ.shift()!; bV.add(bCur); expanded++;
                 if (fV.has(bCur)) {
                     const p = [...getPath(fP, bCur), ...getPath(bP, bCur).reverse().slice(1)];
-                    snaps.push({ current: bCur, secondaryCurrent: bCur, frontier: [...fQ, ...bQ], visited: [...fV, ...bV], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `🤝 Bertemu di ${bCur}!`, done: true, nodesExpanded: expanded, nodeInfo: {} });
+                    snaps.push({ current: bCur, secondaryCurrent: bCur, frontier: [...fQ, ...bQ], visited: [...fV, ...bV], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: `Bertemu di ${bCur}!`, done: true, nodesExpanded: expanded, nodeInfo: {} });
                     break;
                 }
                 const newEb: [CityId, CityId][] = [];
@@ -210,7 +211,7 @@
                         continue;
                     }
                     if (cur.node === goal) {
-                        snaps.push({ current: cur.node, frontier: stack.map(s => s.node), visited: cur.path, expandedEdges: [], solutionPath: cur.path, solutionCost: getCost(cur.path), action: `🎯 Ketemu!`, done: true, nodesExpanded: expanded, currentLimit: `F=${threshold}`, nodeInfo: { ...nodeInfo } });
+                        snaps.push({ current: cur.node, frontier: stack.map(s => s.node), visited: cur.path, expandedEdges: [], solutionPath: cur.path, solutionCost: getCost(cur.path), action: `Ketemu!`, done: true, nodesExpanded: expanded, currentLimit: `F=${threshold}`, nodeInfo: { ...nodeInfo } });
                         found = true; break;
                     }
                     const newE: [CityId, CityId][] = [];
@@ -234,13 +235,13 @@
                 expanded++;
                 const neighbors = adj[cur].sort((a,b) => h(a.to, goal) - h(b.to, goal));
                 const best = neighbors[0];
-                if (h(best.to, goal) >= h(cur, goal)) { snaps.push({ current: cur, frontier: [], visited: [...visited], expandedEdges: [], solutionPath: [], solutionCost: 0, action: `❌ Local Optima!`, done: true, nodesExpanded: expanded, nodeInfo: {} }); break; }
+                if (h(best.to, goal) >= h(cur, goal)) { snaps.push({ current: cur, frontier: [], visited: [...visited], expandedEdges: [], solutionPath: [], solutionCost: 0, action: `Local Optima!`, done: true, nodesExpanded: expanded, nodeInfo: {} }); break; }
                 parents[best.to] = cur;
                 snaps.push({ current: cur, frontier: [best.to], visited: [...visited], expandedEdges: [[cur, best.to]], solutionPath: [], solutionCost: 0, action: `Pindah ke ${best.to}`, done: false, nodesExpanded: expanded, nodeInfo: {} });
                 cur = best.to; visited.add(cur);
                 if (cur === goal) {
                     const p = getPath(parents, goal);
-                    snaps.push({ current: cur, frontier: [], visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "🎯 Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: {} });
+                    snaps.push({ current: cur, frontier: [], visited: [...visited], expandedEdges: [], solutionPath: p, solutionCost: getCost(p), action: "Goal ditemukan!", done: true, nodesExpanded: expanded, nodeInfo: {} });
                 }
             }
         }
@@ -306,7 +307,7 @@
             <label>Goal: <select bind:value={goalCity} onchange={restart}>{#each cityList as c}<option value={c}>{cities[c].label}</option>{/each}</select></label>
             <label>Algo: <select bind:value={selectedAlgo} onchange={restart}>{#each (Object.keys(algoNames) as Algo[]) as a}<option value={a}>{algoNames[a]}</option>{/each}</select></label>
         </div>
-        <p class="algo-desc">ℹ️ {algoDescriptions[selectedAlgo]}</p>
+        <p class="algo-desc">{algoDescriptions[selectedAlgo]}</p>
     </div>
 
     <div class="progress-container"><div class="progress-bar" style="width: {progressPct}%"></div></div>
@@ -319,9 +320,9 @@
             {#if snap.currentLimit !== undefined}<span class="limit-badge">{snap.currentLimit}</span>{/if}
         </div>
         <div class="playback-controls">
-            <button class="action-btn" onclick={prev} disabled={step === 0}>&lt;</button>
+            <button class="action-btn" onclick={prev} disabled={step === 0} aria-label="Mundur"><ThemeIcon name="chevron-left" size={16} /></button>
             <button class="action-btn play-btn" onclick={togglePlay}>{isPlaying ? "Pause" : "Play"}</button>
-            <button class="action-btn" onclick={next} disabled={step >= maxStep}>&gt;</button>
+            <button class="action-btn" onclick={next} disabled={step >= maxStep} aria-label="Maju"><ThemeIcon name="chevron-right" size={16} /></button>
             <button class="action-btn" onclick={reset}>Reset</button>
         </div>
     </div>
@@ -351,7 +352,7 @@
                 {#each edges as [a, b, cost]}
                     {@const ca = cities[a]} {@const cb = cities[b]}
                     <line x1={ca.x} y1={ca.y} x2={cb.x} y2={cb.y} class="road {solutionEdgeSet.has(`${a}|${b}`) ? 'edge-solution' : (visitedEdgeSet.has(`${a}|${b}`) ? 'edge-visited' : '')}" />
-                    <g transform="translate({(ca.x+cb.x)/2},{(ca.y+cb.y)/2})"><rect x="-12" y="-8" width="24" height="16" rx="3" fill="white" stroke="#eee" opacity="0.8"></rect><text dy=".35em" font-size="8" text-anchor="middle" font-weight="bold">{cost}</text></g>
+                    <g transform="translate({(ca.x+cb.x)/2},{(ca.y+cb.y)/2})"><rect x="-12" y="-8" width="24" height="16" rx="3" fill="var(--color-surface-elevated)" stroke="var(--color-line)"></rect><text dy=".35em" font-size="8" text-anchor="middle" font-weight="bold">{cost}</text></g>
                 {/each}
                 {#each Object.entries(cities) as [id, c]}
                     {@const info = snap.nodeInfo[id]}
@@ -368,40 +369,40 @@
 </div>
 
 <style>
-    .romania-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 16px; margin: 1.5rem 0; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .romania-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); margin: 1.5rem 0; overflow: hidden; }
     .config-bar { padding: 0.75rem; background: var(--color-surface-soft); border-bottom: 1px solid var(--color-line); }
     .config-group { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.4rem; }
-    .config-group select { padding: 0.3rem; border-radius: 6px; border: 1px solid var(--color-line); background: var(--color-surface-elevated); }
+    .config-group select { padding: 0.3rem; border-radius: var(--radius-sm); border: 1px solid var(--color-line); background: var(--color-surface-elevated); }
     .algo-desc { font-size: 0.75rem; color: var(--color-ink-soft); margin: 0; }
     .progress-container { height: 4px; background: var(--color-surface-soft); }
     .progress-bar { height: 100%; background: var(--color-binder); transition: width 0.3s; }
     .top-controls { display: flex; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid var(--color-line); align-items: center; }
-    .algo-badge { background: var(--color-binder); color: white; padding: 0.25rem 0.6rem; border-radius: 6px; font-weight: bold; font-size: 0.8rem; }
-    .metric-badge, .cost-badge, .limit-badge { font-size: 0.7rem; padding: 0.2rem 0.4rem; background: var(--color-surface-soft); border-radius: 4px; border: 1px solid var(--color-line); margin-left: 0.4rem; font-weight: 700; }
-    .limit-badge { background: var(--color-status-info-soft); color: var(--color-status-info-text); border-color: var(--color-status-info-border); }
-    .action-btn { padding: 0.3rem 0.6rem; cursor: pointer; border: 1px solid var(--color-line); background: white; border-radius: 4px; font-weight: 600; font-size: 0.8rem; }
-    .play-btn { background: var(--color-binder); color: white; border: none; min-width: 70px; }
+    .algo-badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 0.25rem 0.6rem; border-radius: var(--radius-sm); font-weight: bold; font-size: 0.8rem; }
+    .metric-badge, .cost-badge, .limit-badge { font-size: 0.75rem; padding: 0.2rem 0.4rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); margin-left: 0.4rem; font-weight: 700; }
+    .limit-badge { background: var(--color-status-info-soft); color: var(--color-callout-info-text); border-color: var(--color-status-info-border); }
+    .action-btn { padding: 0.3rem 0.6rem; cursor: pointer; border: 1px solid var(--color-line); background: var(--color-surface-elevated); border-radius: var(--radius-sm); font-weight: 700; font-size: 0.8rem; color: var(--color-ink); }
+    .play-btn { background: var(--color-surface-muted); color: var(--color-ink); border: none; min-width: 70px; }
     .visualizer-grid { display: grid; grid-template-columns: 240px 1fr; min-height: 520px; }
     .side-panel { background: var(--color-surface-soft); padding: 0.75rem; border-right: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 0.75rem; }
-    .status-panel, .heuristic-panel { background: white; padding: 0.6rem; border-radius: 8px; border: 1px solid var(--color-line); }
-    .heuristic-panel { flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; font-size: 0.7rem; }
+    .status-panel, .heuristic-panel { background: var(--color-surface-elevated); padding: 0.6rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+    .heuristic-panel { flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; font-size: 0.75rem; }
     .h-list { overflow-y: auto; margin-top: 0.3rem; }
-    .h-row { display: flex; justify-content: space-between; padding: 0.1rem 0; border-bottom: 1px solid #f9f9f9; }
-    .h-row.is-goal { color: #ff4444; font-weight: bold; }
+    .h-row { display: flex; justify-content: space-between; padding: 0.1rem 0; border-bottom: 1px solid var(--color-line); }
+    .h-row.is-goal { color: var(--color-status-warning-text); font-weight: bold; }
     .frontier-list { display: flex; flex-direction: column; gap: 0.2rem; max-height: 100px; overflow-y: auto; margin-top: 0.3rem; }
-    .frontier-item { padding: 0.2rem; background: white; border: 1px solid var(--color-line); border-radius: 3px; font-size: 0.7rem; }
+    .frontier-item { padding: 0.2rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 3px; font-size: 0.75rem; }
     .frontier-item.is-head { background: var(--color-highlight); border-color: var(--color-callout-warning-border); }
     .main-canvas { padding: 0.75rem; }
     .map-svg { width: 100%; height: auto; max-height: 550px; }
-    .road { stroke: #ddd; stroke-width: 2; transition: 0.3s; }
-    .road.edge-visited { stroke: #999; stroke-width: 3; }
+    .road { stroke: var(--color-line); stroke-width: 2; transition: 0.3s; }
+    .road.edge-visited { stroke: var(--color-note-lines); stroke-width: 3; }
     .road.edge-solution { stroke: var(--color-callout-warning-border); stroke-width: 5; }
-    .city-node circle { fill: white; stroke: #ccc; stroke-width: 2; transition: 0.3s; }
-    .city-node .city-label { font-size: 8px; font-weight: bold; text-anchor: middle; fill: #444; }
-    .city-node .info-text { font-size: 7.5px; font-weight: bold; fill: var(--color-binder); font-family: monospace; }
+    .city-node circle { fill: var(--color-surface-elevated); stroke: var(--color-line); stroke-width: 2; transition: 0.3s; }
+    .city-node .city-label { font-size: 8px; font-weight: bold; text-anchor: middle; fill: var(--color-ink); }
+    .city-node .info-text { font-size: 7.5px; font-weight: bold; fill: var(--color-ink); font-family: var(--font-mono); }
     .city-node.visited circle { fill: var(--color-status-success-soft); stroke: var(--color-status-success-border); }
     .city-node.current circle { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; }
-    .city-node.start circle { fill: #22d3ee; stroke: #06b6d4; }
-    .city-node.goal circle { stroke: #ff4444; stroke-dasharray: 4 2; }
+    .city-node.start circle { fill: var(--color-link); stroke: var(--color-link); }
+    .city-node.goal circle { stroke: var(--color-status-warning-border); stroke-dasharray: 4 2; }
     .city-node.on-path circle { stroke: var(--color-callout-warning-border); stroke-width: 3; fill: var(--color-highlight); }
 </style>

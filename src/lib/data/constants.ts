@@ -32,16 +32,6 @@ export const TOPIC_TYPE_LABELS: Record<string, string> = {
 };
 
 /**
- * Callout type icons
- */
-export const CALLOUT_ICONS: Record<string, string> = {
-    tip: "callout-tip",
-    warning: "callout-warning",
-    info: "callout-info",
-    danger: "callout-danger",
-};
-
-/**
  * Callout default titles
  */
 export const CALLOUT_TITLES: Record<string, string> = {

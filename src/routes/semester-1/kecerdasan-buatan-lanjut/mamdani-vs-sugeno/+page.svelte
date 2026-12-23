@@ -515,8 +515,8 @@
 
 <style>
     .compare-article {
-        --card-bg: color-mix(in srgb, var(--color-surface-elevated) 82%, #ffffff 18%);
-        --card-border: color-mix(in srgb, var(--color-line) 68%, #7dd3fc 32%);
+        --card-bg: var(--color-surface-elevated);
+        --card-border: var(--color-line);
     }
 
     .step-grid,
@@ -554,8 +554,7 @@
     .comparison-table {
         background: var(--card-bg);
         border: 1px solid var(--card-border);
-        border-radius: 16px;
-        box-shadow: 0 10px 24px rgba(38, 50, 56, 0.05);
+        border-radius: var(--radius);
     }
 
     .step-card,
@@ -582,21 +581,21 @@
 
     .flow-box {
         fill: var(--color-surface-elevated);
-        stroke: var(--color-line-dark);
+        stroke: var(--color-note-lines);
         stroke-width: 2;
     }
 
     .flow-box.accent {
-        fill: color-mix(in srgb, var(--color-highlight) 52%, #ffffff 48%);
+        fill: color-mix(in srgb, var(--color-highlight) 52%, var(--color-surface-elevated) 48%);
     }
 
     .flow-line {
-        stroke: var(--color-line-dark);
+        stroke: var(--color-note-lines);
         stroke-width: 2;
     }
 
     .flow-label {
-        font-family: var(--font-sans);
+        font-family: var(--font-body);
         font-size: 14px;
         font-weight: 700;
         fill: var(--color-ink-strong);
@@ -629,7 +628,7 @@
     }
 
     .table-head {
-        background: color-mix(in srgb, var(--color-surface-soft) 70%, #ffffff 30%);
+        background: var(--color-surface-soft);
         font-weight: 700;
     }
 

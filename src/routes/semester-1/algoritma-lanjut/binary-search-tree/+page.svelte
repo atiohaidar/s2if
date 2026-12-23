@@ -874,16 +874,16 @@ end function
   .visual-placeholder {
     background: var(--color-surface-soft);
     padding: 2rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     margin: 1.5rem 0;
     border: 1px dashed var(--color-line);
-    color: var(--color-primary);
+    color: var(--color-link);
   }
 
   .table-container {
     overflow-x: auto;
     margin: 1.5rem 0;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
 
@@ -922,13 +922,13 @@ end function
   .rotation-card {
     background: var(--color-surface-soft);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
 
   .rotation-card h4 {
     margin: 0 0 0.5rem 0;
-    color: var(--color-primary);
+    color: var(--color-link);
     font-size: 1rem;
   }
 
@@ -938,12 +938,12 @@ end function
   }
 
   .visual-mini {
-    font-family: monospace;
+    font-family: var(--font-mono);
     background: var(--color-surface);
     padding: 0.5rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     text-align: center;
     border: 1px dashed var(--color-line);
-    color: var(--color-ink-weak);
+    color: var(--color-ink-soft);
   }
 </style>

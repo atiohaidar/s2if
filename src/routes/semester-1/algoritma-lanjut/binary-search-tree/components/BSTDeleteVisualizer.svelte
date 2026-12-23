@@ -178,9 +178,9 @@
     function nodeColor(style: string) {
         switch (style) {
             case 'target': return { fill: 'var(--color-status-warning-soft)', stroke: 'var(--color-status-warning-border)' };
-            case 'successor': return { fill: '#d4edda', stroke: '#28a745' };
+            case 'successor': return { fill: 'var(--color-status-success-soft)', stroke: 'var(--color-status-done)' };
             case 'faded': return { fill: 'var(--color-surface-soft)', stroke: 'var(--color-line)' };
-            case 'moved': return { fill: '#d4edda', stroke: '#28a745' };
+            case 'moved': return { fill: 'var(--color-status-success-soft)', stroke: 'var(--color-status-done)' };
             case 'highlight': return { fill: 'var(--color-status-info-soft)', stroke: 'var(--color-callout-info-border)' };
             default: return { fill: 'var(--color-surface-elevated)', stroke: 'var(--color-note-lines)' };
         }
@@ -189,7 +189,7 @@
     function edgeColor(style: string) {
         switch (style) {
             case 'cut': return { stroke: 'var(--color-status-warning-border)', dash: '6 3' };
-            case 'new': return { stroke: '#28a745', dash: '' };
+            case 'new': return { stroke: 'var(--color-status-done)', dash: '' };
             case 'faded': return { stroke: 'var(--color-line)', dash: '4 4' };
             default: return { stroke: 'var(--color-note-lines)', dash: '' };
         }
@@ -198,7 +198,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>🗑️ Visualisasi Penghapusan BST</h4>
+        <h4>Penghapusan BST</h4>
         <div class="tabs">
             {#each (['leaf', 'one-child', 'two-children'] as const) as s}
                 <button class:active={scenario === s} onclick={() => setScenario(s)}>
@@ -241,7 +241,7 @@
                             <line x1={node.x + 8} y1={node.y - 8} x2={node.x - 8} y2={node.y + 8} stroke="var(--color-status-warning-border)" stroke-width="2" />
                         {/if}
                         {#if node.style === 'successor'}
-                            <text x={node.x} y={node.y - 30} text-anchor="middle" font-size="10" fill="#28a745" font-weight="700">pengganti</text>
+                            <text x={node.x} y={node.y - 30} text-anchor="middle" font-size="10" fill="var(--color-status-success-text)" font-weight="700">pengganti</text>
                         {/if}
                         <text
                             x={node.x} y={node.y}
@@ -269,9 +269,9 @@
                 <p class="step-desc">{currentStep.description}</p>
             </div>
             <div class="step-nav">
-                <button class="viz-btn secondary" onclick={prevStep} disabled={step === 0}>← Sebelumnya</button>
+                <button class="viz-btn secondary" onclick={prevStep} disabled={step === 0}>Sebelumnya</button>
                 <span class="step-counter">{step + 1} / {totalSteps}</span>
-                <button class="viz-btn primary" onclick={nextStep} disabled={step === totalSteps - 1}>Selanjutnya →</button>
+                <button class="viz-btn primary" onclick={nextStep} disabled={step === totalSteps - 1}>Selanjutnya</button>
             </div>
         </div>
     </div>
@@ -281,7 +281,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -299,22 +299,22 @@
         gap: 0.25rem;
         background: var(--color-surface);
         padding: 0.25rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .tabs button {
         border: none;
         background: none;
         padding: 0.35rem 0.7rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--color-ink-soft);
         transition: all 0.2s;
     }
     .tabs button.active {
-        background: var(--color-link);
+        background: var(--color-binder);
         color: var(--color-text-on-accent);
     }
 
@@ -329,7 +329,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -339,7 +339,7 @@
 
     .step-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 1rem;
         display: flex;
@@ -392,13 +392,12 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.78rem;
         transition: all 0.2s;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
-    .viz-btn.secondary { background: var(--color-surface-soft); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
+    .viz-btn.secondary { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
 </style>

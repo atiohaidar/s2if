@@ -284,8 +284,8 @@ Read paper dengan lensa KRITIS:
         <p>Bagaimana tanggapan kepalamu jika membaca sebagai <strong>Active Researcher</strong>?</p>
         <button class="toggle-btn" onclick={() => (showActiveAnalysis = !showActiveAnalysis)}>
           {showActiveAnalysis
-            ? 'Sembunyikan Analisis Kritis'
-            : 'Buka Tanggapan Kritis (Active Researcher)'}
+            ? 'Tutup'
+            : 'Lihat tanggapan'}
         </button>
       </div>
 
@@ -555,7 +555,7 @@ Ask:
       >
         <!-- Q1 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">1</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">1</span
           >
           <div class="timeline-content">
             <strong>Q1: "30% is average... but distribution how?"</strong>
@@ -571,7 +571,7 @@ Ask:
 
         <!-- Q2 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">2</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">2</span
           >
           <div class="timeline-content">
             <strong>Q2: "Improved code... improved in what dimension?"</strong>
@@ -587,7 +587,7 @@ Ask:
 
         <!-- Q3 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">3</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">3</span
           >
           <div class="timeline-content">
             <strong>Q3: "Average 30%... tested pada what kind of code?"</strong>
@@ -601,7 +601,7 @@ Ask:
 
         <!-- Q4 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">4</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">4</span
           >
           <div class="timeline-content">
             <strong>Q4: "Using what methodology? Automated tool?"</strong>
@@ -616,7 +616,7 @@ Ask:
 
         <!-- Q5 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">5</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">5</span
           >
           <div class="timeline-content">
             <strong>Q5: "Who need this? Practitioners find it useful?"</strong>
@@ -631,7 +631,7 @@ Ask:
 
         <!-- Q6 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">6</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">6</span
           >
           <div class="timeline-content">
             <strong>Q6: "Methodology they use... could be applied differently?"</strong>
@@ -647,7 +647,7 @@ Ask:
 
         <!-- Q7 -->
         <div class="timeline-item">
-          <span class="timeline-icon" style="background: var(--color-binder); color: white;">7</span
+          <span class="timeline-icon" style="background: var(--color-binder); color: var(--color-text-on-accent);">7</span
           >
           <div class="timeline-content">
             <strong>Q7: "Results surprising? Expected? Obvious?"</strong>
@@ -776,10 +776,10 @@ Ask:
       (*research gap*) akan <strong>selalu exist secara alami</strong> karena 7 alasan logis berikut:
     </p>
 
-    <div class="bento-reasons" style="grid-template-columns: 1fr;">
+    <div class="bento-reasons" style="grid-template-columns: minmax(0, 1fr);">
       <!-- Reason 1 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 1: Researchers make choices</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 1: Researchers make choices</h5>
         <pre class="flow-code">
 "Should I study A or B?" 
 "I'll study A"
@@ -789,7 +789,7 @@ Ask:
 
       <!-- Reason 2 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 2: Context changes</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 2: Context changes</h5>
         <pre class="flow-code">
 Old paper: Study X dalam context Y
 New time: Context Y different now, atau new context Z exist
@@ -799,7 +799,7 @@ New time: Context Y different now, atau new context Z exist
 
       <!-- Reason 3 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 3: Technology evolves</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 3: Technology evolves</h5>
         <pre class="flow-code">
 Old paper: Using technology X
 New time: Technology Y exist, more powerful
@@ -809,7 +809,7 @@ New time: Technology Y exist, more powerful
 
       <!-- Reason 4 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 4: Limitations are acknowledged</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 4: Limitations are acknowledged</h5>
         <pre class="flow-code">
 Paper: "Our study limited to [X]"
 → Obvious gap: Need study beyond X
@@ -818,7 +818,7 @@ Paper: "Our study limited to [X]"
 
       <!-- Reason 5 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 5: Incomplete understanding</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 5: Incomplete understanding</h5>
         <pre class="flow-code">
 Paper: "We found X works"
 But: WHY does X work? Not explained
@@ -828,7 +828,7 @@ But: WHY does X work? Not explained
 
       <!-- Reason 6 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 6: Trade-off choices</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 6: Trade-off choices</h5>
         <pre class="flow-code">
 Paper: Choose between thoroughness vs generalizability
 → Other direction unexplored
@@ -837,7 +837,7 @@ Paper: Choose between thoroughness vs generalizability
 
       <!-- Reason 7 -->
       <div class="bento-card-mini">
-        <h5 style="color: var(--color-accent);">REASON 7: No one thought of it yet</h5>
+        <h5 style="color: var(--color-status-warning-text);">REASON 7: No one thought of it yet</h5>
         <pre class="flow-code">
 Combination of ideas yang no one synthesized yet
 → Novel idea dari synthesis (sintesis beberapa paper)
@@ -882,7 +882,7 @@ Combination of ideas yang no one synthesized yet
   /* Comparison Grid (Pasif vs Aktif) */
   .comparison-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     margin: 2rem 0;
   }
@@ -890,18 +890,15 @@ Combination of ideas yang no one synthesized yet
   .mindset-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
   }
 
   .mindset-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .badge-status-red,
@@ -937,11 +934,12 @@ Combination of ideas yang no one synthesized yet
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-family: var(--font-mono);
     font-size: 0.85rem;
     line-height: 1.5;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--color-ink-strong);
     margin-bottom: 1.25rem;
   }
@@ -961,15 +959,14 @@ Combination of ideas yang no one synthesized yet
   .lenses-widget {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     margin: 2rem 0;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
   }
 
   .tabs-nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     background: var(--color-surface-soft);
     border-bottom: 1px solid var(--color-line);
   }
@@ -979,8 +976,8 @@ Combination of ideas yang no one synthesized yet
     border: none;
     background: transparent;
     cursor: pointer;
-    font-family: var(--font-body);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 0.9rem;
     display: flex;
     align-items: center;
@@ -992,12 +989,12 @@ Combination of ideas yang no one synthesized yet
   }
 
   .tab-btn:hover {
-    color: var(--color-binder);
-    background: rgba(139, 69, 19, 0.03);
+    color: var(--color-ink);
+    background: var(--color-line);
   }
 
   .tab-btn.active {
-    color: var(--color-binder);
+    color: var(--color-ink);
     background: var(--color-surface-elevated);
     border-bottom-color: var(--color-binder);
   }
@@ -1011,7 +1008,7 @@ Combination of ideas yang no one synthesized yet
   .lens-header h4 {
     margin: 0 0 0.5rem 0;
     font-size: 1.35rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -1027,7 +1024,7 @@ Combination of ideas yang no one synthesized yet
   .lens-questions-box {
     background: var(--color-surface-soft);
     border: 1px dashed var(--color-note-lines);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem 1.5rem;
   }
 
@@ -1055,10 +1052,9 @@ Combination of ideas yang no one synthesized yet
   .case-study-box {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 2rem;
     margin: 2rem 0;
-    box-shadow: var(--shadow-sm);
   }
 
   .case-header {
@@ -1068,8 +1064,6 @@ Combination of ideas yang no one synthesized yet
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-bottom: 0.75rem;
   }
 
@@ -1091,14 +1085,14 @@ Combination of ideas yang no one synthesized yet
   }
 
   .passive-reader-box h5 {
-    color: var(--color-status-important-start);
+    color: var(--color-status-warning-text);
   }
 
   .reader-quote {
     font-style: italic;
     font-size: 1.15rem;
     color: var(--color-ink-strong);
-    border-left: 4px solid var(--color-status-important-start);
+    border-left: 3px solid var(--color-status-important-start);
     padding-left: 1rem;
     margin: 0.5rem 0;
     line-height: 1.5;
@@ -1109,7 +1103,7 @@ Combination of ideas yang no one synthesized yet
     font-size: 0.85rem;
     font-weight: 700;
     padding: 0.25rem 0.6rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     margin-top: 0.5rem;
   }
 
@@ -1136,24 +1130,13 @@ Combination of ideas yang no one synthesized yet
 
   .toggle-btn {
     padding: 0.75rem 1.5rem;
-    background: var(--color-binder);
-    color: #ffffff;
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
     border: none;
-    border-radius: 12px;
+    border-radius: var(--radius);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 0 var(--color-ink-strong);
-  }
-
-  .toggle-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--color-ink-strong);
-  }
-
-  .toggle-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 0 0 var(--color-ink-strong);
   }
 
   .analysis-timeline {
@@ -1161,7 +1144,7 @@ Combination of ideas yang no one synthesized yet
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    border-left: 2px dashed var(--color-line);
+    border-left: 1px dashed var(--color-line);
     padding-left: 1.5rem;
     margin-left: 1rem;
   }
@@ -1177,7 +1160,7 @@ Combination of ideas yang no one synthesized yet
     width: 24px;
     height: 24px;
     background: var(--color-surface-elevated);
-    border: 2px solid var(--color-line);
+    border: 1px solid var(--color-line);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1203,20 +1186,20 @@ Combination of ideas yang no one synthesized yet
     align-items: center;
     gap: 0.4rem;
     background: var(--color-callout-tip-start);
-    border: 1px solid var(--color-callout-tip-border);
+    border: 1px solid transparent;
     color: var(--color-callout-tip-text);
     padding: 0.4rem 0.8rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 0.9rem;
     font-weight: 600;
   }
 
   .success-box {
     background: var(--color-status-success-soft);
-    border: 1px solid var(--color-status-success-border);
+    border: 1px solid transparent;
     color: var(--color-status-success-text);
     padding: 1.25rem 1.5rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     font-weight: 600;
     font-size: 1rem;
     margin-top: 1rem;
@@ -1226,7 +1209,7 @@ Combination of ideas yang no one synthesized yet
   /* Bento Reasons */
   .bento-reasons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.25rem;
     margin: 2rem 0;
   }
@@ -1234,27 +1217,25 @@ Combination of ideas yang no one synthesized yet
   .bento-card-mini {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.25rem 1.5rem;
-    box-shadow: var(--shadow-sm);
   }
 
   .bento-card-mini h5 {
     margin: 0 0 0.5rem 0;
     font-size: 1.1rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   /* Feynman Box */
   .feynman-box {
     display: flex;
     gap: 1.5rem;
-    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+    background: var(--color-surface);
     border: 1px dashed var(--color-binder);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.75rem;
     margin: 2rem 0;
-    box-shadow: var(--shadow-sm);
   }
 
   .feynman-avatar {
@@ -1267,7 +1248,7 @@ Combination of ideas yang no one synthesized yet
   .feynman-content h5 {
     margin: 0 0 0.5rem 0;
     font-size: 1.15rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .feynman-content p {
@@ -1312,7 +1293,7 @@ Combination of ideas yang no one synthesized yet
   /* Skills Grid */
   .skills-carousel {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     margin: 2rem 0;
   }
@@ -1320,17 +1301,14 @@ Combination of ideas yang no one synthesized yet
   .skill-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.75rem;
-    box-shadow: var(--shadow-sm);
     transition: all 0.3s ease;
     min-width: 0; /* Prevents grid expansion layout issue */
   }
 
   .skill-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .skill-header-card {
@@ -1342,13 +1320,11 @@ Combination of ideas yang no one synthesized yet
 
   .skill-badge {
     background: var(--color-binder);
-    color: #ffffff;
+    color: var(--color-text-on-accent);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.25rem 0.6rem;
-    border-radius: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    border-radius: var(--radius-sm);
   }
 
   .skill-header-card h4 {
@@ -1369,16 +1345,15 @@ Combination of ideas yang no one synthesized yet
   .practical-box {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 2rem;
     margin: 2rem 0;
-    box-shadow: var(--shadow-sm);
   }
 
   .finding-card {
     background: var(--color-surface-soft);
     border: 1.5px dashed var(--color-binder);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem 1.5rem;
     position: relative;
     margin-bottom: 1.5rem;
@@ -1389,11 +1364,11 @@ Combination of ideas yang no one synthesized yet
     top: -12px;
     left: 1rem;
     background: var(--color-binder);
-    color: #ffffff;
+    color: var(--color-text-on-accent);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 0.2rem 0.6rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
   }
 
   .active-title {
@@ -1401,7 +1376,7 @@ Combination of ideas yang no one synthesized yet
     font-weight: 700;
     color: var(--color-ink-strong);
     margin-top: 2rem;
-    border-bottom: 2px dashed var(--color-line);
+    border-bottom: 1px dashed var(--color-line);
     padding-bottom: 0.5rem;
     display: flex;
     align-items: center;
@@ -1417,7 +1392,7 @@ Combination of ideas yang no one synthesized yet
   /* Innovation & Synthesis Grid */
   .innovation-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     margin: 2rem 0;
   }
@@ -1425,9 +1400,8 @@ Combination of ideas yang no one synthesized yet
   .innovation-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.75rem;
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     min-width: 0; /* Prevents grid expansion layout issue */
@@ -1436,17 +1410,16 @@ Combination of ideas yang no one synthesized yet
   .innovation-card h5 {
     margin: 0 0 1rem 0;
     font-size: 1.1rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   /* Synthesis Box Visuals */
   .synthesis-box-visual {
     background: var(--color-surface);
     border: 1px dashed var(--color-note-lines);
-    border-radius: 20px;
+    border-radius: var(--radius);
     padding: 2.5rem;
     margin: 2.5rem 0;
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1466,18 +1439,16 @@ Combination of ideas yang no one synthesized yet
   .paper-bubble {
     background: var(--color-surface-elevated);
     border: 1.5px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     width: 220px;
     text-align: center;
-    box-shadow: var(--shadow-sm);
     position: relative;
     transition: transform 0.2s ease;
   }
 
   .paper-bubble:hover {
-    transform: scale(1.03);
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .bubble-tag {
@@ -1485,22 +1456,21 @@ Combination of ideas yang no one synthesized yet
     top: -12px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--color-text-on-accent);
     padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    text-transform: uppercase;
+    border-radius: var(--radius-sm);
   }
 
   .bubble-a .bubble-tag {
-    background: #3498db;
+    background: var(--color-link);
   }
   .bubble-b .bubble-tag {
-    background: #e67e22;
+    background: var(--color-status-wip);
   }
   .bubble-c .bubble-tag {
-    background: #9b59b6;
+    background: var(--color-plum);
   }
 
   .paper-bubble p {
@@ -1521,24 +1491,23 @@ Combination of ideas yang no one synthesized yet
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .divider-text {
-    font-family: var(--font-handwriting);
-    font-size: 1.4rem;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
     font-weight: 700;
-    color: var(--color-accent);
+    color: var(--color-status-warning-text);
   }
 
   .synthesis-result {
     background: var(--color-status-success-soft);
-    border: 2px solid var(--color-status-success-border);
-    border-radius: 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     padding: 2rem;
     text-align: center;
     max-width: 700px;
-    box-shadow: var(--shadow-md);
     position: relative;
     box-sizing: border-box; /* Avoids border/padding overflow */
   }
@@ -1549,12 +1518,11 @@ Combination of ideas yang no one synthesized yet
     left: 50%;
     transform: translateX(-50%);
     background: var(--color-status-success-start);
-    color: #ffffff;
+    color: var(--color-text-on-accent);
     font-size: 0.8rem;
     font-weight: 800;
     padding: 0.25rem 0.8rem;
-    border-radius: 6px;
-    letter-spacing: 0.05em;
+    border-radius: var(--radius-sm);
   }
 
   .synthesis-result h4 {
@@ -1576,11 +1544,11 @@ Combination of ideas yang no one synthesized yet
     .comparison-grid,
     .bento-reasons,
     .innovation-container {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .tabs-nav {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .feynman-box {
@@ -1606,7 +1574,7 @@ Combination of ideas yang no one synthesized yet
 
   @media (max-width: 480px) {
     .tabs-nav {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

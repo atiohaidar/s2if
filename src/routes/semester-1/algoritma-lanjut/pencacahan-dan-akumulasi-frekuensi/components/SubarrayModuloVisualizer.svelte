@@ -59,7 +59,7 @@
         arrayInput = arr.join(", ");
         modulusInput = String(modulus);
         reset();
-        message = "Dataset dimuat. Klik Next atau Auto untuk mulai animasi.";
+        message = "Dataset dimuat.";
     }
 
     function applyCustomInput() {
@@ -190,7 +190,7 @@
     <div class="config-grid">
         <label class="field">
             <span>Array A (pisahkan koma)</span>
-            <input bind:value={arrayInput} placeholder="contoh: 4, -2, 7, 3" />
+            <input bind:value={arrayInput} placeholder="4, -2, 7, 3" />
         </label>
         <label class="field field-m">
             <span>Modulus M</span>
@@ -198,16 +198,16 @@
         </label>
         <div class="field field-action">
             <span>&nbsp;</span>
-            <button onclick={applyCustomInput}>Apply Input</button>
+            <button onclick={applyCustomInput}>Terapkan</button>
         </div>
     </div>
 
     <div class="controls">
-        <button onclick={nextStep} disabled={step >= sampleA.length - 1}>→ Next</button>
-        <button onclick={prevStep} disabled={history.length === 0}>← Prev</button>
-        <button onclick={startAutoplay} disabled={autoplayId !== null || step >= sampleA.length - 1}>▶ Auto</button>
-        <button onclick={stopAutoplay} disabled={autoplayId === null}>⏸ Stop</button>
-        <button onclick={reset}>↻ Reset</button>
+        <button onclick={nextStep} disabled={step >= sampleA.length - 1}>Next</button>
+        <button onclick={prevStep} disabled={history.length === 0}>Prev</button>
+        <button onclick={startAutoplay} disabled={autoplayId !== null || step >= sampleA.length - 1}>Auto</button>
+        <button onclick={stopAutoplay} disabled={autoplayId === null}>Stop</button>
+        <button onclick={reset}>Reset</button>
         <select bind:value={autoplayMs}>
             <option value={1200}>Auto lambat</option>
             <option value={850}>Auto normal</option>
@@ -258,9 +258,9 @@
     .visualizer-box {
         margin: 1rem 0;
         padding: 1rem;
-        border: 1px solid var(--color-border-default);
-        border-radius: 0.75rem;
-        background: var(--color-surface-raised);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background: var(--color-surface-elevated);
     }
 
     h4 {
@@ -298,10 +298,10 @@
 
     input,
     select {
-        border: 1px solid var(--color-border-default);
-        background: var(--color-surface-default);
+        border: 1px solid var(--color-line);
+        background: var(--color-surface-elevated);
         padding: 0.45rem 0.55rem;
-        border-radius: 0.45rem;
+        border-radius: var(--radius-sm);
     }
 
     .field-action {
@@ -316,20 +316,18 @@
     }
 
     button {
-        border: 1px solid var(--color-border-default);
-        background: var(--color-surface-default);
+        border: 1px solid var(--color-line);
+        background: var(--color-surface-elevated);
         padding: 0.4rem 0.7rem;
-        border-radius: 0.5rem;
+        border-radius: var(--radius);
         cursor: pointer;
+        color: var(--color-ink);
     }
 
     button.ghost {
-        background: color-mix(in srgb, var(--color-brand-primary) 10%, white);
-    }
-
-    button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-line);
+        color: var(--color-ink);
     }
 
     .progress-wrap {
@@ -342,7 +340,7 @@
 
     .progress {
         height: 100%;
-        background: linear-gradient(90deg, var(--color-brand-primary), var(--color-accent-success));
+        background: var(--color-link);
         transition: width 0.25s ease;
     }
 
@@ -356,8 +354,8 @@
 
     .panel {
         padding: 0.75rem;
-        border: 1px dashed var(--color-border-default);
-        border-radius: 0.5rem;
+        border: 1px dashed var(--color-line);
+        border-radius: var(--radius);
         margin-bottom: 0.75rem;
     }
 
@@ -380,20 +378,20 @@
         height: 2.2rem;
         display: grid;
         place-items: center;
-        border-radius: 0.45rem;
-        border: 1px solid var(--color-border-default);
-        background: var(--color-surface-default);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-line);
+        background: var(--color-surface-elevated);
         font-weight: 600;
     }
 
     .cell.active {
-        border-color: var(--color-brand-primary);
-        background: color-mix(in srgb, var(--color-brand-primary) 16%, white);
+        border-color: var(--color-link);
+        background: color-mix(in srgb, var(--color-link) 16%, var(--color-surface-elevated));
     }
 
     .cell.hit {
-        border-color: var(--color-accent-success);
-        background: color-mix(in srgb, var(--color-accent-success) 16%, white);
+        border-color: var(--color-status-done);
+        background: color-mix(in srgb, var(--color-status-done) 16%, var(--color-surface-elevated));
     }
 
     .idx {
@@ -415,10 +413,9 @@
     }
 
     .message {
-        border-left: 3px solid var(--color-brand-primary);
         padding: 0.65rem 0.75rem;
-        background: color-mix(in srgb, var(--color-brand-primary) 8%, white);
-        border-radius: 0.25rem;
+        background: color-mix(in srgb, var(--color-link) 8%, var(--color-surface-elevated));
+        border-radius: var(--radius-sm);
         line-height: 1.5;
     }
 

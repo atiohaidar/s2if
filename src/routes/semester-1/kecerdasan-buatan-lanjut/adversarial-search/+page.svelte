@@ -298,47 +298,47 @@
 <style>
     .section-intro { margin-bottom: 1.5rem; color: var(--color-ink-soft); }
 
-    .key-concept { background: var(--color-surface-soft); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); margin: 1rem 0; }
-    .key-concept ul { margin: 0; padding-left: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .key-concept { background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); margin: 1rem 0; }
+    .key-concept ul { margin: 0; padding-left: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
     .key-concept li { font-size: 0.9rem; }
 
-    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-    .game-card { background: var(--color-surface-elevated); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--color-line); }
-    .game-card strong { color: var(--color-binder); display: block; margin-bottom: 0.5rem; }
+    .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+    .game-card { background: var(--color-surface-elevated); padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+    .game-card strong { color: var(--color-ink); display: block; margin-bottom: 0.5rem; }
     .game-card p { font-size: 0.85rem; margin: 0; }
 
     .formula-info { margin-top: 0.75rem; font-size: 0.75rem; color: var(--color-ink-muted); border-top: 1px dashed var(--color-line); padding-top: 0.5rem; }
-    .concept-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-    .c-box { background: var(--color-surface-soft); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--color-binder); }
+    .concept-boxes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+    .c-box { background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius); }
     .c-box strong { display: block; margin-bottom: 0.25rem; font-size: 0.9rem; }
     .c-box p { font-size: 0.8rem; margin: 0; }
 
     .move-ordering { margin: 1.5rem 0; }
-    .move-ordering h4 { margin-bottom: 0.75rem; color: var(--color-binder); }
-    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .order-item { padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
-    .order-item.lucky { border-left: 4px solid #10b981; background: rgba(16, 185, 129, 0.05); }
-    .order-item.unlucky { border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.05); }
+    .move-ordering h4 { margin-bottom: 0.75rem; color: var(--color-ink); }
+    .order-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    .order-item { padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+    .order-item.lucky { background: var(--color-status-success-soft); }
+    .order-item.unlucky { background: var(--color-status-warning-soft); }
     .order-item strong { display: block; margin-bottom: 0.25rem; }
     .order-item p { font-size: 0.85rem; margin: 0; }
 
-    .simple-breakdown { background: var(--color-surface-soft); padding: 1.25rem; border-radius: 12px; border-left: 4px solid var(--color-binder); margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.6; font-style: italic; }
+    .simple-breakdown { background: var(--color-surface-soft); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.6; font-style: italic; }
 
-    .ab-vars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-    .v-card { padding: 1rem; border-radius: 12px; color: white; }
-    .v-card.alpha { background: #3b82f6; }
-    .v-card.beta { background: #ec4899; }
+    .ab-vars { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+    .v-card { padding: 1rem; border-radius: var(--radius); color: var(--color-text-on-accent); }
+    .v-card.alpha { background: var(--color-link); }
+    .v-card.beta { background: var(--color-plum); }
     .v-card p { font-size: 0.85rem; margin: 0.5rem 0 0; opacity: 0.9; }
 
-    .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; border: 1px solid var(--color-line); }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: var(--radius); border: 1px solid var(--color-line); }
     .recap-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .recap-table th { background: var(--color-surface-soft); text-align: left; padding: 1rem; color: var(--color-binder); border: 1px solid var(--color-line); }
+    .recap-table th { background: var(--color-surface-soft); text-align: left; padding: 1rem; color: var(--color-ink); border: 1px solid var(--color-line); }
     .recap-table td { padding: 1rem; border: 1px solid var(--color-line); text-align: center; }
     .recap-table.comparison td:first-child { text-align: left; background: var(--color-surface-soft); font-weight: 600; }
     
-    .cell-good { background-color: rgba(153, 204, 51, 0.2) !important; color: #4d661a; font-weight: 700; }
-    .cell-mid { background-color: rgba(255, 204, 255, 0.2) !important; color: #990099; font-weight: 700; }
-    .cell-bad { background-color: rgba(255, 102, 153, 0.2) !important; color: #990033; font-weight: 700; }
+    .cell-good { background-color: var(--color-status-success-soft) !important; color: var(--color-status-success-text); font-weight: 700; }
+    .cell-mid { background-color: var(--color-callout-warning-start) !important; color: var(--color-callout-warning-text); font-weight: 700; }
+    .cell-bad { background-color: var(--color-status-warning-soft) !important; color: var(--color-status-warning-text); font-weight: 700; }
 
     .table-footnote { font-size: 0.8rem; color: var(--color-ink-soft); font-style: italic; margin-top: 0.5rem; }
 
@@ -346,20 +346,20 @@
         margin: 1.5rem 0;
         padding: 1.5rem;
         background: var(--color-surface-soft);
-        border-radius: 16px;
-        border: 2px dashed var(--color-status-error-border, var(--color-accent));
+        border-radius: var(--radius);
+        border: 1px dashed var(--color-status-warning-border);
     }
-    .pruning-logic h4 { margin-top: 0; color: var(--color-binder); margin-bottom: 1rem; }
-    .logic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-    .l-card { padding: 1rem; border-radius: 10px; background: var(--color-surface-elevated); border: 1px solid var(--color-line); text-align: center; }
+    .pruning-logic h4 { margin-top: 0; color: var(--color-ink); margin-bottom: 1rem; }
+    .logic-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+    .l-card { padding: 1rem; border-radius: var(--radius); background: var(--color-surface-elevated); border: 1px solid var(--color-line); text-align: center; }
     .l-card strong { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
-    .l-card p { font-family: var(--font-mono); font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--color-binder); }
-    .l-tag { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block; }
-    .l-card.min .l-tag { background: #3b82f6; color: white; }
-    .l-card.max .l-tag { background: #ec4899; color: white; }
+    .l-card p { font-family: var(--font-mono); font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--color-ink); }
+    .l-tag { font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); display: inline-block; }
+    .l-card.min .l-tag { background: var(--color-link); color: var(--color-text-on-accent); }
+    .l-card.max .l-tag { background: var(--color-plum); color: var(--color-text-on-accent); }
 
     @media (max-width: 768px) {
-        .game-grid, .ab-vars, .key-concept ul, .concept-boxes, .order-grid { grid-template-columns: 1fr; }
+        .game-grid, .ab-vars, .key-concept ul, .concept-boxes, .order-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .game-mindset {
@@ -367,27 +367,25 @@
         padding: 1.5rem;
         background: var(--color-surface-soft);
         color: var(--color-ink-strong);
-        border-radius: 16px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
-    .mindset-header { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-binder); }
+    .mindset-header { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-ink); }
     .game-mindset p { font-size: 0.9rem; line-height: 1.6; }
     .analogy-card { 
         margin-top: 1rem; 
         padding: 1rem; 
         background: var(--color-surface-elevated); 
-        border-radius: 10px; 
-        border-left: 4px solid var(--color-binder); 
+        border-radius: var(--radius);
     }
-    .analogy-card strong { display: block; margin-bottom: 0.25rem; color: var(--color-binder); }
+    .analogy-card strong { display: block; margin-bottom: 0.25rem; color: var(--color-ink); }
     .analogy-card p { margin: 0; font-size: 0.85rem; font-style: italic; color: var(--color-ink-soft); }
     .horizon-analogy {
         margin: 1rem 0;
         padding: 1.25rem;
         background: color-mix(in srgb, var(--color-status-warning-soft) 40%, var(--color-surface-elevated));
-        border-radius: 12px;
-        border: 1px solid var(--color-status-warning-border);
-        box-shadow: var(--shadow-sm);
+        border-radius: var(--radius);
+        border: 1px solid transparent;
     }
     .horizon-analogy strong { 
         display: flex; 
@@ -395,7 +393,7 @@
         gap: 0.5rem; 
         margin-bottom: 0.75rem; 
         font-size: 1rem; 
-        color: var(--color-status-warning-text, var(--color-binder)); 
+        color: var(--color-status-warning-text);
     }
     .horizon-analogy p { 
         margin: 0; 
@@ -404,7 +402,7 @@
         color: var(--color-ink-strong); 
     }
     .horizon-analogy b {
-        color: var(--color-status-error-text, #ef4444);
+        color: var(--color-status-warning-text);
         text-decoration: underline wavy;
         text-underline-offset: 4px;
     }

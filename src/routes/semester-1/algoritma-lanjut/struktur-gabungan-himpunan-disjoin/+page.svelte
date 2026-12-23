@@ -182,8 +182,8 @@ Algoritma function union_set(x, y) -> boolean:
             find. Union by rank mencegah pohon tumbuh tinggi sejak awal.
         </Callout>
 
-        <div class="trace-example" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--color-line); margin-top: 1.5rem;">
-            <h4 style="margin-top: 0; color: var(--color-primary);">🔍 Contoh Trace: find(4)</h4>
+        <div class="trace-example" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--color-line); margin-top: 1.5rem;">
+            <h4 style="margin-top: 0; color: var(--color-link);">🔍 Contoh Trace: find(4)</h4>
             <p>Bayangkan struktur pohon kita sedang seperti ini (tanda <code>&rarr;</code> berarti "nunjuk ke induk"):</p>
             <p style="font-family: var(--font-mono); text-align: center; font-weight: bold; font-size: 1.1rem;">
                 4 &rarr; 2 &rarr; 0 (Akar)
@@ -212,12 +212,12 @@ Algoritma function union_set(x, y) -> boolean:
             </Callout>
         </div>
 
-        <div class="union-cases" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--color-line); margin-top: 1.5rem;">
-            <h4 style="margin-top: 0; color: var(--color-primary);">🤝 3 Skenario Penting Union(x, y)</h4>
+        <div class="union-cases" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--color-line); margin-top: 1.5rem;">
+            <h4 style="margin-top: 0; color: var(--color-link);">🤝 3 Skenario Penting Union(x, y)</h4>
             <p>Saat menggabungkan dua elemen, DSU sebenarnya menggabungkan <strong>Akar</strong> mereka (<code>rx</code> dan <code>ry</code>).</p>
 
-            <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
-                <div style="border-left: 4px solid #ef4444; padding-left: 1rem;">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem;">
+                <div style="border-left: 3px solid var(--color-status-warning-border); padding-left: 1rem;">
                     <strong>Kasus 1: Peringkat (Rank) Berbeda</strong>
                     <p style="font-size: 0.9rem; margin-top: 0.25rem;">
                         Akar dengan rank lebih rendah harus tunduk ke yang lebih tinggi. 
@@ -226,7 +226,7 @@ Algoritma function union_set(x, y) -> boolean:
                     <code style="font-size: 0.8rem;">if rank[rx] &lt; rank[ry]: induk[rx] = ry</code>
                 </div>
 
-                <div style="border-left: 4px solid #3b82f6; padding-left: 1rem;">
+                <div style="border-left: 3px solid var(--color-link); padding-left: 1rem;">
                     <strong>Kasus 2: Peringkat (Rank) Sama</strong>
                     <p style="font-size: 0.9rem; margin-top: 0.25rem;">
                         Bebas pilih salah satu jadi bos. Tapi karena tingginya sama, sekarang pohonnya jadi lebih tinggi 1 tingkat.
@@ -235,7 +235,7 @@ Algoritma function union_set(x, y) -> boolean:
                     <code style="font-size: 0.8rem;">induk[ry] = rx; rank[rx] += 1;</code>
                 </div>
 
-                <div style="border-left: 4px solid #10b981; padding-left: 1rem;">
+                <div style="border-left: 3px solid var(--color-status-done); padding-left: 1rem;">
                     <strong>Kasus 3: Akar Sudah Sama (find(x) == find(y))</strong>
                     <p style="font-size: 0.9rem; margin-top: 0.25rem;">
                         Berarti <code>x</code> dan <code>y</code> sudah satu kelompok. Tidak ada yang berubah.

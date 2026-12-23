@@ -124,12 +124,12 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>🔨 Visualisasi Pembangunan (Build) Segment Tree</h4>
+        <h4>Build Segment Tree</h4>
         <div class="viz-controls">
             <button class="viz-btn primary" onclick={runBuild} disabled={isPlaying}>
-                {isPlaying ? '⏳ Membangun...' : '▶ Mulai Build'}
+                {isPlaying ? 'Membangun' : 'Mulai'}
             </button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
         <div class="array-view">
             Array Dasar:
@@ -154,7 +154,7 @@
                     <line
                         x1={fromNode.x} y1={fromNode.y}
                         x2={toNode.x} y2={toNode.y}
-                        stroke={completedNodeIds.includes(toId) ? "var(--color-status-success)" : activeNodeId === toId ? "var(--color-link)" : "var(--color-note-lines)"}
+                        stroke={completedNodeIds.includes(toId) ? "var(--color-status-done)" : activeNodeId === toId ? "var(--color-link)" : "var(--color-note-lines)"}
                         stroke-width="1.5"
                         class="tree-edge"
                     />
@@ -168,7 +168,7 @@
                         <circle
                             cx={node.x} cy={node.y} r="18"
                             fill={isCompleted ? "var(--color-status-success-soft)" : isActive ? "var(--color-status-info-soft)" : "var(--color-surface-elevated)"}
-                            stroke={isCompleted ? "var(--color-status-success)" : isActive ? "var(--color-link)" : "var(--color-note-lines)"}
+                            stroke={isCompleted ? "var(--color-status-done)" : isActive ? "var(--color-link)" : "var(--color-note-lines)"}
                             stroke-width="2"
                         />
                         <text
@@ -188,10 +188,10 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Log Pembangunan (Top-Down & Bottom-Up)</div>
+            <div class="log-title">Langkah</div>
             <div class="log-entries">
                 {#if logs.length === 0}
-                    <p class="log-empty">Klik "Mulai Build" untuk melihat prosesnya.</p>
+                    <p class="log-empty">Belum mulai</p>
                 {:else}
                     {#each logs as log, i}
                         <div class="log-entry" class:latest={i === logs.length - 1} class:success-log={log.includes('Selesai')}>
@@ -205,7 +205,7 @@
     </div>
 
     <div class="tree-array-container">
-        <h5>📦 Linear Tree Array (di memori)</h5>
+        <h5>Linear Tree Array (di memori)</h5>
         <div class="tree-array">
             {#each currentTree as node, i}
                 <div class="tree-array-item" class:active={activeNodeId === i} class:filled={completedNodeIds.includes(i)}>
@@ -247,19 +247,19 @@
         justify-content: center;
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-weight: 700;
         font-size: 0.8rem;
         color: var(--color-ink-muted);
     }
     .tree-array-idx {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         margin-top: 0.2rem;
     }
     .tree-array-item.filled .tree-array-val {
         color: var(--color-status-success-text);
-        border-color: var(--color-status-success);
+        border-color: var(--color-status-done);
         background: var(--color-status-success-soft);
     }
     .tree-array-item.active .tree-array-val {
@@ -277,7 +277,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -297,15 +297,14 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.8rem;
         transition: all 0.2s;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .array-view {
         display: flex;
@@ -334,12 +333,12 @@
         justify-content: center;
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-weight: 700;
         color: var(--color-ink-strong);
     }
     .array-idx {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         margin-top: 0.2rem;
     }
@@ -355,7 +354,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -364,7 +363,7 @@
 
     .log-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.75rem;
         display: flex;
@@ -397,7 +396,7 @@
         gap: 0.5rem;
         align-items: center;
         padding: 0.3rem 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-size: 0.8rem;
         background: var(--color-surface-soft);
         animation: slideIn 0.3s ease;
@@ -406,7 +405,7 @@
     .log-entry.success-log { background: var(--color-status-success-soft); }
     .log-step {
         font-weight: 700;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         min-width: 1.5rem;
     }

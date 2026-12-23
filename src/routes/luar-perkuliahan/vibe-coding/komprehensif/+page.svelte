@@ -693,15 +693,9 @@
 </article>
 
 <style>
-  .note-article {
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
   h3 {
     margin-top: 2rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.5rem;
   }
@@ -746,7 +740,7 @@
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
     padding: 0.75rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
@@ -755,14 +749,13 @@
   }
 
   .prompt-item:hover {
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
     background: var(--color-surface-soft);
-    transform: translateX(4px);
   }
 
   .prompt-item.copied {
-    border-color: #27ae60;
-    background: rgba(39, 174, 96, 0.05);
+    border-color: var(--color-status-done);
+    background: var(--color-status-success-soft);
   }
 
   .prompt-text {
@@ -778,11 +771,11 @@
 
   .prompt-item:hover .copy-indicator {
     opacity: 1;
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .prompt-item.copied .copy-indicator {
-    color: #27ae60;
+    color: var(--color-status-success-text);
     opacity: 1;
   }
 </style>

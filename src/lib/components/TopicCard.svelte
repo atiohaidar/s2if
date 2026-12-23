@@ -1,7 +1,8 @@
 <script lang="ts">
     import type { Topic } from "$lib/data/content";
-    import { TOPIC_TYPE_ICONS, TOPIC_TYPE_LABELS } from "$lib/data/constants";
+    import { STATUS_LABELS, TOPIC_TYPE_ICONS, TOPIC_TYPE_LABELS } from "$lib/data/constants";
     import { base } from "$app/paths";
+    import Sticker from "$lib/components/Sticker.svelte";
     import ThemeIcon from "$lib/components/ThemeIcon.svelte";
 
     interface Props {
@@ -11,21 +12,23 @@
     }
 
     let { topic, semesterId, subjectId }: Props = $props();
+
+    const typeLabel = $derived(TOPIC_TYPE_LABELS[topic.type] ?? "Soal");
 </script>
 
 <a href="{base}/{semesterId}/{subjectId}/{topic.id}" class="topic-card">
-    <div class="topic-icon">
-        <ThemeIcon name={TOPIC_TYPE_ICONS[topic.type]} size={20} />
+    <div class="topic-icon" title={typeLabel}>
+        <ThemeIcon name={TOPIC_TYPE_ICONS[topic.type] ?? "topic-soal"} size={18} />
+        <span class="sr-only">{typeLabel}</span>
     </div>
     <div class="topic-info">
         <h4 class="topic-name">{topic.name}</h4>
         {#if topic.summary}
             <p class="topic-summary">{topic.summary}</p>
         {/if}
-        <span class="topic-type">{TOPIC_TYPE_LABELS[topic.type]}</span>
     </div>
     {#if topic.status}
-        <span class="status-dot {topic.status}"></span>
+        <Sticker type={topic.status} small>{STATUS_LABELS[topic.status]}</Sticker>
     {/if}
 </a>
 
@@ -33,63 +36,39 @@
     .topic-card {
         display: flex;
         align-items: center;
-        gap: 1rem;
-        padding: 1rem;
-        background: var(--color-surface-elevated);
+        gap: 14px;
+        padding: 14px 16px;
+        background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
-        text-decoration: none;
+        border-radius: var(--radius);
         color: var(--color-ink);
-        transition: all 0.2s;
+        text-decoration: none !important;
     }
 
     .topic-card:hover {
-        transform: translateX(4px);
-        border-color: var(--color-binder);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-color: var(--color-note-lines);
     }
 
     .topic-icon {
-        font-size: 1.5rem;
+        flex: none;
+        color: var(--color-ink-muted);
     }
 
     .topic-info {
         flex: 1;
+        min-width: 0;
     }
 
     .topic-name {
         margin: 0;
         font-size: 1rem;
-        font-family: var(--font-handwriting);
-    }
-
-    .topic-type {
-        font-size: 0.75rem;
-        opacity: 0.6;
+        font-weight: 700;
     }
 
     .topic-summary {
-        margin: 0.25rem 0;
-        font-size: 0.85rem;
+        margin: 2px 0 0;
+        font-size: 0.875rem;
         line-height: 1.5;
-        opacity: 0.72;
-    }
-
-    .status-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-    }
-
-    .status-dot.done {
-        background: var(--color-status-done);
-    }
-
-    .status-dot.wip {
-        background: var(--color-status-wip);
-    }
-
-    .status-dot.todo {
-        background: var(--color-status-todo);
+        color: var(--color-ink-soft);
     }
 </style>

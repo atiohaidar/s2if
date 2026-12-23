@@ -94,14 +94,9 @@
     .obs-card {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1rem;
         transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .obs-card:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
     }
 
     .obs-card h4 {

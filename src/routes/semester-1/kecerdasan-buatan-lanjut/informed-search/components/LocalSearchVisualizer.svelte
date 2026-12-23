@@ -1,6 +1,5 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import ThemeIcon from '$lib/components/ThemeIcon.svelte';
 
     let { type = 'HC' }: { type?: 'HC' | 'SA' } = $props();
 
@@ -19,7 +18,7 @@
     let temp = $state(100);
     let isRunning = $state(false);
     let iteration = $state(0);
-    let status = $state("Klik Start untuk Simulasi");
+    let status = $state("Belum mulai");
 
     function reset() {
         ballX = 50 + Math.random() * 50;
@@ -66,9 +65,9 @@
                 }
 
                 if (Math.abs(ballX - maxX) < 10) {
-                    status = "Berhasil! Menemukan Global Maxima ✨";
+                    status = "Berhasil! Menemukan Global Maxima";
                 } else {
-                    status = "Terjebak di Local Maxima! (Puncak Kecil) ⚠️";
+                    status = "Terjebak di Local Maxima! (Puncak Kecil)";
                 }
                 isRunning = false;
             }
@@ -112,6 +111,11 @@
         }
     }
 
+    // A canvas can't use var(), so the shared colours are read when drawing
+    function color(token: string): string {
+        return getComputedStyle(canvas).getPropertyValue(token).trim();
+    }
+
     function draw() {
         if (!ctx) return;
         ctx.clearRect(0, 0, width, height);
@@ -129,7 +133,7 @@
 
         // Draw Landscape
         ctx.beginPath();
-        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeStyle = color('--color-note-lines');
         ctx.lineWidth = 2;
         for (let x = 0; x < width; x++) {
             if (x === 0) ctx.moveTo(x, getY(x));
@@ -138,25 +142,25 @@
         ctx.stroke();
 
         // Draw Goal (The Highest Peak)
-        ctx.fillStyle = '#10b981';
+        ctx.fillStyle = color('--color-status-done');
         ctx.beginPath();
         ctx.arc(maxX, maxVal, 6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#10b981';
+        ctx.fillStyle = color('--color-status-success-text');
         ctx.font = 'bold 10px Inter';
         ctx.fillText('Global Maxima', maxX - 35, maxVal - 15);
 
         // Draw Ball
-        ctx.fillStyle = type === 'HC' ? '#ef4444' : '#f59e0b';
+        ctx.fillStyle = color(type === 'HC' ? '--color-accent' : '--color-status-wip');
         ctx.beginPath();
         ctx.arc(ballX, ballY, 8, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#fff';
+        ctx.strokeStyle = color('--color-surface-elevated');
         ctx.lineWidth = 2;
         ctx.stroke();
 
         // Draw label for the ball
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = color('--color-ink');
         ctx.font = 'bold 12px Inter';
         ctx.fillText(type, ballX - 10, ballY - 15);
     }
@@ -164,6 +168,10 @@
     onMount(() => {
         ctx = canvas.getContext('2d')!;
         draw();
+
+        const themeObserver = new MutationObserver(draw);
+        themeObserver.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+        return () => themeObserver.disconnect();
     });
 </script>
 
@@ -177,10 +185,10 @@
         </div>
         <div class="controls">
             <button onclick={start} disabled={isRunning}>
-                <ThemeIcon name="play" size={14} /> Start
+                Start
             </button>
             <button onclick={reset} disabled={isRunning}>
-                <ThemeIcon name="refresh" size={14} /> Reset
+                Reset
             </button>
         </div>
     </div>
@@ -208,7 +216,7 @@
     .local-search-container {
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 16px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1rem 0;
     }
@@ -222,12 +230,11 @@
         font-size: 0.75rem;
         font-weight: 800;
         padding: 4px 10px;
-        border-radius: 20px;
-        text-transform: uppercase;
+        border-radius: 999px;
         margin-right: 0.75rem;
     }
-    .type-badge.hc { background: #fee2e2; color: #ef4444; }
-    .type-badge.sa { background: #fef3c7; color: #d97706; }
+    .type-badge.hc { background: var(--color-status-warning-soft); color: var(--color-status-warning-text); }
+    .type-badge.sa { background: var(--color-callout-warning-start); color: var(--color-callout-warning-text); }
     .status-text { font-size: 0.85rem; color: var(--color-ink-soft); font-style: italic; }
 
     .controls { display: flex; gap: 0.5rem; }
@@ -236,18 +243,16 @@
         align-items: center;
         gap: 0.4rem;
         padding: 6px 12px;
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         background: var(--color-surface-soft);
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
         transition: all 0.2s;
     }
-    .controls button:hover:not(:disabled) { background: var(--color-line); transform: translateY(-1px); }
-    .controls button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .canvas-wrap { position: relative; background: var(--color-surface-soft); border-radius: 12px; overflow: hidden; }
+    .canvas-wrap { position: relative; background: var(--color-surface-soft); border-radius: var(--radius); overflow: hidden; }
     canvas { width: 100%; display: block; }
     
     .stats {
@@ -256,19 +261,19 @@
         right: 10px;
         display: flex;
         gap: 1rem;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         font-family: var(--font-mono);
-        background: rgba(255, 255, 255, 0.8);
+        background: var(--color-surface-elevated);
         padding: 4px 8px;
-        border-radius: 6px;
-        color: #000;
+        border-radius: var(--radius-sm);
+        color: var(--color-ink);
     }
 
     .info-box {
         margin-top: 1rem;
         padding: 0.75rem;
-        background: rgba(var(--color-binder-rgb), 0.05);
-        border-radius: 8px;
+        background: var(--color-surface-soft);
+        border-radius: var(--radius);
         font-size: 0.85rem;
         line-height: 1.4;
     }

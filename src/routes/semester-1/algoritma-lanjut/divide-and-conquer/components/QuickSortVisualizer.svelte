@@ -65,12 +65,12 @@
 <div class="visualizer-container">
     <div class="controls">
         <button onclick={nextStep} disabled={step > 20}>
-            ▶ Next Step
+            Next Step
         </button>
         <button onclick={prevStep} disabled={history.length === 0}>
-            ◀ Prev
+            Prev
         </button>
-        <button onclick={reset}>↻ Reset</button>
+        <button onclick={reset}>Reset</button>
         <span class="step-info">Step: {step}</span>
     </div>
 
@@ -119,7 +119,7 @@
                     yang salah tempat.
                 </p>
             {:else}
-                <p class="success">✓ Partisi selesai!</p>
+                <p class="success">Partisi selesai!</p>
             {/if}
         {/if}
     </div>
@@ -128,11 +128,10 @@
 <style>
     .visualizer-container {
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-binder);
-        border-radius: 12px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
-        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
         overflow-x: auto;
     }
 
@@ -147,26 +146,15 @@
 
     button {
         padding: 0.6rem 1.2rem;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
         border: none;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         transition: all 0.2s;
         font-size: 0.95rem;
         white-space: nowrap;
-    }
-
-    button:hover:not(:disabled) {
-        background: var(--color-ink-muted);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
-    }
-
-    button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
     }
 
     .step-info {
@@ -180,7 +168,7 @@
         margin: 1.5rem 0;
         padding: 1rem;
         background: var(--color-surface-soft);
-        border-radius: 8px;
+        border-radius: var(--radius);
     }
 
     .array-visualization {
@@ -205,8 +193,8 @@
         align-items: center;
         justify-content: center;
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-line);
-        border-radius: 6px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
         font-weight: 600;
         font-size: 1.1rem;
         transition: all 0.3s;
@@ -215,9 +203,8 @@
     .array-item.pivot .value {
         background: var(--color-highlight);
         border-color: var(--color-callout-warning-border);
-        color: var(--color-binder);
+        color: var(--color-ink-strong);
         font-weight: 700;
-        box-shadow: 0 0 8px rgba(255, 165, 0, 0.3);
     }
 
     .array-item.left-pointer .value {
@@ -235,8 +222,6 @@
     .pointer-label {
         font-size: 0.75rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
         opacity: 0.8;
         margin-top: 0.25rem;
     }
@@ -246,18 +231,18 @@
     }
 
     .array-item.right-pointer .pointer-label {
-        color: var(--color-callout-danger-border);
+        color: var(--color-status-warning-text);
     }
 
     .array-item.pivot .pointer-label {
-        color: var(--color-callout-warning-border);
+        color: var(--color-callout-warning-text);
     }
 
     .info-panel {
         background: var(--color-status-neutral-soft);
         padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid var(--color-binder);
+        border-radius: var(--radius);
+        border-left: 3px solid var(--color-binder);
         font-size: 0.95rem;
         line-height: 1.6;
     }
@@ -272,7 +257,7 @@
     }
 
     .success {
-        color: var(--color-status-done-start);
+        color: var(--color-status-success-text);
         font-weight: 600;
     }
 
@@ -442,7 +427,7 @@
     @media (max-width: 480px) {
         .visualizer-container {
             padding: 0.75rem;
-            border-radius: 8px;
+            border-radius: var(--radius);
         }
 
         .controls {

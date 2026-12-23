@@ -147,7 +147,7 @@
     </div>
 
     <div class="controls">
-        <button class="btn-play" on:click={queryRange} disabled={isAnimating}>Simulasi Query Range [1..2]</button>
+        <button class="btn-play" on:click={queryRange} disabled={isAnimating}>Query [1..2]</button>
         <button class="btn-reset" on:click={reset} disabled={isAnimating}>Reset</button>
     </div>
 </div>
@@ -156,7 +156,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
         display: flex;
@@ -168,7 +168,7 @@
     .info-panel {
         background: var(--color-surface);
         border: 1px dashed var(--color-link);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         padding: 1rem;
         width: 100%;
         margin-bottom: 1rem;
@@ -246,7 +246,7 @@
         margin-bottom: 1.5rem;
         padding: 0.5rem 1rem;
         background: var(--color-surface);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
     }
 
@@ -262,7 +262,7 @@
 
     .array-item {
         border: 2px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         text-align: center;
         width: 36px;
         transition: all 0.3s;
@@ -284,7 +284,7 @@
         font-size: 0.75rem;
         color: var(--color-ink-muted);
         padding: 2px 0;
-        background: rgba(0,0,0,0.02);
+        background: var(--color-surface-soft);
     }
 
     .controls {
@@ -295,17 +295,14 @@
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
     }
     
-    button:active:not(:disabled) { transform: scale(0.95); }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-play { background: var(--color-link); }
-    .btn-reset { background: var(--color-ink-muted); }
+    .btn-play { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-reset { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 </style>

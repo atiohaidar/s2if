@@ -125,7 +125,7 @@
         <p>
             Secara konseptual, hubungan kecerdasan buatan dapat dimodelkan sebagai berikut:
         </p>
-        <div class="visual-concept-card" style="background: var(--color-surface-elevated); padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 8px;">
+        <div class="visual-concept-card" style="background: var(--color-surface-elevated); padding: 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius);">
             <p><strong>Hierarki Kecerdasan Buatan:</strong></p>
             <code>Artificial Intelligence (AI) ⊃ Machine Learning (e.g. Logistic Regression) ⊃ Representation Learning (e.g. Shallow Autoencoders) ⊃ Deep Learning (e.g. MLPs)</code>
         </div>

@@ -368,7 +368,7 @@ if __name__ == "__main__":
 <style>
     .problem-sheet {
         border: 1px solid var(--color-line);
-        border-radius: 10px;
+        border-radius: var(--radius);
         background: var(--color-surface-elevated);
         padding: 1rem;
     }
@@ -386,7 +386,7 @@ if __name__ == "__main__":
 
     .problem-block h4 {
         margin: 0 0 0.55rem;
-        color: var(--color-binder);
+        color: var(--color-ink);
         font-size: 1rem;
     }
 
@@ -420,7 +420,6 @@ if __name__ == "__main__":
         font-size: 0.9rem;
         line-height: 1.5;
     }
-
 
     @media (max-width: 640px) {
         .problem-sheet {

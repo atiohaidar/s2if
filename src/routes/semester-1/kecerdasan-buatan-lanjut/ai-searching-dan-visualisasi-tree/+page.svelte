@@ -99,7 +99,7 @@
         padding: 1rem;
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 10px;
+        border-radius: var(--radius);
     }
 
     .tree-level {
@@ -150,7 +150,7 @@
         display: block;
         width: 2px;
         height: 16px;
-        background: var(--color-line-dark);
+        background: var(--color-note-lines);
     }
 
     .tree-lines.triple {

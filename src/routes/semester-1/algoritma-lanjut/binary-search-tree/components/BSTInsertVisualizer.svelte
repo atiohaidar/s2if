@@ -103,7 +103,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>➕ Visualisasi Penyisipan BST</h4>
+        <h4>Penyisipan BST</h4>
         <div class="viz-controls">
             <label for="insert-val">Sisipkan:</label>
             <select id="insert-val" bind:value={insertVal} disabled={isPlaying}>
@@ -112,9 +112,9 @@
                 {/each}
             </select>
             <button class="viz-btn primary" onclick={runInsert} disabled={isPlaying}>
-                {isPlaying ? '⏳ Mencari posisi...' : '▶ Sisipkan'}
+                {isPlaying ? 'Mencari' : 'Sisipkan'}
             </button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
     </div>
 
@@ -138,7 +138,7 @@
                     <line
                         x1={parent.x} y1={parent.y}
                         x2={newNodePos.x} y2={newNodePos.y}
-                        stroke="#28a745"
+                        stroke="var(--color-status-done)"
                         stroke-width="2.5"
                         class="tree-edge"
                     />
@@ -168,12 +168,12 @@
                     <g class="tree-node new-node">
                         <circle
                             cx={newNodePos.x} cy={newNodePos.y} r="20"
-                            fill="#d4edda" stroke="#28a745" stroke-width="2.5"
+                            fill="var(--color-status-success-soft)" stroke="var(--color-status-done)" stroke-width="2.5"
                         />
-                        <circle cx={newNodePos.x} cy={newNodePos.y} r="20" fill="none" stroke="#28a745" stroke-width="2" class="pulse-ring" />
+                        <circle cx={newNodePos.x} cy={newNodePos.y} r="20" fill="none" stroke="var(--color-status-done)" stroke-width="2" class="pulse-ring" />
                         <text
                             x={newNodePos.x} y={newNodePos.y - 30}
-                            text-anchor="middle" font-size="10" fill="#28a745" font-weight="700"
+                            text-anchor="middle" font-size="10" fill="var(--color-status-success-text)" font-weight="700"
                         >baru!</text>
                         <text
                             x={newNodePos.x} y={newNodePos.y} dy="5" text-anchor="middle"
@@ -185,10 +185,10 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Langkah Penyisipan</div>
+            <div class="log-title">Langkah</div>
             <div class="log-entries">
                 {#if logs.length === 0}
-                    <p class="log-empty">Pilih angka dan klik "Sisipkan" untuk melihat proses pencarian posisi langkah demi langkah.</p>
+                    <p class="log-empty">Belum mulai</p>
                 {:else}
                     {#each logs as log, i}
                         <div class="log-entry" class:latest={i === logs.length - 1} class:success-log={log.includes('Sisipkan')}>
@@ -199,7 +199,7 @@
                 {/if}
             </div>
             {#if inserted}
-                <div class="log-result success">✅ Simpul {insertVal} berhasil disisipkan!</div>
+                <div class="log-result success">Simpul {insertVal} berhasil disisipkan!</div>
             {/if}
         </div>
     </div>
@@ -209,7 +209,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -229,7 +229,7 @@
     .viz-controls label { font-size: 0.85rem; font-weight: 600; color: var(--color-ink-soft); }
     .viz-controls select {
         padding: 0.35rem 0.6rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
         background: var(--color-surface);
         font-size: 0.85rem;
@@ -238,15 +238,14 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.8rem;
         transition: all 0.2s;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .viz-body {
         display: grid;
@@ -259,7 +258,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -268,7 +267,7 @@
 
     .log-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.75rem;
         display: flex;
@@ -301,7 +300,7 @@
         gap: 0.5rem;
         align-items: center;
         padding: 0.3rem 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-size: 0.8rem;
         background: var(--color-surface-soft);
         animation: slideIn 0.3s ease;
@@ -310,7 +309,7 @@
     .log-entry.success-log { background: var(--color-status-success-soft); }
     .log-step {
         font-weight: 700;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         min-width: 1.5rem;
     }
@@ -318,7 +317,7 @@
     .log-result {
         margin-top: 0.5rem;
         padding: 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         text-align: center;
         font-weight: 700;
         font-size: 0.85rem;

@@ -207,10 +207,10 @@
             <span class="goal-label">Langkah {step}/{maxStep}</span>
         </div>
         <div class="playback-controls">
-            <button class="action-btn" onclick={prev} disabled={step === 0} aria-label="Previous step">
+            <button class="action-btn" onclick={prev} disabled={step === 0} aria-label="Mundur">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            <button class="action-btn play-btn" onclick={togglePlay}>
+            <button class="action-btn play-btn" onclick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
                 {#if isPlaying}
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                 {:else}
@@ -218,7 +218,7 @@
                 {/if}
                 {isPlaying ? "Pause" : "Play"}
             </button>
-            <button class="action-btn" onclick={next} disabled={step >= maxStep} aria-label="Next step">
+            <button class="action-btn" onclick={next} disabled={step >= maxStep} aria-label="Maju">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg>
             </button>
             <button class="action-btn" onclick={reset}>Reset</button>
@@ -228,7 +228,7 @@
     <div class="visualizer-grid">
         <div class="side-panel">
             <div class="status-panel">
-                <p class="action-text"><strong>🎯 Aksi:</strong> {snap.action}</p>
+                <p class="action-text"><strong>Aksi:</strong> {snap.action}</p>
                 <p class="detail-text">{snap.detail}</p>
             </div>
 
@@ -248,7 +248,7 @@
 
             {#if snap.goalReached}
                 <div class="goal-alert">
-                    🏆 Jalur optimal ditemukan!
+                    Jalur optimal ditemukan!
                     <p style="margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: 0.9rem;">{snap.solutionPath.join(" → ")}</p>
                 </div>
             {/if}
@@ -337,12 +337,11 @@
 
 <style>
     .visualizer-card {
-        --color-status-success-start: #4ade80;
+        --color-status-success-start: var(--color-status-done);
         background: var(--color-surface-elevated);
         border: 1px solid var(--color-line);
-        border-radius: 16px;
+        border-radius: var(--radius);
         margin: 1.5rem 0;
-        box-shadow: var(--shadow-lg);
         overflow: hidden;
     }
 
@@ -352,18 +351,17 @@
     .top-controls {
         display: flex; justify-content: space-between; align-items: center;
         padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line);
-        background: color-mix(in srgb, var(--color-surface-elevated) 95%, black);
+        background: color-mix(in srgb, var(--color-surface-elevated) 95%, var(--color-ink));
         flex-wrap: wrap; gap: 0.5rem;
     }
 
     .algo-label { display: flex; align-items: center; gap: 0.75rem; }
-    .algo-badge { background: var(--color-binder); color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
-    .goal-label { font-size: 0.85rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: 6px; border: 1px solid var(--color-line); }
+    .algo-badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 0.4rem 0.8rem; border-radius: var(--radius); font-weight: 700; font-size: 0.9rem; }
+    .goal-label { font-size: 0.85rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-line); }
 
     .playback-controls { display: flex; gap: 0.5rem; }
-    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); border-radius: 8px; padding: 0.5rem 0.8rem; cursor: pointer; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 0.3rem; }
-    .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .play-btn { min-width: 100px; background: var(--color-binder); color: white; border: none; }
+    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); border-radius: var(--radius); padding: 0.5rem 0.8rem; cursor: pointer; font-weight: 700; transition: all 0.2s; display: flex; align-items: center; gap: 0.3rem; }
+    .play-btn { min-width: 100px; background: var(--color-surface-muted); color: var(--color-ink); border: none; }
 
     .visualizer-grid { display: grid; grid-template-columns: 280px 1fr; min-height: 400px; }
 
@@ -374,25 +372,25 @@
         overflow-y: auto; max-height: 520px;
     }
 
-    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
+    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
     .action-text { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
     .detail-text { font-size: 0.85rem; color: var(--color-ink-soft); line-height: 1.5; margin: 0; }
 
-    .decision-panel { background: var(--color-status-info-soft); padding: 0.75rem; border-radius: 10px; border-left: 3px solid var(--color-status-info-border); font-size: 0.85rem; }
+    .decision-panel { background: var(--color-status-info-soft); padding: 0.75rem; border-radius: var(--radius); font-size: 0.85rem; }
     .decision-text { color: var(--color-ink-strong); margin: 0.5rem 0 0; line-height: 1.4; }
 
     .frontier-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
-    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 8px; font-size: 0.85rem; font-weight: 600; }
+    .frontier-item { padding: 0.4rem 0.75rem; background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); font-size: 0.85rem; font-weight: 600; }
     .frontier-item.is-head { border-color: var(--color-callout-warning-border); background: var(--color-highlight); }
 
-    .goal-alert { margin-top: 0.5rem; background: var(--color-status-success-soft); padding: 0.75rem; border-radius: 10px; text-align: center; font-weight: 700; border: 1px solid var(--color-status-success-border); animation: pulse-green 2s infinite; }
+    .goal-alert { margin-top: 0.5rem; background: var(--color-status-success-soft); padding: 0.75rem; border-radius: var(--radius); text-align: center; font-weight: 700; border: 1px solid transparent; }
 
     .legend-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-line); }
     .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.75rem; }
     .edge-legend { margin-top: 0.4rem; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid var(--color-line); }
-    .dot.visited { background: var(--color-status-success-soft); }
-    .dot.current { background: var(--color-highlight); }
+    .dot.visited { background: var(--color-status-success-soft); border-color: var(--color-status-success-border); }
+    .dot.current { background: var(--color-highlight); border-color: var(--color-callout-warning-border); }
     .dot.edge-expansion { background: var(--color-status-success-start); }
     .dot.edge-solution { background: var(--color-callout-warning-border); }
 
@@ -402,7 +400,7 @@
     .layer-label { font-size: 11px; font-weight: 700; font-family: var(--font-mono); fill: var(--color-ink-soft); }
 
     /* Edges - same pattern as BlindSearchTreeVisualizer */
-    .edge-line { stroke: #444; stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
+    .edge-line { stroke: var(--color-note-lines); stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
     .edge-line.edge-visited { opacity: 1; stroke: var(--color-ink-strong); }
     .edge-line.edge-expansion { stroke: var(--color-status-success-start); stroke-width: 5; opacity: 1; }
     .edge-line.edge-solution { stroke: var(--color-callout-warning-border); stroke-width: 6; opacity: 1; }
@@ -417,10 +415,10 @@
     .node.current polygon, .node.current rect { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; animation: node-pulse 1.5s infinite; }
     .node.on-solution polygon, .node.on-solution rect { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; }
 
-    .node-label { fill: var(--color-ink-strong); font-size: 13px; text-anchor: middle; font-family: var(--font-handwriting); font-weight: bold; }
+    .node-label { fill: var(--color-ink-strong); font-size: 13px; text-anchor: middle; font-family: var(--font-display); font-weight: bold; }
 
     .value-badge rect { fill: var(--color-status-success-start); stroke: none; }
-    .value-badge text { fill: #1a1a1a; font-size: 11px; text-anchor: middle; font-weight: 800; font-family: var(--font-mono); }
+    .value-badge text { fill: var(--color-text-on-accent); font-size: 11px; text-anchor: middle; font-weight: 800; font-family: var(--font-mono); }
 
     .leaf-value { fill: var(--color-binder); font-size: 12px; text-anchor: middle; font-weight: 700; font-family: var(--font-mono); }
 

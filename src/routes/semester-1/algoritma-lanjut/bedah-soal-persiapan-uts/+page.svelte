@@ -92,10 +92,10 @@
     </Callout>
 
     <div
-      style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: 12px; margin-top: 2rem; border: 1px dashed var(--color-primary);"
+      style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius); margin-top: 2rem; border: 1px dashed var(--color-link);"
     >
       <h3
-        style="margin-top: 0; color: var(--color-primary); display: flex; align-items: center; gap: 0.5rem;"
+        style="margin-top: 0; color: var(--color-link); display: flex; align-items: center; gap: 0.5rem;"
       >
         🧠 Prinsip Utama: Konsep > Hafalan
       </h3>
@@ -345,7 +345,7 @@ function querySum(node, L, R, qL, qR):
     />
 
     <div
-      style="background: var(--color-surface-soft); padding: 1rem; border-radius: 8px; margin-top: 1rem;"
+      style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius); margin-top: 1rem;"
     >
       <h4>Langkah Visual:</h4>
       <ul>
@@ -469,7 +469,7 @@ procedure solveLCMLCA(p, q):
 
     <div
       class="calculation-steps"
-      style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: 12px; margin: 1rem 0; border: 1px solid var(--color-border);"
+      style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius); margin: 1rem 0; border: 1px solid var(--color-line);"
     >
       <h4>1. Mencari Konstanta Algoritma A (<MathBlock latex={'N^2'} displayMode={false} />)</h4>
       <MathBlock latex={'T_A(1000) = c_A \\cdot 1000^2 = 1s'} />
@@ -479,7 +479,7 @@ procedure solveLCMLCA(p, q):
         2. Mencari Konstanta Algoritma B (<MathBlock latex={'N \\log_2 N'} displayMode={false} />)
       </h4>
       <MathBlock latex={'T_B(1000) = c_B \\cdot (1000 \\cdot \\log_2 1000) = 500s'} />
-      <p style="font-size: 0.9rem; color: var(--color-text-muted); text-align: center;">
+      <p style="font-size: 0.9rem; color: var(--color-ink-muted); text-align: center;">
         (Asumsi <MathBlock latex={'\\log_2 1000 \\approx 10'} displayMode={false} />)
       </p>
       <MathBlock latex={'500 = c_B \\cdot 10.000 \\implies c_B = 0.05'} />
@@ -488,7 +488,7 @@ procedure solveLCMLCA(p, q):
         3. Mencari Titik Potong (<MathBlock latex={'T_B(N) < T_A(N)'} displayMode={false} />)
       </h4>
       <MathBlock latex={'0.05 \\cdot N \\cdot \\log_2 N < 10^{-6} \\cdot N^2'} />
-      <p style="font-size: 0.9rem; color: var(--color-text-muted); text-align: center;">
+      <p style="font-size: 0.9rem; color: var(--color-ink-muted); text-align: center;">
         (Bagi kedua ruas dengan <MathBlock latex={'N \\cdot 10^{-6}'} displayMode={false} />)
       </p>
       <MathBlock latex={'50.000 \\cdot \\log_2 N < N'} />
@@ -496,13 +496,13 @@ procedure solveLCMLCA(p, q):
       <h4 style="margin-top: 1.5rem;">4. Uji Coba Nilai N</h4>
       <p>Jika kita masukkan <MathBlock latex={'N = 10^6'} displayMode={false} />:</p>
       <MathBlock latex={'50.000 \\cdot \\log_2(10^6) \\approx 50.000 \\cdot 20 = 1.000.000'} />
-      <p style="font-weight: bold; color: var(--color-success); text-align: center;">
+      <p style="font-weight: bold; color: var(--color-status-success-text); text-align: center;">
         Hasil: 1.000.000 = 1.000.000 (Titik Temu)
       </p>
     </div>
 
     <div
-      style="background: var(--color-primary-soft); padding: 1rem; border-radius: 8px; margin: 1rem 0;"
+      style="background: var(--color-status-info-soft); padding: 1rem; border-radius: var(--radius); margin: 1rem 0;"
     >
       <h4 style="margin-top: 0;">💡 Trik Cepat Menebak Nilai N</h4>
       <p>
@@ -543,21 +543,15 @@ procedure solveLCMLCA(p, q):
 </article>
 
 <style>
-  .note-article {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-  }
   .thinking-process {
     background: var(--color-surface-soft);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     margin: 1rem 0;
-    border-left: 4px solid var(--color-primary);
   }
   .thinking-process h3 {
     margin-top: 0;
     font-size: 1.1rem;
-    color: var(--color-primary);
+    color: var(--color-link);
   }
 </style>

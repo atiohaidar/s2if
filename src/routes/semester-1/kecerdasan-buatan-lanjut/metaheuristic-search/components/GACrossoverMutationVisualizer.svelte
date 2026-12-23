@@ -120,10 +120,9 @@
   .visual-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 1rem;
     margin: 1rem 0 1.5rem;
-    box-shadow: var(--shadow-lg);
   }
 
   .header-row {
@@ -162,21 +161,16 @@
 
   button {
     border: none;
-    border-radius: 9px;
+    border-radius: var(--radius);
     padding: 0.52rem 0.95rem;
-    background: var(--color-binder);
-    color: var(--color-text-on-accent);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
     cursor: pointer;
     font-weight: 700;
   }
 
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
   button.ghost {
-    background: var(--color-surface-soft);
+    background: var(--color-surface-elevated);
     color: var(--color-ink);
     border: 1px solid var(--color-line);
   }
@@ -210,15 +204,13 @@
   .panel {
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 14px;
+    border-radius: var(--radius);
     padding: 1rem;
   }
 
   .label {
     display: block;
     font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--color-ink-soft);
     margin-bottom: 0.45rem;
   }
@@ -233,10 +225,10 @@
   .gene {
     text-align: center;
     padding: 0.7rem 0.2rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     font-weight: 700;
     position: relative;
   }
@@ -286,7 +278,7 @@
   .note-box {
     background: var(--color-surface-soft);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 0.75rem;
     font-size: 0.92rem;
   }

@@ -24,7 +24,7 @@
     let placementMode = $state<'decrement' | 'place'>('decrement');
     let pendingVal = $state<number | null>(null);
     let pendingPos = $state<number | null>(null);
-    let message = $state('Klik "Mulai" untuk memulai visualisasi');
+    let message = $state('Belum mulai');
 
     function recordStep(phaseStr: string, msg: string) {
         stepHistory.push({
@@ -50,7 +50,7 @@
         pendingVal = null;
         pendingPos = null;
         stepHistory = [];
-        message = 'Klik "Mulai" untuk memulai visualisasi';
+        message = 'Belum mulai';
     }
 
     function start() {
@@ -64,7 +64,7 @@
         pendingPos = null;
         stepHistory = [];
         recordStep('init', 'Siap menghitung frekuensi...');
-        message = 'TAHAP 1: Hitung Frekuensi. Tekan "Next" untuk lanjut.';
+        message = 'TAHAP 1: Hitung Frekuensi.';
     }
 
     function nextStep() {
@@ -82,7 +82,7 @@
                 // Mulai dari indeks 1 karena C[0] tidak perlu dijumlahkan dengan elemen sebelumnya.
                 currentIdx = 1;
                 recordStep('frequency_done', `Frekuensi selesai: C=${C}`);
-                message = 'TAHAP 2: Ubah ke Kumulatif. Tekan "Next" untuk lanjut.';
+                message = 'TAHAP 2: Ubah ke Kumulatif.';
             }
         } else if (phase === 'cumulative') {
             if (currentIdx <= K) {
@@ -100,7 +100,7 @@
                 currentIdx = A.length - 1;
                 placementMode = 'decrement';
                 recordStep('cumulative_done', `Kumulatif selesai: C=${C}`);
-                message = 'TAHAP 3: Placement Mundur. Tekan "Next" untuk lanjut.';
+                message = 'TAHAP 3: Placement Mundur.';
             }
         } else if (phase === 'placement') {
             if (currentIdx >= 0) {
@@ -161,15 +161,15 @@
 <div class="visualizer-box">
     <div class="controls">
         <button onclick={start} disabled={phase !== 'init'}>
-            ▶ Mulai
+            Mulai
         </button>
         <button onclick={nextStep} disabled={phase === 'init' || phase === 'done'}>
-            → Next Step
+            Next
         </button>
         <button onclick={prevStep} disabled={stepHistory.length <= 1}>
             ← Prev
         </button>
-        <button onclick={reset}>↻ Reset</button>
+        <button onclick={reset}>Reset</button>
         <span class="step-info">Step: {step}</span>
     </div>
 
@@ -233,8 +233,8 @@
 
 <style>
     .visualizer-box {
-        border: 2px solid var(--color-link);
-        border-radius: 8px;
+        border: 1px solid var(--color-link);
+        border-radius: var(--radius);
         padding: 20px;
         background-color: var(--color-surface-alt);
         margin: 20px 0;
@@ -252,38 +252,26 @@
         padding: 8px 16px;
         font-size: 14px;
         border: 1px solid var(--color-link);
-        background-color: var(--color-link);
-        color: var(--color-surface);
-        border-radius: 4px;
+        background-color: var(--color-surface-muted);
+        color: var(--color-ink);
+        border-radius: var(--radius-sm);
         cursor: pointer;
         transition: background-color 0.2s, opacity 0.2s;
-    }
-
-    button:hover:not(:disabled) {
-        opacity: 0.9;
-    }
-
-    button:disabled {
-        background-color: var(--color-status-neutral-border);
-        border-color: var(--color-status-neutral-border);
-        cursor: not-allowed;
-        opacity: 0.7;
     }
 
     .step-info {
         padding: 8px 16px;
         background-color: var(--color-status-neutral-soft);
         color: var(--color-ink);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-weight: bold;
     }
 
     .message-box {
         background-color: var(--color-callout-warning-start);
-        border-left: 4px solid var(--color-callout-warning-border);
         padding: 12px;
         margin-bottom: 15px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         color: var(--color-callout-warning-text);
     }
 
@@ -296,7 +284,7 @@
     .array-group {
         background-color: var(--color-surface-elevated);
         padding: 15px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
     }
 
@@ -320,7 +308,7 @@
         align-items: center;
         justify-content: center;
         border: 2px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         background-color: var(--color-surface);
         color: var(--color-ink);
         font-weight: bold;
@@ -330,10 +318,9 @@
 
     .cell.highlight {
         background-color: var(--color-status-success-border);
-        color: var(--color-surface-elevated);
+        color: var(--color-text-on-accent);
         border-color: var(--color-status-success-text);
         transform: scale(1.1);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     .cell.filled {

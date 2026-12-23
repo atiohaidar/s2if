@@ -123,7 +123,7 @@
     <div data-section-id="pendahuluan">
     <NoteSection title="Pendahuluan: Supervised vs Unsupervised Learning">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=0m3s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 0:03 Intro
             </a>
@@ -168,7 +168,7 @@
     <div data-section-id="teknik-unsupervised">
     <NoteSection title="Teknik Unsupervised Lainnya: Clustering & Separation">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=4m38s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 4:38 Clustering
             </a>
@@ -208,7 +208,7 @@
     <div data-section-id="apa-itu-autoencoder">
     <NoteSection title="Apa itu Autoencoder?">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=7m23s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 7:23 Konsep Autoencoder
             </a>
@@ -229,26 +229,26 @@
             Proses ini terdengar membosankan—mengapa kita bersusah payah melatih neural network yang kompleks hanya untuk menduplikasi input? Rahasianya terletak pada bagian tengah arsitektur ini: <strong>The Bottleneck (Leher Botol)</strong>.
         </p>
         
-        <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.25rem; border-radius: 8px; margin: 1.5rem 0;">
-            <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.2rem;">Arsitektur Autoencoder</h4>
+        <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.25rem; border-radius: var(--radius); margin: 1.5rem 0;">
+            <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem;">Arsitektur Autoencoder</h4>
             <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 0.5rem; margin-top: 1rem;">
-                <div style="flex: 1; padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                <div style="flex: 1; padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                     <strong>Input (X)</strong><br><small>High Dim (e.g. 784)</small>
                 </div>
                 <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
-                <div style="flex: 1.2; padding: 0.5rem; background: var(--color-status-info-soft); border: 1px solid var(--color-callout-info-border); border-radius: 4px;">
+                <div style="flex: 1.2; padding: 0.5rem; background: var(--color-status-info-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
                     <strong>Encoder</strong><br><small>Kompresi</small>
                 </div>
                 <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
-                <div style="flex: 0.8; padding: 0.5rem; background: var(--color-status-warning-soft); border: 2px solid var(--color-status-warning-border); border-radius: 4px;">
+                <div style="flex: 0.8; padding: 0.5rem; background: var(--color-status-warning-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
                     <strong>Bottleneck (Z)</strong><br><small>Latent / Embedding (e.g. 32)</small>
                 </div>
                 <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
-                <div style="flex: 1.2; padding: 0.5rem; background: var(--color-status-success-soft); border: 1px solid var(--color-status-done-start); border-radius: 4px;">
+                <div style="flex: 1.2; padding: 0.5rem; background: var(--color-status-success-soft); border: 1px solid transparent; border-radius: var(--radius-sm);">
                     <strong>Decoder</strong><br><small>Rekonstruksi</small>
                 </div>
                 <div style="font-size: 1.2rem; color: var(--color-ink-muted);">➔</div>
-                <div style="flex: 1; padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 4px;">
+                <div style="flex: 1; padding: 0.5rem; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius-sm);">
                     <strong>Output (X̂)</strong><br><small>High Dim (e.g. 784)</small>
                 </div>
             </div>
@@ -300,7 +300,7 @@
     <div data-section-id="cnn-autoencoder">
     <NoteSection title="CNN Autoencoder & Transpose Convolution">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=9m38s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 9:38 CNN Autoencoder
             </a>
@@ -509,7 +509,7 @@ decoder = nn.Sequential(
     <div data-section-id="intrinsic-space">
     <NoteSection title="Intrinsic Space dan Dimension">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=30m17s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 30:17 Intrinsic Dimension
             </a>
@@ -607,7 +607,7 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     <div data-section-id="realita">
     <NoteSection title="Realita di Dunia Nyata: Fitur yang Tersebar">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=35m46s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 35:46 Realita Penyebaran Fitur
             </a>
@@ -631,7 +631,7 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     <div data-section-id="vae">
     <NoteSection title="Variational Autoencoder (VAE)">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=37m11s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 37:11 Konsep VAE
             </a>
@@ -660,12 +660,12 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
             Yang sangat tidak biasa untuk neural network: di dalam VAE terdapat <strong>random number generator</strong>! Decoder menerima input dengan cara melakukan <em>sampling</em> satu vektor laten dari distribusi yang dibuat oleh Encoder. Setiap kali forward pass, vektor yang di-sample sedikit berbeda.
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0;">
-            <div style="background: var(--color-status-neutral-soft); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--color-ink-muted);">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 0;">
+            <div style="background: var(--color-status-neutral-soft); padding: 1rem; border-radius: var(--radius-sm);">
                 <strong>Autoencoder Klasik:</strong><br>
                 Encoder → menghasilkan 1 titik pasti di ruang laten (deterministik). Batas antar-region tajam dan tidak beraturan. Wilayah kosong menghasilkan output rusak.
             </div>
-            <div style="background: var(--color-status-success-soft); padding: 1rem; border-radius: 6px; border-left: 4px solid var(--color-status-done-start);">
+            <div style="background: var(--color-status-success-soft); padding: 1rem; border-radius: var(--radius-sm); border-left: 3px solid var(--color-status-done-start);">
                 <strong>Variational Autoencoder (VAE):</strong><br>
                 Encoder → menghasilkan distribusi probabilitas (μ dan σ). Decoder melakukan <em>sampling</em> acak. Batas menjadi fuzzy, ruang laten menjadi mulus tanpa celah kosong.
             </div>
@@ -710,7 +710,7 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     <div data-section-id="brain-beats-brawn">
     <NoteSection title="Pengalaman di Dunia Nyata: Brain Beats Brawn">
         <div class="section-meta-timestamps">
-            <span class="meta-label">Materi Video:</span>
+            <span class="meta-label">Video</span>
             <a href="{videoBaseUrl}&t=46m48s" target="_blank" rel="noopener noreferrer" class="timestamp-badge">
                 <Play size={12} /> 46:48 Pengalaman DIVISIO
             </a>
@@ -908,22 +908,22 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     .glossary-item {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1rem;
         display: grid;
-        grid-template-columns: 220px 1fr;
+        grid-template-columns: 220px minmax(0, 1fr);
         gap: 1.5rem;
     }
     @media (max-width: 768px) {
         .glossary-item {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 0.5rem;
         }
     }
     .glossary-term {
         font-weight: bold;
-        color: var(--color-binder);
-        font-family: var(--font-handwriting);
+        color: var(--color-ink);
+        font-family: var(--font-display);
         font-size: 1.1rem;
     }
     .glossary-definition {
@@ -955,17 +955,16 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
         bottom: 130%;
         left: 50%;
         transform: translateX(-50%) scale(0.85);
-        background: #fff9c4; /* soft pastel baby yellow */
-        color: #5d4037; /* warm cozy brown text for perfect readability */
+        background: var(--color-callout-warning-start); /* soft pastel baby yellow */
+        color: var(--color-ink); /* warm cozy brown text for perfect readability */
         padding: 0.75rem 1rem;
-        border-radius: 12px;
-        border: 2px solid #fff176;
-        font-family: var(--font-handwriting);
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        font-family: var(--font-display);
         font-size: 0.95rem;
         font-weight: normal;
         width: 260px;
         white-space: normal;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s, transform 0.2s;
@@ -988,7 +987,7 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
         transform: translateX(-50%);
         border-width: 8px 8px 0;
         border-style: solid;
-        border-color: #fff176 transparent;
+        border-color: var(--color-status-wip) transparent;
         opacity: 0;
         transition: opacity 0.2s;
         z-index: 100;
@@ -1000,54 +999,9 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     }
 
     /* Video Timestamp Badges & Containers */
-    .section-meta-timestamps {
-        display: inline-flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 1.25rem;
-        padding: 0.35rem 0.75rem;
-        background: var(--color-surface-soft);
-        border: 1px solid var(--color-line);
-        border-radius: 20px;
-        width: fit-content;
-    }
-
-    .meta-label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--color-ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-right: 0.25rem;
-    }
-
-    .timestamp-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        background: var(--color-status-info-soft);
-        border: 1px solid var(--color-callout-info-border);
-        color: var(--color-binder);
-        padding: 0.15rem 0.55rem;
-        border-radius: 9999px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-decoration: none !important;
-        transition: all 0.2s ease-in-out;
-        vertical-align: middle;
-    }
-
-    .timestamp-badge:hover {
-        background: var(--color-binder);
-        color: var(--color-surface) !important;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
     h3 .timestamp-badge {
         margin-left: 0.5rem;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
     }
 
 </style>

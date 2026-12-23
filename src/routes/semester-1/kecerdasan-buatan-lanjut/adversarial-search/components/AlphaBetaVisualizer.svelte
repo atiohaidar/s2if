@@ -200,7 +200,7 @@
                     nodeAB[nodeId] = { a: alpha, b: beta };
                     if (beta <= alpha && i < node.childIds.length - 1) {
                         for (let j = i + 1; j < node.childIds.length; j++) { prunedEdges.add(`${nodeId}|${node.childIds[j]}`); markPruned(node.childIds[j]); }
-                        addSnap(`✂️ Beta Cutoff!`, `α(${alpha}) ≥ β(${beta}).`, nodeId, null, alpha, beta);
+                        addSnap(`Beta Cutoff!`, `α(${alpha}) ≥ β(${beta}).`, nodeId, null, alpha, beta);
                         break;
                     }
                     addSnap(`Update Alpha ${nodeId}`, `MAX mencari terbesar. α baru: ${alpha}`, nodeId, null, alpha, beta);
@@ -215,7 +215,7 @@
                     nodeAB[nodeId] = { a: alpha, b: beta };
                     if (beta <= alpha && i < node.childIds.length - 1) {
                         for (let j = i + 1; j < node.childIds.length; j++) { prunedEdges.add(`${nodeId}|${node.childIds[j]}`); markPruned(node.childIds[j]); }
-                        addSnap(`✂️ Alpha Cutoff!`, `β(${beta}) ≤ α(${alpha}).`, nodeId, null, alpha, beta);
+                        addSnap(`Alpha Cutoff!`, `β(${beta}) ≤ α(${alpha}).`, nodeId, null, alpha, beta);
                         break;
                     }
                     addSnap(`Update Beta ${nodeId}`, `MIN mencari terkecil. β baru: ${beta}`, nodeId, null, alpha, beta);
@@ -280,7 +280,7 @@
         <div class="algo-label">
             <span class="algo-badge">Alpha-Beta Pruning</span>
             <span class="goal-label">Langkah {step}/{maxStep}</span>
-            {#if prunedCount > 0}<span class="metric-badge">✂️ {prunedCount} dipangkas</span>{/if}
+            {#if prunedCount > 0}<span class="metric-badge">{prunedCount} dipangkas</span>{/if}
         </div>
         
         <div class="case-selector">
@@ -292,12 +292,12 @@
         </div>
 
         <div class="playback-controls">
-            <button class="action-btn" onclick={prev} disabled={step === 0}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg></button>
-            <button class="action-btn play-btn" onclick={togglePlay}>
+            <button class="action-btn" onclick={prev} disabled={step === 0} aria-label="Mundur"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6" /></svg></button>
+            <button class="action-btn play-btn" onclick={togglePlay} aria-label={isPlaying ? "Pause" : "Play"}>
                 {#if isPlaying}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                 {:else}<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{/if}
             </button>
-            <button class="action-btn" onclick={next} disabled={step >= maxStep}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg></button>
+            <button class="action-btn" onclick={next} disabled={step >= maxStep} aria-label="Maju"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6" /></svg></button>
             <button class="action-btn" onclick={reset}>Reset</button>
         </div>
     </div>
@@ -305,8 +305,8 @@
     <div class="visualizer-grid">
         <div class="side-panel">
             <div class="status-panel">
-                <p class="case-title">📂 {cases[currentCaseKey].title}</p>
-                <p class="action-text"><strong>🎯 {snap.action}</strong></p>
+                <p class="case-title">{cases[currentCaseKey].title}</p>
+                <p class="action-text"><strong>{snap.action}</strong></p>
                 <p class="detail-text">{snap.detail}</p>
             </div>
 
@@ -324,7 +324,7 @@
             </div>
 
             {#if snap.goalReached}
-                <div class="goal-alert">🏆 Hasil: <strong>{snap.computedValues[cases[currentCaseKey].tree.id]}</strong></div>
+                <div class="goal-alert">Hasil: <strong>{snap.computedValues[cases[currentCaseKey].tree.id]}</strong></div>
             {/if}
 
             <div class="legend-box">
@@ -397,39 +397,39 @@
 </div>
 
 <style>
-    .visualizer-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: 16px; margin: 1.5rem 0; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .visualizer-card { background: var(--color-surface-elevated); border: 1px solid var(--color-line); border-radius: var(--radius); margin: 1.5rem 0; overflow: hidden; }
     .progress-container { height: 6px; background: var(--color-surface-soft); }
     .progress-bar { height: 100%; background: var(--color-binder); transition: width 0.3s ease; }
-    .top-controls { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-surface-elevated) 95%, black); flex-wrap: wrap; gap: 0.75rem; }
-    .case-selector { display: flex; gap: 0.35rem; background: var(--color-surface-soft); padding: 0.25rem; border-radius: 10px; }
-    .case-btn { border: none; background: transparent; color: var(--color-ink-soft); padding: 0.4rem 0.6rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-    .case-btn.active { background: var(--color-surface-elevated); color: var(--color-binder); box-shadow: var(--shadow-sm); }
-    .algo-badge { background: var(--color-binder); color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem; }
-    .goal-label { font-size: 0.8rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: 6px; }
-    .metric-badge { font-size: 0.8rem; color: var(--color-status-error-text); font-weight: 700; padding: 0.3rem 0.6rem; background: var(--color-status-warning-soft); border-radius: 6px; border: 1px solid var(--color-status-warning-border); }
+    .top-controls { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-surface-elevated) 95%, var(--color-ink)); flex-wrap: wrap; gap: 0.75rem; }
+    .case-selector { display: flex; gap: 0.35rem; background: var(--color-surface-soft); padding: 0.25rem; border-radius: var(--radius); }
+    .case-btn { border: none; background: transparent; color: var(--color-ink-soft); padding: 0.4rem 0.6rem; border-radius: var(--radius); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .case-btn.active { background: var(--color-surface-elevated); color: var(--color-ink); }
+    .algo-badge { background: var(--color-binder); color: var(--color-text-on-accent); padding: 0.4rem 0.8rem; border-radius: var(--radius); font-weight: 700; font-size: 0.85rem; }
+    .goal-label { font-size: 0.8rem; color: var(--color-ink-soft); padding: 0.3rem 0.6rem; background: var(--color-surface-soft); border-radius: var(--radius-sm); }
+    .metric-badge { font-size: 0.8rem; color: var(--color-status-warning-text); font-weight: 700; padding: 0.3rem 0.6rem; background: var(--color-status-warning-soft); border-radius: var(--radius-sm); border: 1px solid var(--color-status-warning-border); }
     .playback-controls { display: flex; gap: 0.4rem; }
-    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); border-radius: 8px; padding: 0.4rem 0.7rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
-    .play-btn { background: var(--color-binder); color: white; border: none; }
+    .action-btn { border: 1px solid var(--color-line); background: var(--color-surface-elevated); border-radius: var(--radius); padding: 0.4rem 0.7rem; cursor: pointer; font-size: 0.85rem; font-weight: 700; color: var(--color-ink); }
+    .play-btn { background: var(--color-surface-muted); color: var(--color-ink); border: none; }
     .visualizer-grid { display: grid; grid-template-columns: 260px 1fr; min-height: 400px; }
     .side-panel { background: var(--color-surface-soft); padding: 1.25rem; border-right: 1px solid var(--color-line); display: flex; flex-direction: column; gap: 0.8rem; }
-    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
-    .case-title { font-size: 0.7rem; font-weight: 800; color: var(--color-binder); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .status-panel { background: var(--color-surface-elevated); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+    .case-title { font-size: 0.75rem; font-weight: 800; color: var(--color-ink); margin-bottom: 0.4rem; }
     .action-text { font-size: 0.85rem; margin-bottom: 0.3rem; }
     .detail-text { font-size: 0.75rem; color: var(--color-ink-soft); line-height: 1.4; }
-    .decision-panel { background: var(--color-status-info-soft); padding: 0.8rem; border-radius: 10px; border-left: 3px solid var(--color-status-info-border); display: flex; flex-direction: column; gap: 0.5rem; }
+    .decision-panel { background: var(--color-status-info-soft); padding: 0.8rem; border-radius: var(--radius); display: flex; flex-direction: column; gap: 0.5rem; }
     .ab-row { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 700; font-family: var(--font-mono); }
-    .ab-label { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: white; font-size: 0.75rem; }
-    .ab-alpha { background: #3b82f6; } .ab-beta { background: #ec4899; }
-    .ab-owner { font-size: 0.65rem; color: var(--color-ink-soft); width: 30px; }
-    .goal-alert { background: var(--color-status-success-soft); padding: 0.6rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 0.85rem; }
+    .ab-label { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); color: var(--color-text-on-accent); font-size: 0.75rem; }
+    .ab-alpha { background: var(--color-link); } .ab-beta { background: var(--color-plum); }
+    .ab-owner { font-size: 0.75rem; color: var(--color-ink-soft); width: 30px; }
+    .goal-alert { background: var(--color-status-success-soft); padding: 0.6rem; border-radius: var(--radius); text-align: center; font-weight: 700; font-size: 0.85rem; }
     .legend-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--color-line); }
-    .legend { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.7rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.75rem; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid var(--color-line); }
-    .dot.visited { background: var(--color-status-success-soft); }
+    .dot.visited { background: var(--color-status-success-soft); border-color: var(--color-status-success-border); }
     .dot.pruned { background: var(--color-status-warning-soft); border: 1.5px dashed var(--color-accent); }
     .main-canvas { padding: 1rem; display: flex; flex-direction: column; justify-content: center; }
     .tree-svg { width: 100%; height: auto; overflow: visible; }
-    .edge-line { stroke: #444; stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
+    .edge-line { stroke: var(--color-note-lines); stroke-width: 3; transition: all 0.3s; opacity: 0.8; }
     .edge-line.edge-visited { opacity: 1; stroke: var(--color-ink-strong); }
     .edge-line.edge-expansion { stroke: var(--color-status-success-start); stroke-width: 5; opacity: 1; }
     .edge-line.edge-solution { stroke: var(--color-callout-warning-border); stroke-width: 6; opacity: 1; }
@@ -442,11 +442,11 @@
     .node.current polygon, .node.current rect { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; }
     .node.on-solution polygon, .node.on-solution rect { fill: var(--color-highlight); stroke: var(--color-callout-warning-border); stroke-width: 3; }
     .node.is-pruned polygon, .node.is-pruned rect { fill: var(--color-status-warning-soft); stroke: var(--color-accent); stroke-dasharray: 4 3; opacity: 0.4; }
-    .node-label { fill: var(--color-ink-strong); font-size: 13px; text-anchor: middle; font-family: var(--font-handwriting); font-weight: bold; }
+    .node-label { fill: var(--color-ink-strong); font-size: 13px; text-anchor: middle; font-family: var(--font-display); font-weight: bold; }
     .node-ab-labels { pointer-events: none; }
     .node-ab-text { font-size: 9px; fill: var(--color-ink-soft); font-family: var(--font-mono); font-weight: bold; text-anchor: end; }
     .value-badge rect { fill: var(--color-status-success-start); stroke: none; }
-    .value-badge text { fill: #1a1a1a; font-size: 11px; text-anchor: middle; font-weight: 800; font-family: var(--font-mono); }
+    .value-badge text { fill: var(--color-text-on-accent); font-size: 11px; text-anchor: middle; font-weight: 800; font-family: var(--font-mono); }
     .leaf-value { fill: var(--color-binder); font-size: 12px; text-anchor: middle; font-weight: 700; font-family: var(--font-mono); }
     @media (max-width: 900px) { .visualizer-grid { grid-template-columns: 1fr; } .side-panel { border-right: none; border-bottom: 1px solid var(--color-line); max-height: 250px; } }
 </style>

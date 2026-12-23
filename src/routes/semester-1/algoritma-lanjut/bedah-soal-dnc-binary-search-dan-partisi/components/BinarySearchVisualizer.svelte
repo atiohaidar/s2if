@@ -7,7 +7,7 @@
     let mid = $state<number | null>(null);
     let comparisons = $state(0);
     let finished = $state(false);
-    let message = $state("Klik Next untuk mulai binary search.");
+    let message = $state("Belum mulai");
 
     type Snapshot = {
         low: number;
@@ -26,7 +26,7 @@
         mid = null;
         comparisons = 0;
         finished = false;
-        message = "Klik Next untuk mulai binary search.";
+        message = "Belum mulai";
         history = [];
     }
 
@@ -107,8 +107,8 @@
 <style>
     .visualizer-container {
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-binder);
-        border-radius: 12px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1rem 0 1.25rem;
     }
@@ -143,17 +143,12 @@
 
     button {
         border: none;
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.5rem 0.9rem;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
         cursor: pointer;
-        font-weight: 600;
-    }
-
-    button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+        font-weight: 700;
     }
 
     .meta {
@@ -171,7 +166,7 @@
     .cell {
         width: 58px;
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         text-align: center;
         background: var(--color-paper);
         padding: 0.35rem 0.25rem;
@@ -194,7 +189,7 @@
 
     .idx {
         display: block;
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         opacity: 0.8;
     }
 
@@ -206,8 +201,7 @@
 
     .message {
         background: var(--color-surface-soft);
-        border-left: 4px solid var(--color-binder);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.65rem 0.75rem;
         font-size: 0.92rem;
     }

@@ -133,11 +133,10 @@
 <style>
   .lomuto-trace {
     background: var(--color-surface-elevated);
-    border: 2px solid var(--color-line);
-    border-radius: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
     padding: 1.5rem;
     margin: 1rem 0;
-    box-shadow: var(--shadow-sm);
   }
 
   .trace-header {
@@ -160,22 +159,12 @@
 
   button {
     padding: 0.4rem 0.8rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-line);
     background: var(--color-surface);
     cursor: pointer;
     font-size: 0.85rem;
     transition: all 0.2s;
-  }
-
-  button:hover:not(:disabled) {
-    background: var(--color-link);
-    color: white;
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
   }
 
   .array-view {
@@ -201,7 +190,7 @@
     justify-content: center;
     background: var(--color-surface);
     border: 2px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-weight: bold;
     transition: all 0.3s;
   }
@@ -232,7 +221,7 @@
   }
 
   .p-i { color: var(--color-link); }
-  .p-j { color: var(--color-status-wip); }
+  .p-j { color: var(--color-callout-warning-text); }
 
   .idx-label {
     font-size: 0.7rem;
@@ -263,14 +252,13 @@
 
   .pivot-dot {
     background: var(--color-accent);
-    border: 1px dashed var(--color-accent-border, var(--color-line));
+    border: 1px dashed var(--color-accent);
   }
 
   .description {
     background: var(--color-surface);
     padding: 0.75rem 1rem;
-    border-radius: 8px;
-    border-left: 4px solid var(--color-link);
+    border-radius: var(--radius);
     min-height: 3rem;
     display: flex;
     align-items: center;
@@ -288,7 +276,7 @@
     color: var(--color-status-success-text);
     border: 1px solid var(--color-status-success-border);
     padding: 0.25rem 0.75rem;
-    border-radius: 20px;
+    border-radius: 999px;
     font-weight: bold;
     font-size: 0.85rem;
     white-space: nowrap;

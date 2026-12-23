@@ -337,12 +337,12 @@ pakai offset: idx = value - 5
             Secara umum, ini adalah mencari nilai <code>x</code> terkecil sehingga <code>C[x] &ge; k</code>.
         </p>
         
-        <div class="explanation-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1rem;">
-            <div class="explanation-card" style="background: var(--color-surface-soft); padding: 1rem; border-radius: 8px;">
+        <div class="explanation-grid" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; margin-bottom: 1rem;">
+            <div class="explanation-card" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius);">
                 <h4 style="margin-top: 0;">Cara 1: Linear Scan — O(K)</h4>
                 <p style="font-size: 0.9rem;">Iterasi dari indeks 0 sampai ketemu nilai yang memenuhi syarat. Cocok jika K kecil.</p>
             </div>
-            <div class="explanation-card" style="background: var(--color-surface-soft); padding: 1rem; border-radius: 8px;">
+            <div class="explanation-card" style="background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius);">
                 <h4 style="margin-top: 0;">Cara 2: Binary Search — O(log K)</h4>
                 <p style="font-size: 0.9rem;">Karena array kumulatif <code>C</code> pasti terurut naik, kita bisa pakai Binary Search untuk cari nilai target.</p>
             </div>
@@ -392,8 +392,8 @@ median <- find_kth(ceil(N/2), C, K)`}
 
         <KthElementVisualizer />
 
-        <div class="explanation-box" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: 10px; margin-top: 1rem; border: 1px solid var(--color-line);">
-            <h4 style="margin-top: 0; color: var(--color-primary);">📌 Memahami Variabel Kunci</h4>
+        <div class="explanation-box" style="background: var(--color-surface-soft); padding: 1.5rem; border-radius: var(--radius); margin-top: 1rem; border: 1px solid var(--color-line);">
+            <h4 style="margin-top: 0; color: var(--color-link);">📌 Memahami Variabel Kunci</h4>
             <ul style="list-style: none; padding: 0;">
                 <li style="margin-bottom: 1rem;">
                     <strong>k (Target):</strong> Posisi urutan yang dicari (contoh: k=5 berarti kita cari data urutan ke-5). 

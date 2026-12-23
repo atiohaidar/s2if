@@ -20,14 +20,14 @@
     let visited = $state(new Set<string>(['A']));
     let activeNode = $state<string | null>(null);
     let totalWeight = $state(0);
-    let stepDescription = $state("Klik 'Next Step' untuk melihat proses Prim membangun Minimum Spanning Tree (MST).");
+    let stepDescription = $state("Minimum Spanning Tree (MST).");
 
     function reset() {
         mstEdges = new Set();
         visited = new Set(['A']);
         activeNode = null;
         totalWeight = 0;
-        stepDescription = "Klik 'Next Step' untuk melihat proses Prim membangun Minimum Spanning Tree (MST).";
+        stepDescription = "Minimum Spanning Tree (MST).";
     }
 
     function nextStep() {
@@ -73,7 +73,7 @@
 <div class="simulator-container">
     <div class="controls">
         <button class="btn primary" onclick={nextStep} disabled={visited.size === nodes.length}>
-            Next Step
+            Next
         </button>
         <button class="btn secondary" onclick={reset}>Reset</button>
     </div>
@@ -104,30 +104,29 @@
     />
 
     <GraphLegend items={[
-        { color: '#fff', label: 'Belum Terhubung' },
-        { color: '#4cd964', label: 'Terhubung MST' },
-        { color: '#4cd964', label: 'Sisi MST', type: 'edge' },
-        { color: '#ff9500', label: 'Node Baru Aktif' }
+        { color: 'var(--color-surface-elevated)', label: 'Belum Terhubung' },
+        { color: 'var(--color-status-done)', label: 'Terhubung MST' },
+        { color: 'var(--color-status-done)', label: 'Sisi MST', type: 'edge' },
+        { color: 'var(--color-accent)', label: 'Node Baru Aktif' }
     ]} />
 </div>
 
 <style>
     .simulator-container {
-        border: 1px solid var(--border-color, #eee);
-        border-radius: 16px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.5rem;
-        background: var(--card-bg, #fff);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        background: var(--color-surface-elevated);
     }
     .controls { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
-    .btn { padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; }
-    .primary { background: #4cd964; color: white; }
-    .secondary { background: #f0f0f5; color: #333; }
+    .btn { padding: 0.6rem 1.2rem; border-radius: var(--radius); font-weight: 700; cursor: pointer; border: none; }
+    .primary { background: var(--color-surface-muted); color: var(--color-ink); }
+    .secondary { border: 1px solid var(--color-line); background: var(--color-surface-elevated); color: var(--color-ink); }
     .stats-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-    .stat-item { background: #f9f9fb; padding: 0.8rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .weight-value { font-size: 1.5rem; font-weight: bold; color: #4cd964; }
+    .stat-item { background: var(--color-surface-soft); padding: 0.8rem; border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; }
+    .weight-value { font-size: 1.5rem; font-weight: bold; color: var(--color-status-success-text); }
     .list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
-    .visited { background: #4cd964; color: white; }
-    .description { margin: 1rem 0; font-style: italic; color: #666; min-height: 2.5em; }
+    .badge { padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: bold; }
+    .visited { background: var(--color-status-done); color: var(--color-text-on-accent); }
+    .description { margin: 1rem 0; font-style: italic; color: var(--color-ink-muted); min-height: 2.5em; }
 </style>

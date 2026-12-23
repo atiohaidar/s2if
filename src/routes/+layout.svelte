@@ -1,6 +1,8 @@
 <script lang="ts">
     import "../app.css";
     import Sidebar from "$lib/components/Sidebar.svelte";
+    import TopicBar from "$lib/components/TopicBar.svelte";
+    import ThemeIcon from "$lib/components/ThemeIcon.svelte";
     import NotesPanel from "$lib/components/NotesPanel.svelte";
     import InlineAnnotator from "$lib/components/InlineAnnotator.svelte";
     import { browser } from "$app/environment";
@@ -261,29 +263,27 @@
         class:sidebar-open={sidebarOpen}
         class:notes-open={notesOpen}
     >
-        <!-- Sidebar Toggle Button -->
         <button
             bind:this={sidebarToggleEl}
             class="sidebar-toggle"
             onclick={toggleSidebar}
-            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            aria-label={sidebarOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={sidebarOpen}
             aria-controls="primary-sidebar"
         >
-            <span class="sidebar-toggle-icon" aria-hidden="true">{sidebarOpen ? "◀" : "▶"}</span>
-            <span class="sidebar-toggle-label">{sidebarOpen ? "Tutup" : "Navigasi"}</span>
+            <ThemeIcon name="menu" size={18} />
         </button>
 
         {#if sidebarOpen}
             <button
                 class="sidebar-backdrop"
                 onclick={closeSidebar}
-                aria-label="Tutup sidebar"
+                aria-label="Tutup menu"
                 tabindex="-1"
             ></button>
         {/if}
 
-        <!-- Sidebar Navigation -->
+        <!-- Menu: a panel on wide screens, a sheet from the bottom on phones -->
         <aside
             bind:this={sidebarEl}
             id="primary-sidebar"
@@ -294,15 +294,17 @@
             aria-label="Navigasi utama"
             onclick={handleSidebarClick}
         >
-            <Sidebar theme={theme} onToggleTheme={toggleTheme} />
+            <Sidebar theme={theme} onToggleTheme={toggleTheme} onClose={closeSidebar} />
         </aside>
 
         <!-- Main Content Area -->
         <main bind:this={mainContentEl} class="main-content">
+            <!-- The menu, Video and Catatan buttons float above this strip -->
+            <div class="top-bar"></div>
             <div class="notebook-page">
-                <div class="margin-line"></div>
                 {@render children()}
             </div>
+            <TopicBar />
         </main>
 
         <!-- Notes Panel (Right side) -->
@@ -312,9 +314,77 @@
 {/if}
 
 <style>
+    /* Space taken by an open panel; the floating buttons use it too */
     .app-container {
+        --inset-left: 0px;
+        --inset-right: 0px;
         display: flex;
         min-height: 100vh;
+    }
+
+    @media (min-width: 769px) {
+        .app-container.sidebar-open {
+            --inset-left: 280px;
+        }
+
+        .app-container.notes-open {
+            --inset-right: var(--notes-width, 320px);
+        }
+
+        /* Attribute set on body by VideoSidebar */
+        :global(body[data-video-sidebar-open]) .app-container {
+            --inset-right: 340px;
+        }
+    }
+
+    .main-content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        margin-left: var(--inset-left);
+        margin-right: var(--inset-right);
+        transition:
+            margin-left 0.2s ease,
+            margin-right 0.2s ease;
+    }
+
+    .notebook-page {
+        flex: 1;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        flex: none;
+        height: var(--top-bar);
+        background: var(--color-paper);
+    }
+
+    .sidebar-toggle {
+        position: fixed;
+        top: 8px;
+        left: calc(var(--inset-left) + 12px);
+        z-index: 90;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius);
+        background: none;
+        color: var(--color-ink);
+        transition: left 0.2s ease;
+    }
+
+    .sidebar-toggle:hover {
+        background: var(--color-surface-soft);
     }
 
     .sidebar {
@@ -322,162 +392,56 @@
         left: 0;
         top: 0;
         bottom: 0;
-        width: 280px;
-        background: linear-gradient(
-            180deg,
-            var(--color-surface-muted) 0%,
-            var(--color-surface-elevated) 50%,
-            var(--color-surface-soft) 100%
-        );
-        color: var(--color-ink-strong);
-        overflow-y: auto;
-        transform: translateX(-100%);
-        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 100;
-        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
-        border-right: 3px solid var(--color-binder);
+        box-sizing: border-box;
+        width: 280px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--color-surface);
+        border-right: 1px solid var(--color-line);
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+    }
+
+    .sidebar.open {
+        transform: none;
     }
 
     .sidebar-backdrop {
         display: none;
-        border: none;
-        cursor: pointer;
     }
 
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .main-content {
-        flex: 1;
-        margin-left: 0;
-        margin-right: 0;
-        transition:
-            margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-            margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        width: 100%;
-    }
-
-    /* Desktop behavior: Push content from both sides */
-    @media (min-width: 769px) {
-        .sidebar-open .main-content {
-            margin-left: 280px;
-        }
-
-        .notes-open .main-content {
-            margin-right: var(--notes-width, 320px);
-        }
-    }
-
-    /* Video sidebar pushes content too (attribute set on body by VideoSidebar component) */
-    @media (min-width: 769px) {
-        :global(body[data-video-sidebar-open]) .main-content {
-            margin-right: 340px;
-        }
-    }
-
-    /* Toggle Button - Bookmark Style */
-    .sidebar-toggle {
-        position: fixed;
-        top: 1.5rem;
-        left: 0;
-        z-index: 101;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
-        border: none;
-        width: 48px;
-        height: 48px;
-        border-radius: 0 8px 8px 0;
-        font-size: 1.25rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-    }
-
-    .sidebar-toggle:hover,
-    .sidebar-toggle:focus-visible {
-        width: 116px;
-        background: var(--color-binder);
-    }
-
-    .sidebar-toggle-icon {
-        font-size: 1.25rem;
-        line-height: 1;
-    }
-
-    .sidebar-toggle-label {
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        max-width: 0;
-        opacity: 0;
-        overflow: hidden;
-        transition: max-width 0.2s ease, opacity 0.2s ease;
-    }
-
-    .sidebar-toggle:hover .sidebar-toggle-label,
-    .sidebar-toggle:focus-visible .sidebar-toggle-label {
-        max-width: 72px;
-        opacity: 1;
-    }
-
-    /* Move toggle button when sidebar is open */
-    .sidebar-open .sidebar-toggle {
-        left: 280px;
-        border-radius: 0 8px 8px 0;
-        background: #a0522d;
-        opacity: 0.9;
-        width: 48px;
-    }
-
-    .sidebar-open .sidebar-toggle:hover {
-        background: var(--color-binder);
-        opacity: 1;
-    }
-
-    /* Mobile Responsive */
     @media (max-width: 768px) {
+        .sidebar-toggle {
+            top: 6px;
+            left: 6px;
+        }
+
         .sidebar {
+            top: auto;
+            right: 0;
             width: 100%;
-            max-width: 280px;
+            max-height: 85vh;
+            max-height: 85dvh;
+            padding-bottom: env(safe-area-inset-bottom);
+            border-right: 0;
+            border-radius: 20px 20px 0 0;
+            transform: translateY(100%);
         }
 
-        /* On mobile, content is NOT pushed, sidebar is overlay */
-        .sidebar-open .main-content {
-            margin-left: 0;
-        }
-
-        .notes-open .main-content {
-            margin-right: 0;
+        .sidebar.open {
+            box-shadow: var(--shadow-float);
+            transform: none;
         }
 
         .sidebar-backdrop {
             display: block;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
             z-index: 99;
-            border: none;
-        }
-
-        /* Toggle button stays visible or moves */
-        .sidebar-open .sidebar-toggle {
-            left: 240px;
-            width: 48px;
-        }
-
-        .sidebar-toggle:hover {
-            width: 48px;
-        }
-
-        .sidebar-toggle-label {
-            display: none;
+            min-height: 0;
+            border: 0;
+            background: rgba(28, 29, 27, 0.36);
         }
     }
 </style>

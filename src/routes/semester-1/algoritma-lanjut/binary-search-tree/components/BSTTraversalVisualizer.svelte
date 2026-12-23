@@ -107,7 +107,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>🔄 Visualisasi Traversal BST</h4>
+        <h4>Traversal BST</h4>
         <div class="tabs">
             {#each (['inorder', 'preorder', 'postorder'] as const) as m}
                 <button class:active={mode === m} onclick={() => setMode(m)}>
@@ -165,10 +165,10 @@
         </div>
 
         <div class="result-panel">
-            <div class="result-title">📋 Urutan Kunjungan</div>
+            <div class="result-title">Urutan Kunjungan</div>
             <div class="result-chips">
                 {#if result.length === 0}
-                    <p class="result-empty">Klik "Mulai" untuk melihat urutan kunjungan simpul.</p>
+                    <p class="result-empty">Belum mulai</p>
                 {:else}
                     {#each result as val, i}
                         <span class="chip" class:latest={i === result.length - 1}>
@@ -182,14 +182,14 @@
             </div>
             {#if !isPlaying && result.length > 0}
                 <div class="result-note">
-                    💡 {descriptions[mode].use}
+                    {descriptions[mode].use}
                 </div>
             {/if}
             <div class="result-actions">
                 <button class="viz-btn primary" onclick={play} disabled={isPlaying}>
-                    {isPlaying ? '⏳ Berjalan...' : '▶ Mulai'}
+                    {isPlaying ? 'Berjalan' : 'Mulai'}
                 </button>
-                <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+                <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
             </div>
         </div>
     </div>
@@ -199,7 +199,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -217,29 +217,29 @@
         gap: 0.25rem;
         background: var(--color-surface);
         padding: 0.25rem;
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .tabs button {
         border: none;
         background: none;
         padding: 0.35rem 0.7rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         color: var(--color-ink-soft);
         transition: all 0.2s;
     }
     .tabs button.active {
-        background: var(--color-link);
+        background: var(--color-binder);
         color: var(--color-text-on-accent);
     }
 
     .desc-bar {
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.6rem 0.8rem;
         margin-bottom: 1rem;
         font-size: 0.82rem;
@@ -261,7 +261,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -269,7 +269,7 @@
 
     .result-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.75rem;
         display: flex;
@@ -299,9 +299,9 @@
     }
     .chip {
         background: var(--color-status-info-soft);
-        border: 1px solid var(--color-callout-info-border);
+        border: 1px solid transparent;
         padding: 0.25rem 0.6rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         font-size: 0.82rem;
         font-weight: 700;
         color: var(--color-ink-strong);
@@ -313,12 +313,12 @@
         border-color: var(--color-link);
     }
     .arrow {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
     }
     .result-note {
         background: var(--color-surface-soft);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         padding: 0.4rem 0.6rem;
         font-size: 0.78rem;
         color: var(--color-ink-soft);
@@ -332,16 +332,15 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.8rem;
         transition: all 0.2s;
         flex: 1;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
-    .viz-btn.secondary { background: var(--color-surface-soft); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
+    .viz-btn.secondary { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
 
     @keyframes popIn {
         0% { opacity: 0; transform: scale(0.5); }

@@ -192,9 +192,9 @@
 
 <style>
     .visualizer-container {
-        background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface-soft));
-        border: 2px solid var(--color-binder);
-        border-radius: 16px;
+        background: var(--color-surface-soft);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1rem 0 1.25rem;
     }
@@ -214,7 +214,7 @@
     }
 
     .step-title {
-        color: var(--color-text-muted);
+        color: var(--color-ink-muted);
         font-size: 0.92rem;
         margin-top: 0.15rem;
     }
@@ -238,17 +238,12 @@
 
     button {
         border: none;
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.5rem 0.9rem;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
         cursor: pointer;
-        font-weight: 600;
-    }
-
-    button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+        font-weight: 700;
     }
 
     .meta {
@@ -259,7 +254,7 @@
     .query-card,
     .panel,
     .result-card {
-        border-radius: 14px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         background: var(--color-paper);
         padding: 0.9rem;
@@ -272,9 +267,7 @@
     .query-label {
         display: inline-block;
         font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--color-text-muted);
+        color: var(--color-ink-muted);
         margin-bottom: 0.35rem;
     }
 
@@ -286,7 +279,7 @@
 
     .query-card p {
         margin-top: 0.35rem;
-        color: var(--color-text-muted);
+        color: var(--color-ink-muted);
     }
 
     .grid {
@@ -306,7 +299,7 @@
         justify-content: space-between;
         gap: 0.75rem;
         align-items: center;
-        border-radius: 10px;
+        border-radius: var(--radius);
         padding: 0.5rem 0.6rem;
         margin-bottom: 0.45rem;
         background: var(--color-surface-soft);
@@ -332,11 +325,11 @@
     }
 
     .score-bar-ya {
-        background: linear-gradient(90deg, #1f7a4d, #4caf50);
+        background: var(--color-status-done);
     }
 
     .score-bar-tidak {
-        background: linear-gradient(90deg, #8b2d2d, #ef5350);
+        background: var(--color-status-warning-border);
     }
 
     .result-card {
@@ -348,7 +341,7 @@
     }
 
     .winner {
-        color: var(--color-binder);
+        color: var(--color-ink);
         text-align: right;
         white-space: nowrap;
     }
@@ -362,7 +355,7 @@
 
     .feature-item {
         border: 1px solid var(--color-line);
-        border-radius: 10px;
+        border-radius: var(--radius);
         padding: 0.65rem;
         background: var(--color-surface-soft);
     }
@@ -374,7 +367,7 @@
     }
 
     .feature-item small {
-        color: var(--color-text-muted);
+        color: var(--color-ink-muted);
     }
 
     @media (max-width: 768px) {

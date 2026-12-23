@@ -481,28 +481,27 @@ while not stop_condition:
 <style>
   .bio-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     margin: 1.5rem 0;
   }
   .bio-card {
     background: var(--color-surface-soft);
     padding: 1.5rem;
-    border-radius: 16px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     text-align: center;
   }
   .bio-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-  .bio-card h4 { margin: 0 0 0.5rem; color: var(--color-binder); }
+  .bio-card h4 { margin: 0 0 0.5rem; color: var(--color-ink); }
   .bio-card p { font-size: 0.85rem; margin-bottom: 1rem; }
   .bio-analogy { font-size: 0.8rem; font-style: italic; color: var(--color-ink-soft); border-top: 1px solid var(--color-line); padding-top: 0.75rem; }
 
   .example-box {
     background: var(--color-surface-elevated);
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     margin: 1rem 0;
-    border-left: 4px solid var(--color-binder);
   }
   .example-box h4 { margin-top: 0; font-size: 0.95rem; margin-bottom: 0.75rem; }
   .example-box ul { margin: 0; padding-left: 1.25rem; font-size: 0.85rem; }
@@ -515,72 +514,70 @@ while not stop_condition:
     padding: 1.5rem;
     background: var(--color-surface-soft);
     color: var(--color-ink-strong);
-    border-radius: 16px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
-  .mindset-header { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-binder); }
+  .mindset-header { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-ink); }
   .config-mindset p { font-size: 0.9rem; line-height: 1.6; }
   .analogy-card { 
     margin-top: 1rem; 
     padding: 1rem; 
     background: var(--color-surface-elevated); 
-    border-radius: 10px; 
-    border-left: 4px solid var(--color-binder); 
+    border-radius: var(--radius);
   }
-  .analogy-card strong { display: block; margin-bottom: 0.25rem; color: var(--color-binder); }
+  .analogy-card strong { display: block; margin-bottom: 0.25rem; color: var(--color-ink); }
   .analogy-card p { margin: 0; font-size: 0.85rem; font-style: italic; color: var(--color-ink-soft); }
 
   .premature-box {
     margin: 1rem 0;
     padding: 1.25rem;
     background: var(--color-surface-soft);
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
-  .premature-box h4 { margin-top: 0; color: var(--color-binder); margin-bottom: 0.75rem; }
+  .premature-box h4 { margin-top: 0; color: var(--color-ink); margin-bottom: 0.75rem; }
   .premature-box p { font-size: 0.85rem; margin-bottom: 0.75rem; }
 
   .meta-explanation {
     margin-top: 1.5rem;
     padding: 1.25rem;
     background: var(--color-surface-soft);
-    border-radius: 12px;
-    border-left: 4px solid var(--color-binder);
+    border-radius: var(--radius);
   }
-  .meta-explanation h4 { margin-top: 0; color: var(--color-binder); margin-bottom: 0.5rem; }
+  .meta-explanation h4 { margin-top: 0; color: var(--color-ink); margin-bottom: 0.5rem; }
   .meta-explanation p { font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.5rem; }
   .analogy-text { font-style: italic; color: var(--color-ink-soft); }
 
-  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .glossary-item { font-size: 0.85rem; background: var(--color-surface-soft); padding: 0.5rem; border-radius: 6px; }
+  .glossary-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+  .glossary-item { font-size: 0.85rem; background: var(--color-surface-soft); padding: 0.5rem; border-radius: var(--radius-sm); }
 
-  .encoding-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0; }
-  .e-card { background: var(--color-surface-soft); padding: 1rem; border-radius: 12px; border: 1px solid var(--color-line); }
-  .e-card strong { color: var(--color-binder); display: block; margin-bottom: 0.25rem; }
+  .encoding-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
+  .e-card { background: var(--color-surface-soft); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--color-line); }
+  .e-card strong { color: var(--color-ink); display: block; margin-bottom: 0.25rem; }
   .e-card p { font-size: 0.8rem; margin: 0; }
 
-  .component-deep-dive { background: var(--color-surface-elevated); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--color-binder); margin-top: 1rem; }
+  .component-deep-dive { background: var(--color-surface-elevated); padding: 1rem; border-radius: var(--radius); margin-top: 1rem; }
   .component-deep-dive h4 { margin-top: 0; font-size: 0.9rem; margin-bottom: 0.5rem; }
   .component-deep-dive ul { margin: 0; padding-left: 1.25rem; font-size: 0.85rem; }
 
   .case-studies { margin-top: 2rem; }
-  .case-studies h4 { color: var(--color-binder); }
-  .case-studies ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .case-studies li { background: var(--color-surface-soft); padding: 0.5rem; border-radius: 6px; list-style: none; font-size: 0.85rem; }
+  .case-studies h4 { color: var(--color-ink); }
+  .case-studies ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
+  .case-studies li { background: var(--color-surface-soft); padding: 0.5rem; border-radius: var(--radius-sm); list-style: none; font-size: 0.85rem; }
 
-  .conclusion-box { margin-top: 2rem; padding: 1.25rem; background: var(--color-surface-soft); border-radius: 12px; border: 2px dashed var(--color-line); }
+  .conclusion-box { margin-top: 2rem; padding: 1.25rem; background: var(--color-surface-soft); border-radius: var(--radius); border: 1px dashed var(--color-line); }
   .conclusion-box h4 { margin-top: 0; }
 
   .selection-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     margin: 1.5rem 0;
   }
   .selection-card {
     background: var(--color-surface-soft);
     padding: 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
   .sel-header {
@@ -590,7 +587,7 @@ while not stop_condition:
     margin-bottom: 0.75rem;
   }
   .sel-icon { font-size: 1.5rem; }
-  .selection-card h4 { margin: 0; color: var(--color-binder); font-size: 1.05rem; }
+  .selection-card h4 { margin: 0; color: var(--color-ink); font-size: 1.05rem; }
   .selection-card p { font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.75rem; }
   .sel-analogy {
     font-size: 0.8rem;
@@ -598,29 +595,29 @@ while not stop_condition:
     color: var(--color-ink-soft);
     padding: 0.75rem;
     background: var(--color-surface-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
   .sel-example {
     font-size: 0.8rem;
     color: var(--color-ink-strong);
     padding: 0.75rem;
-    background: rgba(var(--color-binder-rgb), 0.05);
-    border-radius: 8px;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius);
     margin-bottom: 0.5rem;
     border: 1px dashed var(--color-binder);
   }
 
   .elitism-box {
-    background: linear-gradient(135deg, var(--color-surface-soft) 0%, var(--color-surface-elevated) 100%);
+    background: var(--color-surface-soft);
     padding: 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-binder);
     position: relative;
     overflow: hidden;
   }
   .elitism-header {
     font-weight: 800;
-    color: var(--color-binder);
+    color: var(--color-ink);
     margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
@@ -629,7 +626,7 @@ while not stop_condition:
   .elitism-box p { font-size: 0.85rem; margin: 0; line-height: 1.5; }
 
   @media (min-width: 768px) {
-    .selection-grid { grid-template-columns: 1fr 1fr; }
+    .selection-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .selection-card:first-child { grid-column: span 2; }
   }
 

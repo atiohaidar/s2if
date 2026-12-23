@@ -80,7 +80,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>📊 Visualisasi Rank Search (K-th Smallest)</h4>
+        <h4>Rank Search (K-th Smallest)</h4>
         <div class="viz-controls">
             <label for="rank-val">Cari Peringkat ke-:</label>
             <select id="rank-val" bind:value={targetRank} disabled={isPlaying}>
@@ -89,9 +89,9 @@
                 {/each}
             </select>
             <button class="viz-btn primary" onclick={runRankSearch} disabled={isPlaying}>
-                {isPlaying ? '⏳ Mencari...' : '▶ Cari'}
+                {isPlaying ? 'Mencari' : 'Cari'}
             </button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
     </div>
 
@@ -115,7 +115,7 @@
                             font-weight="700" font-size="14">{node.val}</text>
                         <!-- Size Label -->
                         <rect x={node.x + 12} y={node.y + 12} width="18" height="18" rx="4" fill="var(--color-surface-soft)" stroke="var(--color-line)" />
-                        <text x={node.x + 21} y={node.y + 25} text-anchor="middle" font-size="10" font-weight="700" fill="var(--color-primary)">{node.size}</text>
+                        <text x={node.x + 21} y={node.y + 25} text-anchor="middle" font-size="10" font-weight="700" fill="var(--color-link)">{node.size}</text>
                     </g>
                 {/each}
             </svg>
@@ -125,10 +125,10 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Proses Penentuan Peringkat</div>
+            <div class="log-title">Langkah</div>
             <div class="log-entries">
                 {#if logs.length === 0}
-                    <p class="log-empty">Pilih peringkat (k) dan klik "Cari".</p>
+                    <p class="log-empty">Belum mulai</p>
                 {:else}
                     {#each logs as log, i}
                         <div class="log-entry" class:latest={i === logs.length - 1} class:success={log.includes('Ketemu')}>
@@ -142,20 +142,20 @@
 </div>
 
 <style>
-    .viz-container { background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
+    .viz-container { background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius); padding: 1.25rem; margin: 1.5rem 0; }
     .viz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
     .viz-controls { display: flex; align-items: center; gap: 0.5rem; }
     .viz-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     @media (max-width: 640px) { .viz-body { grid-template-columns: 1fr; } }
-    .tree-canvas { background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-line); padding: 0.5rem; position: relative; }
-    .log-panel { background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-line); padding: 0.75rem; display: flex; flex-direction: column; }
+    .tree-canvas { background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-line); padding: 0.5rem; position: relative; }
+    .log-panel { background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-line); padding: 0.75rem; display: flex; flex-direction: column; }
     .log-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem; border-bottom: 1px dashed var(--color-line); }
     .log-entries { flex: 1; overflow-y: auto; max-height: 180px; display: flex; flex-direction: column; gap: 0.35rem; }
-    .log-entry { padding: 0.3rem 0.5rem; border-radius: 6px; font-size: 0.8rem; background: var(--color-surface-soft); }
+    .log-entry { padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.8rem; background: var(--color-surface-soft); }
     .log-entry.latest { background: var(--color-status-info-soft); font-weight: 600; }
     .log-entry.success { background: var(--color-status-success-soft); color: var(--color-status-success-text); }
-    .viz-btn { border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn { border: none; padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); }
     .legend { position: absolute; bottom: 10px; right: 10px; font-size: 0.75rem; color: var(--color-ink-muted); }
     .box { display: inline-block; width: 10px; height: 10px; background: var(--color-surface-soft); border: 1px solid var(--color-line); margin-right: 4px; }

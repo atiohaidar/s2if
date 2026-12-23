@@ -760,27 +760,24 @@
   .step-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     position: relative;
-    box-shadow: var(--shadow-sm);
     transition: all 0.25s ease;
   }
 
   .step-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .step-num {
     position: absolute;
     top: 1rem;
     right: 1.25rem;
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 800;
     color: var(--color-status-info-soft);
-    font-family: var(--font-handwriting);
+    font-family: var(--font-display);
     line-height: 1;
     opacity: 0.8;
   }
@@ -809,19 +806,16 @@
 
   .metric-card {
     padding: 1.5rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
-    box-shadow: var(--shadow-sm);
   }
 
   .metric-card.logic {
     background: var(--color-status-info-soft);
-    border-left: 5px solid var(--color-callout-info-border);
   }
 
   .metric-card.programming {
     background: var(--color-status-success-soft);
-    border-left: 5px solid var(--color-status-done-start);
   }
 
   .metric-card h4 {
@@ -832,11 +826,11 @@
   }
 
   .metric-card.logic h4 {
-    color: var(--color-binder);
+    color: var(--color-ink);
   }
 
   .metric-card.programming h4 {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
 
   .metric-card ul {
@@ -861,24 +855,22 @@
   .trick-card {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-sm);
   }
 
   .trick-badge {
     background: var(--color-status-warning-soft);
-    color: var(--color-status-warning-border);
+    color: var(--color-status-warning-text);
     border: 1px solid var(--color-status-warning-border);
     padding: 0.15rem 0.5rem;
     border-radius: 99px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     width: fit-content;
     margin-bottom: 0.75rem;
-    text-transform: uppercase;
   }
 
   .trick-card h5 {
@@ -906,7 +898,7 @@
 
   .accordion-group-title {
     margin: 1rem 0 0.5rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1.1rem;
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.35rem;
@@ -915,13 +907,13 @@
   .accordion-item {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
     transition: border-color 0.2s ease;
   }
 
   .accordion-item:hover {
-    border-color: var(--color-binder);
+    border-color: var(--color-note-lines);
   }
 
   .accordion-item summary {

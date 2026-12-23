@@ -97,14 +97,14 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>⏭️ Visualisasi Successor (Penerus)</h4>
+        <h4>Successor (Penerus)</h4>
         <div class="viz-controls">
             <label for="successor-select">Cari suksesor dari:</label>
             <select id="successor-select" bind:value={targetIdx} disabled={isPlaying} onchange={reset}>
                 {#each nodes as n, i}<option value={i}>{n.val}</option>{/each}
             </select>
-            <button class="viz-btn primary" onclick={findSuccessor} disabled={isPlaying}>▶ Cari</button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn primary" onclick={findSuccessor} disabled={isPlaying}>Cari</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
     </div>
 
@@ -134,7 +134,7 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Log Pencarian Successor</div>
+            <div class="log-title">Langkah</div>
             <div class="log-entries">
                 {#each logs as log, i}
                     <div class="log-entry" class:latest={i === logs.length - 1} class:success={log.includes('Ketemu')}>
@@ -147,19 +147,19 @@
 </div>
 
 <style>
-    .viz-container { background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
+    .viz-container { background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: var(--radius); padding: 1.25rem; margin: 1.5rem 0; }
     .viz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
     .viz-controls { display: flex; align-items: center; gap: 0.5rem; }
     .viz-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     @media (max-width: 640px) { .viz-body { grid-template-columns: 1fr; } }
-    .tree-canvas { background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-line); padding: 0.5rem; }
-    .log-panel { background: var(--color-surface); border-radius: 8px; border: 1px solid var(--color-line); padding: 0.75rem; display: flex; flex-direction: column; }
+    .tree-canvas { background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-line); padding: 0.5rem; }
+    .log-panel { background: var(--color-surface); border-radius: var(--radius); border: 1px solid var(--color-line); padding: 0.75rem; display: flex; flex-direction: column; }
     .log-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem; border-bottom: 1px dashed var(--color-line); padding-bottom: 0.5rem; }
     .log-entries { flex: 1; overflow-y: auto; max-height: 180px; display: flex; flex-direction: column; gap: 0.35rem; }
-    .log-entry { padding: 0.3rem 0.5rem; border-radius: 6px; font-size: 0.8rem; background: var(--color-surface-soft); }
+    .log-entry { padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.8rem; background: var(--color-surface-soft); }
     .log-entry.latest { background: var(--color-status-info-soft); font-weight: 600; }
     .log-entry.success { background: var(--color-status-success-soft); }
-    .viz-btn { border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn { border: none; padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); }
 </style>

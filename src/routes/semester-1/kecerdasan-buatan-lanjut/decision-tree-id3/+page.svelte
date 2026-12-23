@@ -258,7 +258,7 @@
         overflow-x: auto;
         margin: 0.75rem 0 1rem;
         border: 1px solid var(--color-line);
-        border-radius: 10px;
+        border-radius: var(--radius);
         background: var(--color-surface-elevated);
     }
 
@@ -284,11 +284,11 @@
     }
 
     .negative {
-        background: color-mix(in srgb, var(--color-status-info-soft) 65%, white 35%);
+        background: color-mix(in srgb, var(--color-status-info-soft) 65%, var(--color-surface-elevated) 35%);
     }
 
     .best {
-        background: color-mix(in srgb, var(--color-status-success-soft) 72%, white 28%);
+        background: color-mix(in srgb, var(--color-status-success-soft) 72%, var(--color-surface-elevated) 28%);
         font-weight: 600;
     }
 

@@ -46,6 +46,16 @@
     }
 
     let { name, size = 20 }: Props = $props();
+
+    // Plain strokes of the shell: menu, more, chevrons, search
+    const STROKES: Record<string, string> = {
+        menu: "M2.5 4.5h11M2.5 8h11M2.5 11.5h11",
+        more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
+        "chevron-left": "m10 3-5 5 5 5",
+        "chevron-right": "m6 3 5 5-5 5",
+        "chevron-down": "m3 6 5 5 5-5",
+        search: "M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10ZM10.7 10.7 14 14",
+    };
 </script>
 
 {#if name === "home"}
@@ -142,6 +152,18 @@
     <Bot size={size} strokeWidth={2} />
 {:else if name === "popout"}
     <ExternalLink size={size} strokeWidth={2} />
+{:else if name in STROKES}
+    <svg
+        width={size}
+        height={size}
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"><path d={STROKES[name]} /></svg
+    >
 {/if}
 
 <style>

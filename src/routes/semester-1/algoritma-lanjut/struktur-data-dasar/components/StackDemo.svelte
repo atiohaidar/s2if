@@ -34,9 +34,9 @@
 
 <div class="demo-container">
     <div class="controls">
-        <input type="text" bind:value={inputValue} placeholder="Nilai..." on:keydown={(e) => e.key === 'Enter' && push()} maxlength="5" />
-        <button class="btn-push" on:click={push}>Push (Masuk)</button>
-        <button class="btn-pop" on:click={pop}>Pop (Keluar)</button>
+        <input type="text" bind:value={inputValue} placeholder="Nilai" aria-label="Nilai" on:keydown={(e) => e.key === 'Enter' && push()} maxlength="5" />
+        <button class="btn-push" on:click={push}>Push</button>
+        <button class="btn-pop" on:click={pop}>Pop</button>
     </div>
     
     {#if errorMessage}
@@ -72,7 +72,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1rem 0;
         font-family: inherit;
@@ -89,29 +89,28 @@
         width: 80px;
         padding: 0.5rem;
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         text-align: center;
     }
 
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
     }
     
-    button:active { transform: scale(0.95); }
     button:hover { opacity: 0.9; }
 
-    .btn-push { background: var(--color-link); }
-    .btn-pop { background: var(--color-status-error-text, #e53e3e); }
+    .btn-push { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-pop { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 
     .error {
         text-align: center;
-        color: var(--color-status-error);
+        color: var(--color-status-warning-text);
         font-size: 0.85rem;
         margin-bottom: 1rem;
         font-weight: bold;
@@ -128,15 +127,15 @@
     .stack-box {
         width: 120px;
         min-height: 50px;
-        border-left: 4px solid var(--color-ink-muted);
-        border-right: 4px solid var(--color-ink-muted);
-        border-bottom: 4px solid var(--color-ink-muted);
+        border-left: 3px solid var(--color-ink-muted);
+        border-right: 3px solid var(--color-ink-muted);
+        border-bottom: 1px solid var(--color-ink-muted);
         border-radius: 0 0 8px 8px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         padding: 4px;
-        background: rgba(0,0,0,0.02);
+        background: var(--color-surface-soft);
         position: relative;
     }
 
@@ -158,7 +157,7 @@
         background: var(--color-surface-elevated);
         border: 2px solid var(--color-link);
         margin-bottom: 4px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         height: 40px;
         display: flex;
         align-items: center;
@@ -166,11 +165,10 @@
         font-weight: bold;
         color: var(--color-ink);
         position: relative;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
 
     .top-item {
-        background: var(--color-callout-success-end);
+        background: var(--color-status-success-soft);
         border-color: var(--color-status-success-border);
     }
 

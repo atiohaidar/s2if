@@ -58,7 +58,7 @@
     let rank = $state<Record<NodeId, number>>(makeFreshRecord(0));
     let tieMode = $state<TieMode>("kanan");
     let step = $state(0);
-    let message = $state("Klik Next untuk mulai simulasi operasi DSU.");
+    let message = $state("Belum mulai");
 
     function findRoot(x: NodeId): NodeId {
         if (parent[x] !== x) {
@@ -126,7 +126,7 @@
         };
         rank = makeFreshRecord(0);
         step = 0;
-        message = "Klik Next untuk mulai simulasi operasi DSU.";
+        message = "Belum mulai";
     }
 
     function replayTo(targetStep: number) {
@@ -137,7 +137,7 @@
         }
 
         if (targetStep === 0) {
-            message = "Klik Next untuk mulai simulasi operasi DSU.";
+            message = "Belum mulai";
         }
     }
 
@@ -310,11 +310,10 @@
 <style>
     .visualizer-container {
         background: var(--color-surface-elevated);
-        border: 2px solid var(--color-binder);
-        border-radius: 12px;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.25rem 0;
-        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.12);
     }
 
     .header-row {
@@ -349,27 +348,19 @@
 
     button {
         border: none;
-        background: var(--color-binder);
-        color: var(--color-text-on-accent);
-        border-radius: 8px;
+        background: var(--color-surface-muted);
+        color: var(--color-ink);
+        border-radius: var(--radius);
         padding: 0.5rem 0.9rem;
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         transition: all 0.2s ease;
     }
 
     button.active {
-        background: var(--color-ink-muted);
-        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08) inset;
-    }
-
-    button:hover:not(:disabled) {
-        transform: translateY(-1px);
-    }
-
-    button:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
+        background: var(--color-binder);
+        box-shadow: 0 0 0 2px var(--color-surface-soft) inset;
+        color: var(--color-text-on-accent);
     }
 
     .operation-line,
@@ -380,8 +371,7 @@
 
     .message {
         background: var(--color-surface-soft);
-        border-left: 4px solid var(--color-binder);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 0.65rem 0.75rem;
     }
 
@@ -395,7 +385,7 @@
         justify-content: center;
         background: var(--color-paper);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         margin-bottom: 1rem;
         padding: 1rem;
     }
@@ -420,7 +410,7 @@
         border-collapse: collapse;
         min-width: 520px;
         background: var(--color-paper);
-        border-radius: 8px;
+        border-radius: var(--radius);
         overflow: hidden;
     }
 

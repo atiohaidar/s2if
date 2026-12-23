@@ -84,7 +84,7 @@
     <div data-section-id="pendahuluan-tema">
       <NoteSection title="1. Pendahuluan & Semangat 'Everyone Can Innovate'">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=0m16s"
             target="_blank"
@@ -126,7 +126,7 @@
     <div data-section-id="waiting-vs-innovation">
       <NoteSection title="2. Krisis sebagai Batas Reset Global: Waiting Mode vs Innovation Mode">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=19m31s"
             target="_blank"
@@ -167,7 +167,7 @@
     <div data-section-id="definisi-inovasi">
       <NoteSection title="3. Mendefinisikan Ulang Inovasi (Bukan Sekadar Teknologi Canggih)">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=23m45s"
             target="_blank"
@@ -200,7 +200,7 @@
     <div data-section-id="workplace-innovation">
       <NoteSection title="4. Lahirnya Workplace Innovation di Tengah Disrupsi">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=28m51s"
             target="_blank"
@@ -227,7 +227,7 @@
     <div data-section-id="bagian-dari-solusi">
       <NoteSection title="5. Mati Lampu dan Dua Golongan Manusia: Menjadi Pahlawan Tengah Krisis">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=34m06s"
             target="_blank"
@@ -242,8 +242,8 @@
           Bayangkan Anda sedang bekerja di sebuah gedung perkantoran, dan tiba-tiba <strong>mati lampu total</strong>. 
           Dalam hitungan detik, seluruh penghuni gedung akan terbelah menjadi dua golongan manusia:
         </p>
-        <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 2px solid var(--color-line); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;">
-          <h4 style="margin-top: 0; color: var(--color-binder); font-family: var(--font-handwriting); font-size: 1.3rem; text-align: center;">Dua Golongan Manusia Saat Mati Lampu</h4>
+        <div class="visual-concept-card" style="background: var(--color-surface-elevated); border: 1px solid var(--color-line); padding: 1.5rem; border-radius: var(--radius); margin: 1.5rem 0;">
+          <h4 style="margin-top: 0; color: var(--color-ink); font-family: var(--font-display); font-size: 1.125rem; text-align: center;">Dua Golongan Manusia Saat Mati Lampu</h4>
           <div class="people-groups">
             <div class="group-box problem-maker">
               <h5>Golongan 1: Bagian dari Masalah (Passive / Complaining)</h5>
@@ -268,7 +268,7 @@
     <div data-section-id="tiga-langkah-mudah">
       <NoteSection title="6. 3 Langkah Mudah Berinovasi (Framework CIAS)">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=42m05s"
             target="_blank"
@@ -347,7 +347,7 @@
     <div data-section-id="tanya-jawab-inovasi">
       <NoteSection title="7. Sesi Tanya Jawab (Q&A) & Insight Mendalam">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=58m3s"
             target="_blank"
@@ -478,51 +478,6 @@
 
 <style>
   /* Styling Premium Khusus Halaman Ini */
-  .section-meta-timestamps {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.75rem;
-    background: var(--color-surface-soft);
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    width: fit-content;
-  }
-
-  .meta-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--color-ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: 0.25rem;
-  }
-
-  .timestamp-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: var(--color-status-info-soft);
-    border: 1px solid var(--color-callout-info-border);
-    color: var(--color-binder);
-    padding: 0.15rem 0.55rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease-in-out;
-    vertical-align: middle;
-  }
-
-  .timestamp-badge:hover {
-    background: var(--color-binder);
-    color: var(--color-surface) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
   /* Mode Comparison Cards */
   .mode-comparison {
     display: grid;
@@ -533,18 +488,16 @@
 
   .mode-card {
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
 
   .mode-card.waiting {
-    background: var(--color-status-danger-soft);
-    border-left: 4px solid var(--color-status-error-start);
+    background: var(--color-status-warning-soft);
   }
 
   .mode-card.innovation {
     background: var(--color-status-success-soft);
-    border-left: 4px solid var(--color-status-done-start);
   }
 
   .mode-card h4 {
@@ -555,11 +508,11 @@
   }
 
   .mode-card.waiting h4 {
-    color: var(--color-status-error-start);
+    color: var(--color-status-warning-text);
   }
 
   .mode-card.innovation h4 {
-    color: var(--color-status-done-start);
+    color: var(--color-status-success-text);
   }
 
   .mode-card ul {
@@ -583,7 +536,7 @@
   .group-box {
     flex: 1;
     padding: 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-line);
   }
 
@@ -593,7 +546,7 @@
 
   .group-box.solution-provider {
     background: var(--color-status-info-soft);
-    border: 2px dashed var(--color-callout-info-border);
+    border: 1px solid transparent;
   }
 
   .group-box h5 {
@@ -622,7 +575,7 @@
     width: 80%;
     text-align: center;
     padding: 0.75rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-line);
   }
 

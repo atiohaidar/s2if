@@ -318,20 +318,20 @@
 
   .method-card, .comp-box {
     padding: 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-elevated);
   }
 
-  .method-card.qual { border-left: 4px solid #af52de; }
-  .method-card.quant { border-left: 4px solid #007aff; }
+  .method-card.qual { border-left: 3px solid var(--color-plum); }
+  .method-card.quant { border-left: 3px solid var(--color-link); }
 
   .feature-item {
     display: flex;
     gap: 1rem;
     padding: 1rem;
     background: var(--color-surface-soft);
-    border-radius: 10px;
+    border-radius: var(--radius);
   }
   .feature-icon { font-size: 1.5rem; }
 
@@ -345,16 +345,16 @@
     padding: 1rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.95rem;
   }
 
   .case-study-box {
     margin-top: 1.5rem;
     padding: 1.25rem;
-    border: 1px dashed var(--color-primary);
-    border-radius: 12px;
-    background: rgba(0, 122, 255, 0.02);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-status-info-soft);
   }
 
   .example-grid {
@@ -366,17 +366,16 @@
   .ex-mini-card {
     padding: 0.85rem;
     background: var(--color-surface-soft);
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.8rem;
     border: 1px solid var(--color-line);
   }
 
   .mixed-flow-card {
     padding: 1.5rem;
-    background: linear-gradient(135deg, var(--color-surface-elevated) 0%, rgba(76, 217, 100, 0.05) 100%);
+    background: var(--color-status-success-soft);
     border: 1px solid var(--color-line);
-    border-radius: 15px;
-    border-top: 4px solid #4cd964;
+    border-radius: var(--radius);
   }
   .activity-chips {
     display: flex;
@@ -386,9 +385,9 @@
   }
   .activity-chips span {
     padding: 0.25rem 0.75rem;
-    background: #4cd964;
-    color: white;
-    border-radius: 20px;
+    background: var(--color-status-done);
+    color: var(--color-text-on-accent);
+    border-radius: 999px;
     font-size: 0.75rem;
     font-weight: bold;
   }
@@ -398,14 +397,14 @@
     width: 100%;
     border-collapse: collapse;
     background: var(--color-surface-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .comparison-table th, .comparison-table td { padding: 1rem; border: 1px solid var(--color-line); text-align: left; font-size: 0.9rem; }
-  .comparison-table th { background: var(--color-surface-soft); color: var(--color-primary); }
+  .comparison-table th { background: var(--color-surface-soft); color: var(--color-link); }
 
   .types-container { display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0; }
-  .type-group { padding: 0.85rem; background: var(--color-surface-elevated); border-radius: 8px; border: 1px solid var(--color-line); font-size: 0.9rem; }
+  .type-group { padding: 0.85rem; background: var(--color-surface-elevated); border-radius: var(--radius); border: 1px solid var(--color-line); font-size: 0.9rem; }
 
   @media (max-width: 768px) {
     .method-grid { grid-template-columns: 1fr; }

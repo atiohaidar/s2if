@@ -259,7 +259,7 @@ if __name__ == "__main__":
 <style>
   .problem-sheet {
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--color-surface-elevated);
     padding: 1rem;
   }
@@ -277,7 +277,7 @@ if __name__ == "__main__":
 
   .problem-block h4 {
     margin: 0 0 0.55rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1rem;
   }
 
@@ -314,9 +314,9 @@ if __name__ == "__main__":
 
   .info-card {
     padding: 1rem;
-    background: var(--card-bg, #fff);
-    border: 1px solid var(--border-color, #eee);
-    border-radius: 8px;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
   }
 
   .border-t-4 {
@@ -324,10 +324,10 @@ if __name__ == "__main__":
     border-top-style: solid;
   }
   .border-t-blue-500 {
-    border-top-color: #007aff;
+    border-top-color: var(--color-link);
   }
   .border-t-green-500 {
-    border-top-color: #4cd964;
+    border-top-color: var(--color-status-done);
   }
 
   .grid {
@@ -351,7 +351,7 @@ if __name__ == "__main__":
 
   .info-card h4 {
     margin: 0 0 0.5rem;
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-size: 1.1rem;
   }
 

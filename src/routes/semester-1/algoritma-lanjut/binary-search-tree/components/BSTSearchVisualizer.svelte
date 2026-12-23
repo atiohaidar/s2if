@@ -108,7 +108,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>🔍 Visualisasi Pencarian BST</h4>
+        <h4>Pencarian BST</h4>
         <div class="viz-controls">
             <label for="search-target">Cari:</label>
             <select id="search-target" bind:value={searchTarget} disabled={isPlaying}>
@@ -117,9 +117,9 @@
                 {/each}
             </select>
             <button class="viz-btn primary" onclick={runSearch} disabled={isPlaying}>
-                {isPlaying ? '⏳ Mencari...' : '▶ Mulai'}
+                {isPlaying ? 'Mencari' : 'Mulai'}
             </button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
     </div>
 
@@ -177,10 +177,10 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Langkah Pencarian</div>
+            <div class="log-title">Langkah</div>
             <div class="log-entries">
                 {#if logs.length === 0}
-                    <p class="log-empty">Pilih angka dan klik "Mulai" untuk melihat proses pencarian langkah demi langkah.</p>
+                    <p class="log-empty">Belum mulai</p>
                 {:else}
                     {#each logs as log, i}
                         <div class="log-entry" class:latest={i === logs.length - 1} class:success-log={log.includes('Ketemu')} class:fail-log={log.includes('Tidak ditemukan')}>
@@ -191,9 +191,9 @@
                 {/if}
             </div>
             {#if found}
-                <div class="log-result success">✅ Nilai {searchTarget} ditemukan di pohon!</div>
+                <div class="log-result success">Nilai {searchTarget} ditemukan di pohon!</div>
             {:else if notFound}
-                <div class="log-result fail">❌ Nilai {searchTarget} tidak ada di pohon.</div>
+                <div class="log-result fail">Nilai {searchTarget} tidak ada di pohon.</div>
             {/if}
         </div>
     </div>
@@ -203,7 +203,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -223,7 +223,7 @@
     .viz-controls label { font-size: 0.85rem; font-weight: 600; color: var(--color-ink-soft); }
     .viz-controls select {
         padding: 0.35rem 0.6rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
         background: var(--color-surface);
         font-size: 0.85rem;
@@ -232,15 +232,14 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.8rem;
         transition: all 0.2s;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .viz-body {
         display: grid;
@@ -253,7 +252,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -262,7 +261,7 @@
 
     .log-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.75rem;
         display: flex;
@@ -295,7 +294,7 @@
         gap: 0.5rem;
         align-items: center;
         padding: 0.3rem 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-size: 0.8rem;
         background: var(--color-surface-soft);
         animation: slideIn 0.3s ease;
@@ -305,7 +304,7 @@
     .log-entry.fail-log { background: var(--color-status-warning-soft); }
     .log-step {
         font-weight: 700;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         min-width: 1.5rem;
     }
@@ -313,7 +312,7 @@
     .log-result {
         margin-top: 0.5rem;
         padding: 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         text-align: center;
         font-weight: 700;
         font-size: 0.85rem;

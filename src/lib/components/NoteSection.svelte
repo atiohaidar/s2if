@@ -8,10 +8,7 @@
 </script>
 
 <section class="note-section">
-    <h2 class="section-title">
-        <span class="title-text">{title}</span>
-        <span class="title-underline"></span>
-    </h2>
+    <h2 class="section-title">{title}</h2>
     <div class="section-content">
         {#if children}
             {@render children()}
@@ -21,42 +18,30 @@
 
 <style>
     .note-section {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.25rem;
     }
 
     .section-title {
-        font-family: var(--font-handwriting);
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--color-ink-strong);
-        margin-bottom: 1.25rem;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .title-text {
-        position: relative;
-        z-index: 1;
-    }
-
-    .title-underline {
-        display: block;
-        height: 3px;
-        width: 100%;
-        max-width: 200px;
-        background: linear-gradient(
-            90deg,
-            var(--color-binder) 0%,
-            rgba(139, 69, 19, 0.3) 70%,
-            transparent 100%
-        );
-        border-radius: 2px;
+        margin: 0 0 0.5rem;
     }
 
     .section-content {
-        line-height: 1.8;
-        padding-left: 0.5rem;
+        line-height: 1.7;
+    }
+
+    /* The text one reads, larger than the widgets around it */
+    .section-content > :global(:is(p, ul, ol)) {
+        font-size: 1.25rem;
+        line-height: 1.75;
+    }
+
+    .section-content > :global(:is(ul, ol) li) {
+        line-height: inherit;
+    }
+
+    @media (max-width: 768px) {
+        .section-content > :global(:is(p, ul, ol)) {
+            font-size: 1.1875rem;
+        }
     }
 </style>

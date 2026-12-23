@@ -93,16 +93,23 @@
     });
 
     function getLinkColor(link: any) {
-        if (link.highlighted) return "var(--primary-color, #007aff)";
-        return "var(--border-color, #999)";
+        if (link.highlighted) return "var(--color-link)";
+        return "var(--color-note-lines)";
     }
 
     function getNodeColor(node: any) {
-        if (node.id === activeNode) return "var(--warning-color, #ff9500)";
-        if (highlightedNodes.has(node.id)) return "var(--primary-color, #007aff)";
-        if (node.status === 'processed') return "#4cd964";
-        if (node.status === 'inprocess') return "#ffcc00";
-        return "#fff";
+        if (node.id === activeNode) return "var(--color-accent)";
+        if (highlightedNodes.has(node.id)) return "var(--color-link)";
+        if (node.status === 'processed') return "var(--color-status-done)";
+        if (node.status === 'inprocess') return "var(--color-status-wip)";
+        return "var(--color-surface-elevated)";
+    }
+
+    function getNodeTextColor(node: any) {
+        if (node.id === activeNode || highlightedNodes.has(node.id)) return "var(--color-text-on-accent)";
+        if (node.status === 'processed') return "var(--color-text-on-accent)";
+        if (node.status === 'inprocess') return "var(--color-text-on-wip)";
+        return "var(--color-ink)";
     }
 
     // Helper to calculate the point on the circle boundary
@@ -130,7 +137,7 @@
                 markerHeight="6" 
                 orient="auto-start-reverse"
             >
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-color, #333)" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-note-lines)" />
             </marker>
             <marker 
                 id="arrowhead-highlight-{instanceId}" 
@@ -141,7 +148,7 @@
                 markerHeight="6" 
                 orient="auto-start-reverse"
             >
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary-color, #007aff)" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-link)" />
             </marker>
         </defs>
 
@@ -154,7 +161,7 @@
                     <line 
                         x1={start.x} y1={start.y} 
                         x2={end.x} y2={end.y}
-                        stroke={isHighlighted ? "var(--primary-color, #007aff)" : getLinkColor(link)}
+                        stroke={isHighlighted ? "var(--color-link)" : getLinkColor(link)}
                         stroke-width={isHighlighted ? 4 : 2}
                         marker-end={directed ? (isHighlighted ? `url(#arrowhead-highlight-${instanceId})` : `url(#arrowhead-${instanceId})`) : ""}
                         style="transition: stroke 0.3s, stroke-width 0.3s"
@@ -166,7 +173,7 @@
                             text-anchor="middle"
                             font-size="14"
                             font-weight="bold"
-                            fill="var(--primary-color, #007aff)"
+                            fill="var(--color-link)"
                             class="weight-text"
                         >
                             {link.weight}
@@ -183,7 +190,7 @@
                     <circle 
                         cx={node.x} cy={node.y} r={RADIUS} 
                         fill={getNodeColor(node)} 
-                        stroke={highlightedNodes.has(node.id) || node.id === activeNode ? "var(--primary-color, #007aff)" : "var(--border-color, #999)"} 
+                        stroke={highlightedNodes.has(node.id) || node.id === activeNode ? "var(--color-ink)" : "var(--color-note-lines)"}
                         stroke-width={highlightedNodes.has(node.id) || node.id === activeNode ? 4 : 2}
                         style="transition: fill 0.3s, stroke 0.3s, stroke-width 0.3s"
                     />
@@ -192,7 +199,7 @@
                         text-anchor="middle" 
                         dominant-baseline="central"
                         font-weight="bold"
-                        fill={highlightedNodes.has(node.id) || node.id === activeNode ? "#fff" : "var(--text-color, #333)"}
+                        fill={getNodeTextColor(node)}
                         style="transition: fill 0.3s"
                     >
                         {node.id}
@@ -203,7 +210,7 @@
                             text-anchor="middle" 
                             font-size="12"
                             font-weight="bold"
-                            fill="var(--primary-color, #007aff)"
+                            fill="var(--color-link)"
                             class="node-label-text"
                         >
                             {nodeLabels[node.id]}
@@ -218,12 +225,12 @@
 
 <style>
     .graph-container {
-        background: var(--bg-secondary, #f9f9f9);
-        border-radius: 16px;
-        border: 1px solid var(--border-color, #ddd);
+        background: var(--color-surface-soft);
+        border-radius: var(--radius);
+        border: 1px solid var(--color-line);
         margin: 1.5rem 0;
         overflow: hidden;
-        box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+        box-shadow: inset 0 4px 8px var(--color-surface-soft);
         position: relative;
     }
 
@@ -235,7 +242,7 @@
 
     .weight-text, .node-label-text {
         paint-order: stroke;
-        stroke: #fff;
+        stroke: var(--color-surface-elevated);
         stroke-width: 3px;
         stroke-linecap: round;
         stroke-linejoin: round;

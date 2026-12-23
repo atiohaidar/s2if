@@ -547,14 +547,13 @@
     .state-card {
         background: var(--color-surface-soft);
         padding: 1.25rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
     }
     .state-card .label {
         font-size: 0.7rem;
         font-weight: 800;
-        text-transform: uppercase;
-        color: var(--color-binder);
+        color: var(--color-ink);
         display: block;
         margin-bottom: 0.25rem;
     }
@@ -570,8 +569,7 @@
     .perf-item {
         background: var(--color-surface-elevated);
         padding: 1rem;
-        border-radius: 10px;
-        border-left: 4px solid var(--color-line);
+        border-radius: var(--radius);
     }
     .perf-item strong { display: block; font-size: 0.95rem; margin-bottom: 0.25rem; }
     .perf-item p { font-size: 0.85rem; color: var(--color-ink-soft); margin: 0; }
@@ -585,27 +583,27 @@
     .algo-card {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 16px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         transition: all 0.2s ease;
     }
-    .algo-card:hover { border-color: var(--color-binder); transform: translateY(-3px); }
+    .algo-card:hover { border-color: var(--color-note-lines); }
     .algo-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
     .algo-icon { font-size: 1.5rem; }
-    .algo-card h3 { margin: 0; font-size: 1.2rem; color: var(--color-binder); }
+    .algo-card h3 { margin: 0; font-size: 1.2rem; color: var(--color-ink); }
     .algo-full { font-size: 0.8rem; font-weight: 700; color: var(--color-ink-soft); margin-bottom: 0.75rem; }
     .algo-card p { font-size: 0.85rem; line-height: 1.4; margin-bottom: 1rem; }
     .algo-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .algo-tags span { font-size: 0.7rem; background: var(--color-line); padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+    .algo-tags span { font-size: 0.75rem; background: var(--color-line); padding: 2px 8px; border-radius: var(--radius-sm); font-weight: 700; }
 
     .method-box {
         background: var(--color-surface-elevated);
         padding: 1.25rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         margin-bottom: 1rem;
         border: 1px solid var(--color-line);
     }
-    .method-box h4 { margin-top: 0; color: var(--color-binder); }
+    .method-box h4 { margin-top: 0; color: var(--color-ink); }
     .method-box ol { margin: 0; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6; }
 
     .algo-detail-grid {
@@ -616,23 +614,21 @@
     }
     .detail-box {
         padding: 1.25rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         background: var(--color-surface-soft);
     }
     .detail-box h4 {
         margin-top: 0;
         font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
         margin-bottom: 0.75rem;
     }
-    .detail-box.flow { border-left: 4px solid var(--color-binder); }
-    .detail-box.pros { border-left: 4px solid #10b981; }
-    .detail-box.cons { border-left: 4px solid #ef4444; }
-    .detail-box.flow h4 { color: var(--color-binder); }
-    .detail-box.pros h4 { color: #10b981; }
-    .detail-box.cons h4 { color: #ef4444; }
+    .detail-box.flow { border-left: 2px solid var(--color-line); }
+    .detail-box.pros { border-left: 3px solid var(--color-status-done); }
+    .detail-box.cons { border-left: 3px solid var(--color-status-warning-border); }
+    .detail-box.flow h4 { color: var(--color-ink); }
+    .detail-box.pros h4 { color: var(--color-status-success-text); }
+    .detail-box.cons h4 { color: var(--color-status-warning-text); }
     
     .detail-box ul, .detail-box ol {
         margin: 0;
@@ -643,10 +639,10 @@
     .detail-box li { margin-bottom: 0.4rem; }
 
     .analogy-simple {
-        background: rgba(var(--color-binder-rgb), 0.05);
+        background: var(--color-surface-soft);
         border: 1px dashed var(--color-binder);
         padding: 1rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         margin-bottom: 1.5rem;
     }
     .analogy-simple p {
@@ -663,34 +659,31 @@
         gap: 2rem;
         background: var(--color-surface-soft);
         padding: 2rem;
-        border-radius: 20px;
+        border-radius: var(--radius);
         margin: 1.5rem 0;
-        border: 2px dashed var(--color-line);
+        border: 1px dashed var(--color-line);
     }
     .combo-part { text-align: center; }
-    .combo-part strong { display: block; color: var(--color-binder); margin-bottom: 0.5rem; }
-    .plus { font-size: 2rem; font-weight: 800; color: var(--color-line); }
+    .combo-part strong { display: block; color: var(--color-ink); margin-bottom: 0.5rem; }
+    .plus { font-size: 2rem; font-weight: 800; color: var(--color-ink-soft); }
 
-    .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; border: 1px solid var(--color-line); }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: var(--radius); border: 1px solid var(--color-line); }
     .recap-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .recap-table th { background: var(--color-surface-soft); text-align: left; padding: 1rem; color: var(--color-binder); border: 1px solid var(--color-line); }
+    .recap-table th { background: var(--color-surface-soft); text-align: left; padding: 1rem; color: var(--color-ink); border: 1px solid var(--color-line); }
     .recap-table td { padding: 1rem; border: 1px solid var(--color-line); text-align: center; }
     .recap-table.comparison td:first-child { text-align: left; background: var(--color-surface-soft); font-weight: 600; }
     
-    .cell-good { background-color: rgba(153, 204, 51, 0.2) !important; color: #4d661a; font-weight: 700; }
-    .cell-mid { background-color: rgba(255, 204, 255, 0.2) !important; color: #990099; font-weight: 700; }
-    .cell-bad { background-color: rgba(255, 102, 153, 0.2) !important; color: #990033; font-weight: 700; }
+    .cell-good { background-color: var(--color-status-success-soft) !important; color: var(--color-status-success-text); font-weight: 700; }
+    .cell-mid { background-color: var(--color-callout-warning-start) !important; color: var(--color-callout-warning-text); font-weight: 700; }
+    .cell-bad { background-color: var(--color-status-warning-soft) !important; color: var(--color-status-warning-text); font-weight: 700; }
 
     /* For dark mode compatibility, we use slightly different colors or opacity */
-    :global(html.dark) .cell-good { background-color: rgba(153, 204, 51, 0.15) !important; color: #bde070; }
-    :global(html.dark) .cell-mid { background-color: rgba(255, 204, 255, 0.15) !important; color: #f0a0f0; }
-    :global(html.dark) .cell-bad { background-color: rgba(255, 102, 153, 0.15) !important; color: #ff99bb; }
 
     .table-footnote { font-size: 0.8rem; color: var(--color-ink-soft); font-style: italic; display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
     .dot-legend { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-    .dot-legend.good { background: #99cc33; }
-    .dot-legend.mid { background: #ffccff; }
-    .dot-legend.bad { background: #ff6699; }
+    .dot-legend.good { background: var(--color-status-done); }
+    .dot-legend.mid { background: var(--color-callout-warning-start); }
+    .dot-legend.bad { background: var(--color-status-warning-border); }
 
     .jug-example {
         display: grid;
@@ -698,25 +691,25 @@
         gap: 2rem;
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 16px;
+        border-radius: var(--radius);
     }
     .jug-states { display: flex; flex-direction: column; gap: 0.5rem; }
     .step-line { font-family: var(--font-mono); font-size: 0.85rem; }
-    .step-line span { font-weight: 800; color: var(--color-binder); }
-    .step-line.highlight { background: var(--color-highlight); padding: 4px 8px; border-radius: 6px; }
+    .step-line span { font-weight: 800; color: var(--color-ink); }
+    .step-line.highlight { background: var(--color-highlight); padding: 4px 8px; border-radius: var(--radius-sm); }
     .jug-note { font-size: 0.9rem; color: var(--color-ink-soft); line-height: 1.6; }
     .jug-note ul { padding-left: 1.25rem; margin-top: 0.5rem; }
 
     .ids-why {
         background: var(--color-surface-soft);
         padding: 1.5rem;
-        border-radius: 16px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         margin-top: 1rem;
     }
     .ids-why h4 {
         margin-top: 0;
-        color: var(--color-binder);
+        color: var(--color-ink);
         margin-bottom: 0.75rem;
     }
     .ids-why p {
@@ -726,16 +719,16 @@
         margin-bottom: 0.75rem;
     }
     .memory-note {
-        background: rgba(var(--color-binder-rgb), 0.05);
+        background: var(--color-surface-soft);
         padding: 1.25rem;
-        border-radius: 12px;
+        border-radius: var(--radius);
         margin-top: 1rem;
         border: 1px dashed var(--color-line);
     }
     .memory-note h4 {
         margin-top: 0;
         font-size: 0.9rem;
-        color: var(--color-binder);
+        color: var(--color-ink);
         margin-bottom: 0.5rem;
     }
     .memory-note p {
@@ -745,13 +738,12 @@
         color: var(--color-ink-soft);
     }
     .logic-box {
-        background: rgba(var(--color-binder-rgb), 0.03);
+        background: var(--color-surface-soft);
         padding: 1.25rem;
-        border-radius: 12px;
-        border-left: 3px solid var(--color-binder);
+        border-radius: var(--radius);
     }
     .highlight-text {
-        color: var(--color-binder);
+        color: var(--color-ink);
         font-weight: 600;
         border-top: 1px solid var(--color-line);
         padding-top: 0.75rem;

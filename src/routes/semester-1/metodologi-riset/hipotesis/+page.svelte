@@ -370,10 +370,9 @@
 <style>
   .quote-block {
     background: var(--color-surface-soft);
-    border-left: 4px solid var(--color-primary);
     padding: 1.5rem;
     margin: 1rem 0;
-    border-radius: 0 8px 8px 0;
+    border-radius: var(--radius);
   }
 
   blockquote {
@@ -381,7 +380,7 @@
     font-style: italic;
     font-size: 1.1rem;
     line-height: 1.6;
-    color: var(--color-text-dim);
+    color: var(--color-ink-muted);
   }
 
   cite {
@@ -402,15 +401,14 @@
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     text-align: center;
     position: relative;
     transition: transform 0.2s;
   }
 
   .step-card.active {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 10px rgba(0, 122, 255, 0.1);
+    border-color: var(--color-link);
     transform: translateY(-4px);
   }
 
@@ -418,8 +416,8 @@
     display: inline-flex;
     width: 30px;
     height: 30px;
-    background: var(--color-primary);
-    color: white;
+    background: var(--color-link);
+    color: var(--color-text-on-accent);
     border-radius: 50%;
     align-items: center;
     justify-content: center;
@@ -432,7 +430,7 @@
     gap: 1rem;
     padding: 1rem;
     background: var(--color-surface-soft);
-    border-radius: 10px;
+    border-radius: var(--radius);
   }
 
   .feature-icon {
@@ -452,7 +450,7 @@
 
   .styled-list li::before {
     content: "•";
-    color: var(--color-primary);
+    color: var(--color-link);
     font-weight: bold;
     position: absolute;
     left: 0;
@@ -467,13 +465,13 @@
   .type-group {
     background: var(--color-surface-elevated);
     padding: 1.25rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
   }
 
   .type-group h4 {
     margin: 0 0 0.75rem;
-    color: var(--color-primary);
+    color: var(--color-link);
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.5rem;
   }
@@ -508,8 +506,8 @@
     top: 0;
     width: 2rem;
     height: 2rem;
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
+    background: var(--color-status-info-soft);
+    color: var(--color-link);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -525,7 +523,7 @@
     width: 100%;
     border-collapse: collapse;
     background: var(--color-surface-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .comparison-table th, .comparison-table td {
@@ -535,7 +533,7 @@
   }
   .comparison-table th {
     background: var(--color-surface-soft);
-    color: var(--color-primary);
+    color: var(--color-link);
   }
 
   .case-studies {
@@ -545,7 +543,7 @@
   }
   .case-card {
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     overflow: hidden;
     background: var(--color-surface-elevated);
   }
@@ -558,16 +556,16 @@
     border-bottom: 1px solid var(--color-line);
   }
   .case-tag {
-    background: var(--color-primary);
-    color: white;
+    background: var(--color-link);
+    color: var(--color-text-on-accent);
     padding: 0.2rem 0.6rem;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     font-size: 0.8rem;
     font-weight: bold;
   }
   .case-header h4 {
     margin: 0;
-    color: var(--color-text);
+    color: var(--color-ink);
   }
   .case-body {
     padding: 1rem;
@@ -575,16 +573,16 @@
   .case-hypothesis {
     margin-top: 1rem;
     padding: 1rem;
-    background: var(--color-primary-soft);
-    border-radius: 8px;
-    color: var(--color-primary);
+    background: var(--color-status-info-soft);
+    border-radius: var(--radius);
+    color: var(--color-link);
     font-style: italic;
   }
 
   .border-l-4 { border-left-width: 4px; }
-  .border-l-orange-500 { border-left-color: #ff9500; }
-  .border-l-purple-500 { border-left-color: #af52de; }
-  .text-dim { color: var(--color-text-dim); font-size: 0.9rem; }
+  .border-l-orange-500 { border-left-color: var(--color-status-wip); }
+  .border-l-purple-500 { border-left-color: var(--color-plum); }
+  .text-dim { color: var(--color-ink-muted); font-size: 0.9rem; }
 
   .academic-example {
     display: flex;
@@ -595,19 +593,18 @@
   .premise-box {
     padding: 1rem;
     background: var(--color-surface-soft);
-    border-left: 4px solid var(--color-primary-soft);
     font-size: 0.95rem;
   }
   .hypothesis-box {
     padding: 1.25rem;
-    background: var(--color-primary-soft);
-    border: 1px solid var(--color-primary);
-    border-radius: 10px;
+    background: var(--color-status-info-soft);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
   }
   .hypothesis-box p {
     margin-top: 0.5rem;
     font-style: italic;
-    color: var(--color-primary);
+    color: var(--color-link);
   }
 
   .variables-grid {
@@ -618,7 +615,7 @@
   }
   .var-card {
     padding: 1rem;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--color-line);
     background: var(--color-surface-soft);
   }
@@ -627,9 +624,9 @@
     font-weight: bold;
     font-size: 1rem;
   }
-  .var-card.iv { border-top: 4px solid #007aff; }
-  .var-card.dv { border-top: 4px solid #4cd964; }
-  .var-card.null-var { border-top: 4px solid #8e8e93; }
+  .var-card.iv { border-top: 3px solid var(--color-link); }
+  .var-card.dv { border-top: 3px solid var(--color-status-done); }
+  .var-card.null-var { border-top: 3px solid var(--color-note-lines); }
 
   .example-mapping {
     display: flex;
@@ -641,11 +638,11 @@
     padding: 1.25rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
-  .mapping-rq { color: var(--color-primary); margin-bottom: 0.5rem; }
-  .mapping-h { color: var(--color-text); margin-bottom: 0.25rem; }
-  .mapping-null { color: var(--color-text-dim); font-size: 0.9rem; }
+  .mapping-rq { color: var(--color-link); margin-bottom: 0.5rem; }
+  .mapping-h { color: var(--color-ink); margin-bottom: 0.25rem; }
+  .mapping-null { color: var(--color-ink-muted); font-size: 0.9rem; }
 
   @media (max-width: 768px) {
     .steps-grid {

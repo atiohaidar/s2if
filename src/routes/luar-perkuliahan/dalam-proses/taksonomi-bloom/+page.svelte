@@ -140,7 +140,7 @@
     <div data-section-id="paradoks-belajar">
       <NoteSection title="1. Paradoks Belasan Tahun Belajar: Mengapa Semua Ilmu Terasa 'Kagak Kepakai'?">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=0m0s"
             target="_blank"
@@ -274,7 +274,7 @@
     <div data-section-id="level-1-menghafal">
       <NoteSection title="2. Level 1: Menghafal (Remembering) — Analogi Jeruk Lemon">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=1m43s"
             target="_blank"
@@ -316,7 +316,7 @@
     <div data-section-id="level-2-memahami">
       <NoteSection title="3. Level 2: Memahami (Understanding) — Rantai Pertanyaan 'Kenapa?'">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=3m21s"
             target="_blank"
@@ -362,7 +362,7 @@
     <div data-section-id="level-3-mengaplikasikan">
       <NoteSection title="4. Level 3: Mengaplikasikan (Applying) — Praktik Langsung Perasan Lemon">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=4m04s"
             target="_blank"
@@ -406,7 +406,7 @@
     <div data-section-id="level-4-menganalisa">
       <NoteSection title="5. Level 4: Menganalisa (Analyzing) — Membanding-bandingkan">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=5m25s"
             target="_blank"
@@ -456,7 +456,7 @@
     <div data-section-id="level-5-mengevaluasi">
       <NoteSection title="6. Level 5: Mengevaluasi (Evaluating) — Mulai Mengkritisi Solusi">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=6m24s"
             target="_blank"
@@ -503,7 +503,7 @@
     <div data-section-id="level-6-menciptakan">
       <NoteSection title="7. Level 6: Menciptakan (Creating) — Lahirnya Ester-C & Time Capsule">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=7m21s"
             target="_blank"
@@ -556,7 +556,7 @@
     <div data-section-id="jebakan-lompat-tahap">
       <NoteSection title="8. Perangkap Belajar: Sindrom Loncat Tahap & Terjebak Budaya ATM">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=8m25s"
             target="_blank"
@@ -599,7 +599,7 @@
     <div data-section-id="studi-kasus-f15library">
       <NoteSection title="9. Studi Kasus Pribadi Aditia Yudis: Mengapa Membikin F15library.com, Bukan Buku?">
         <div class="section-meta-timestamps">
-          <span class="meta-label">Materi Video:</span>
+          <span class="meta-label">Video</span>
           <a
             href="{videoBaseUrl}&t=9m25s"
             target="_blank"
@@ -692,58 +692,12 @@
 <VideoSidebar bind:this={videoSidebar} {videoId} {chapters} />
 
 <style>
-  /* Timestamps Badges */
-  .section-meta-timestamps {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 0.75rem;
-    background: var(--color-surface-soft);
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    width: fit-content;
-  }
-
-  .meta-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--color-ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: 0.25rem;
-  }
-
-  .timestamp-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: var(--color-status-info-soft);
-    border: 1px solid var(--color-callout-info-border);
-    color: var(--color-binder);
-    padding: 0.15rem 0.55rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease-in-out;
-    vertical-align: middle;
-  }
-
-  .timestamp-badge:hover {
-    background: var(--color-binder);
-    color: var(--color-surface) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
   /* Notebook Table */
   .table-container {
     overflow-x: auto;
     margin: 1.5rem 0;
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: var(--color-surface);
   }
 
@@ -756,10 +710,10 @@
 
   .notebook-table th {
     background: var(--color-surface-muted);
-    color: var(--color-binder);
+    color: var(--color-ink);
     font-weight: 700;
     padding: 0.75rem 1rem;
-    border-bottom: 2px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .notebook-table td {
@@ -779,9 +733,8 @@
 
   .tag-hot {
     display: inline-block;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    text-transform: uppercase;
     background: var(--color-callout-warning-end);
     color: var(--color-callout-warning-text);
     padding: 0.1rem 0.35rem;
@@ -791,9 +744,8 @@
 
   .tag-lot {
     display: inline-block;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 800;
-    text-transform: uppercase;
     background: var(--color-status-info-soft);
     color: var(--color-link);
     padding: 0.1rem 0.35rem;
@@ -804,10 +756,9 @@
   /* Note Quote Box */
   .note-quote-box {
     background: var(--color-surface-soft);
-    border-left: 3px solid var(--color-binder);
     padding: 0.85rem 1.25rem;
     margin: 1.25rem 0;
-    border-radius: 0 6px 6px 0;
+    border-radius: var(--radius);
   }
 
   .note-quote-box p {
@@ -821,9 +772,8 @@
   .simple-quote {
     margin: 1.25rem 0;
     padding: 0.75rem 1.25rem;
-    border-left: 3px solid var(--color-binder);
     background: var(--color-surface-soft);
-    font-family: var(--font-handwriting, inherit);
+    font-family: var(--font-display);
     font-size: 1.15rem;
     line-height: 1.5;
     color: var(--color-ink);

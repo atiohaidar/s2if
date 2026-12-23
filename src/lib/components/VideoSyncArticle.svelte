@@ -135,64 +135,45 @@
 {#if userScrolledAway && activeSection}
     <button class="resync-fab" onclick={resyncToVideo}>
         <Video size={14} />
-        <span>Ikuti Video Lagi</span>
+        <span>Ikuti video</span>
     </button>
 {/if}
 
 <style>
     .video-sync-wrapper {
-        /* Transparent wrapper — no visual impact on layout */
+        /* Transparent wrapper, no visual impact on layout */
         display: contents;
     }
 
-    /* ── Section Highlight ── */
+    /* ── Section the video is at ── */
     .video-sync-wrapper :global([data-section-id]) {
-        border-left: 4px solid transparent;
-        border-radius: 6px;
-        transition:
-            border-left-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-            background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-            box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        margin-left: -8px;
-        padding-left: 8px;
+        margin: 0 -12px;
+        padding: 0 12px;
+        border-radius: var(--radius);
+        transition: background-color 0.4s ease;
     }
 
     .video-sync-wrapper :global(.video-highlight) {
-        border-left-color: var(--color-binder, #8b4513) !important;
-        background-color: color-mix(in srgb, var(--color-callout-info-bg, #f0f7ff) 40%, transparent);
-        box-shadow: inset 4px 0 12px -4px rgba(139, 69, 19, 0.08);
+        background-color: var(--color-surface-soft);
     }
 
-    /* ── Floating Re-sync Button ── */
+    /* ── Floating re-sync button, above the topic bar ── */
     .resync-fab {
         position: fixed;
-        bottom: 1.5rem;
+        bottom: calc(92px + env(safe-area-inset-bottom));
         left: 50%;
         transform: translateX(-50%);
         z-index: 95;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        background: var(--color-binder, #8b4513);
-        color: #fff;
-        border: none;
-        padding: 0.55rem 1.1rem;
-        border-radius: 999px;
-        cursor: pointer;
-        font-size: 0.78rem;
-        font-weight: 700;
-        font-family: var(--font-handwriting, inherit);
-        box-shadow: 0 4px 20px rgba(139, 69, 19, 0.3);
-        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        animation: resync-entrance 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .resync-fab:hover {
-        transform: translateX(-50%) translateY(-2px);
-        box-shadow: 0 6px 24px rgba(139, 69, 19, 0.4);
-    }
-
-    @keyframes resync-entrance {
-        from { opacity: 0; transform: translateX(-50%) translateY(20px); }
-        to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 99px;
+        background: var(--color-inverse);
+        color: var(--color-on-inverse);
+        font-size: 0.875rem;
+        box-shadow: var(--shadow-float);
     }
 </style>

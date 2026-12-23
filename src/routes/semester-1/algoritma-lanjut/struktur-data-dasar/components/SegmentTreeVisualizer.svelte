@@ -129,7 +129,7 @@
 
 <div class="viz-container">
     <div class="viz-header">
-        <h4>🌲 Visualisasi Kueri Segment Tree (Sum)</h4>
+        <h4>Kueri Segment Tree (Sum)</h4>
         <div class="viz-controls">
             <label for="query-l">Rentang (L):</label>
             <select id="query-l" bind:value={queryL} disabled={isPlaying}>
@@ -146,9 +146,9 @@
             </select>
 
             <button class="viz-btn primary" onclick={runQuery} disabled={isPlaying}>
-                {isPlaying ? '⏳ Mencari...' : '▶ Jalankan Kueri'}
+                {isPlaying ? 'Mencari' : 'Jalankan'}
             </button>
-            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>↺ Reset</button>
+            <button class="viz-btn secondary" onclick={reset} disabled={isPlaying}>Reset</button>
         </div>
         <div class="array-view">
             Array Awal:
@@ -187,7 +187,7 @@
                         <circle
                             cx={node.x} cy={node.y} r="18"
                             fill={isSelected ? "var(--color-status-success-soft)" : isVisited ? "var(--color-status-info-soft)" : "var(--color-surface-elevated)"}
-                            stroke={isSelected ? "var(--color-status-success)" : isVisited ? "var(--color-link)" : "var(--color-note-lines)"}
+                            stroke={isSelected ? "var(--color-status-done)" : isVisited ? "var(--color-link)" : "var(--color-note-lines)"}
                             stroke-width="2"
                         />
                         <text
@@ -207,10 +207,10 @@
         </div>
 
         <div class="log-panel">
-            <div class="log-title">📋 Proses Kueri {currentSum > 0 ? `(Sum: ${currentSum})` : ''}</div>
+            <div class="log-title">Langkah {currentSum > 0 ? `(Sum: ${currentSum})` : ''}</div>
             <div class="log-entries">
                 {#if logs.length === 0}
-                    <p class="log-empty">Atur rentang dan klik "Jalankan Kueri".</p>
+                    <p class="log-empty">Belum mulai</p>
                 {:else}
                     {#each logs as log, i}
                         <div class="log-entry" class:latest={i === logs.length - 1} class:success-log={log.includes('Selesai')}>
@@ -224,7 +224,7 @@
     </div>
 
     <div class="tree-array-container">
-        <h5>📦 Linear Tree Array (Akses Memori)</h5>
+        <h5>Linear Tree Array (Akses Memori)</h5>
         <div class="tree-array">
             {#each baseTree as node, i}
                 {@const isVisited = activeNodes.includes(node.id)}
@@ -242,7 +242,7 @@
     .viz-container {
         background: var(--color-surface-soft);
         border: 1px solid var(--color-line);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 1.25rem;
         margin: 1.5rem 0;
     }
@@ -262,7 +262,7 @@
     .viz-controls label { font-size: 0.85rem; font-weight: 600; color: var(--color-ink-soft); }
     .viz-controls select {
         padding: 0.35rem 0.6rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--color-line);
         background: var(--color-surface);
         font-size: 0.85rem;
@@ -271,15 +271,14 @@
     .viz-btn {
         border: none;
         padding: 0.4rem 0.8rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.8rem;
         transition: all 0.2s;
     }
-    .viz-btn.primary { background: var(--color-link); color: var(--color-text-on-accent); }
+    .viz-btn.primary { background: var(--color-surface-muted); color: var(--color-ink); }
     .viz-btn.secondary { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink-soft); }
-    .viz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .array-view {
         display: flex;
@@ -308,19 +307,19 @@
         justify-content: center;
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-weight: 700;
         color: var(--color-ink-strong);
         transition: all 0.3s ease;
     }
     .array-idx {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         margin-top: 0.2rem;
     }
     .array-box.in-query .array-val {
         background: var(--color-status-success-soft);
-        border-color: var(--color-status-success);
+        border-color: var(--color-status-done);
         color: var(--color-status-success-text);
     }
 
@@ -335,7 +334,7 @@
 
     .tree-canvas {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.5rem;
     }
@@ -344,7 +343,7 @@
 
     .log-panel {
         background: var(--color-surface);
-        border-radius: 8px;
+        border-radius: var(--radius);
         border: 1px solid var(--color-line);
         padding: 0.75rem;
         display: flex;
@@ -377,7 +376,7 @@
         gap: 0.5rem;
         align-items: center;
         padding: 0.3rem 0.5rem;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         font-size: 0.8rem;
         background: var(--color-surface-soft);
         animation: slideIn 0.3s ease;
@@ -386,7 +385,7 @@
     .log-entry.success-log { background: var(--color-status-success-soft); }
     .log-step {
         font-weight: 700;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         min-width: 1.5rem;
     }
@@ -418,19 +417,19 @@
         justify-content: center;
         background: var(--color-surface);
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         font-weight: 700;
         font-size: 0.8rem;
         color: var(--color-ink-muted);
     }
     .tree-array-idx {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
         color: var(--color-ink-muted);
         margin-top: 0.2rem;
     }
     .tree-array-item.selected .tree-array-val {
         color: var(--color-status-success-text);
-        border-color: var(--color-status-success);
+        border-color: var(--color-status-done);
         background: var(--color-status-success-soft);
     }
     .tree-array-item.active .tree-array-val {

@@ -34,9 +34,9 @@
 
 <div class="demo-container">
     <div class="controls">
-        <input type="text" bind:value={inputValue} placeholder="Nilai..." on:keydown={(e) => e.key === 'Enter' && enqueue()} maxlength="5" />
-        <button class="btn-enqueue" on:click={enqueue}>Enqueue (Masuk Belakang)</button>
-        <button class="btn-dequeue" on:click={dequeue}>Dequeue (Keluar Depan)</button>
+        <input type="text" bind:value={inputValue} placeholder="Nilai" aria-label="Nilai" on:keydown={(e) => e.key === 'Enter' && enqueue()} maxlength="5" />
+        <button class="btn-enqueue" on:click={enqueue}>Enqueue</button>
+        <button class="btn-dequeue" on:click={dequeue}>Dequeue</button>
     </div>
     
     {#if errorMessage}
@@ -72,7 +72,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1rem 0;
         font-family: inherit;
@@ -90,29 +90,28 @@
         width: 80px;
         padding: 0.5rem;
         border: 1px solid var(--color-line);
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         text-align: center;
     }
 
     button {
         padding: 0.5rem 1rem;
         border: none;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-weight: bold;
-        color: white;
+        font-weight: 700;
+        color: var(--color-text-on-accent);
         transition: transform 0.1s, opacity 0.2s;
     }
     
-    button:active { transform: scale(0.95); }
     button:hover { opacity: 0.9; }
 
-    .btn-enqueue { background: var(--color-link); }
-    .btn-dequeue { background: var(--color-status-error-text, #e53e3e); }
+    .btn-enqueue { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-dequeue { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 
     .error {
         text-align: center;
-        color: var(--color-status-error);
+        color: var(--color-status-warning-text);
         font-size: 0.85rem;
         margin-bottom: 1rem;
         font-weight: bold;
@@ -138,7 +137,7 @@
         font-weight: bold;
     }
     
-    .out-label { color: var(--color-status-error); }
+    .out-label { color: var(--color-status-warning-text); }
     .in-label { color: var(--color-link); }
 
     .queue-box {
@@ -146,10 +145,10 @@
         align-items: center;
         min-width: 400px;
         height: 70px;
-        border-top: 4px solid var(--color-ink-muted);
-        border-bottom: 4px solid var(--color-ink-muted);
+        border-top: 3px solid var(--color-ink-muted);
+        border-bottom: 1px solid var(--color-ink-muted);
         padding: 4px 10px;
-        background: rgba(0,0,0,0.02);
+        background: var(--color-surface-soft);
         gap: 8px;
     }
 
@@ -170,14 +169,13 @@
         justify-content: center;
         font-weight: bold;
         color: var(--color-ink);
-        border-radius: 4px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: var(--radius-sm);
         padding: 0 4px;
     }
 
     .front-item {
-        background: var(--color-callout-error-end);
-        border-color: var(--color-status-error);
+        background: var(--color-status-warning-soft);
+        border-color: var(--color-status-warning-border);
     }
     
     .back-item {

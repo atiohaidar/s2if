@@ -55,7 +55,7 @@
     let allSteps = $derived(computeSearch(targetVal));
     let step = $state(0);
     let currentStep = $state<SearchStep | null>(null);
-    let message = $state("Klik 'Next' untuk mulai Binary Search. Perhatikan bagaimana setengah array dibuang (pruning) setiap langkah!");
+    let message = $state("Perhatikan bagaimana setengah array dibuang (pruning) setiap langkah!");
     let isFinished = $state(false);
     let prunedIndices = $state<Set<number>>(new Set());
 
@@ -84,7 +84,7 @@
     function reset() {
         step = 0;
         currentStep = null;
-        message = "Klik 'Next' untuk mulai Binary Search.";
+        message = "Belum mulai";
         isFinished = false;
         prunedIndices = new Set();
     }
@@ -133,9 +133,9 @@
 
     <div class="stats">
         {#if step > 0}
-            <span class="stat">🔍 Langkah: <strong>{step}</strong></span>
-            <span class="stat">🗑️ Elemen dibuang: <strong>{prunedIndices.size}</strong> / {initialArr.length}</span>
-            <span class="stat">📊 Sisa: <strong>{initialArr.length - prunedIndices.size}</strong></span>
+            <span class="stat">Langkah: <strong>{step}</strong></span>
+            <span class="stat">Elemen dibuang: <strong>{prunedIndices.size}</strong> / {initialArr.length}</span>
+            <span class="stat">Sisa: <strong>{initialArr.length - prunedIndices.size}</strong></span>
         {/if}
     </div>
 
@@ -149,7 +149,7 @@
     .demo-container {
         background: var(--color-surface-alt);
         border: 1px solid var(--color-line);
-        border-radius: 8px;
+        border-radius: var(--radius);
         padding: 1.5rem;
         margin: 1.5rem 0;
     }
@@ -168,12 +168,12 @@
     }
     .target-label { font-weight: 600; font-size: 0.9rem; color: var(--color-ink-muted); margin-right: 0.3rem; }
     .target-btn {
-        padding: 0.3rem 0.7rem; border: 2px solid var(--color-line); border-radius: 6px;
-        background: var(--color-surface); cursor: pointer; font-weight: 600; font-size: 0.9rem;
+        padding: 0.3rem 0.7rem; border: 2px solid var(--color-line); border-radius: var(--radius-sm);
+        background: var(--color-surface); cursor: pointer; font-weight: 700; font-size: 0.9rem;
         color: var(--color-ink); transition: all 0.2s;
     }
-    .target-btn:hover { border-color: var(--color-link); }
-    .active-target { background: var(--color-link); color: white; border-color: var(--color-link); }
+    .target-btn:hover { border-color: var(--color-note-lines); }
+    .active-target { background: var(--color-link); color: var(--color-text-on-accent); border-color: var(--color-link); }
 
     .array-visual {
         display: flex; gap: 4px; margin-bottom: 1rem; overflow-x: auto; padding: 0.5rem 0;
@@ -181,10 +181,10 @@
     .cell {
         display: flex; flex-direction: column; align-items: center;
         min-width: 42px; padding: 0.4rem 0.3rem; border: 2px solid var(--color-line);
-        border-radius: 6px; background: var(--color-surface);
+        border-radius: var(--radius-sm); background: var(--color-surface);
         transition: all 0.4s ease;
     }
-    .idx { font-size: 0.7rem; color: var(--color-ink-muted); }
+    .idx { font-size: 0.75rem; color: var(--color-ink-muted); }
     .val { font-weight: bold; font-size: 1rem; }
 
     .pruned {
@@ -197,13 +197,11 @@
         background: var(--color-status-info-soft) !important;
         border-color: var(--color-link) !important;
         transform: scale(1.1);
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
     .found-cell {
         background: var(--color-status-success-soft) !important;
         border-color: var(--color-status-success-border) !important;
         transform: scale(1.15);
-        box-shadow: 0 2px 12px rgba(0,128,0,0.2);
     }
     .active-range:not(.pruned):not(.mid-cell):not(.found-cell) {
         border-color: var(--color-binder);
@@ -211,7 +209,7 @@
 
     .info-panel {
         background: var(--color-surface); border: 1px dashed var(--color-link);
-        border-radius: 6px; padding: 0.8rem 1rem; margin-bottom: 0.8rem;
+        border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin-bottom: 0.8rem;
         min-height: 42px; display: flex; align-items: center;
     }
     .found-panel { border-color: var(--color-status-success-border); background: var(--color-status-success-soft); }
@@ -222,12 +220,9 @@
 
     .controls { display: flex; gap: 0.5rem; }
     button {
-        padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer;
-        font-weight: bold; color: white; transition: transform 0.1s, opacity 0.2s;
+        padding: 0.5rem 1rem; border: none; border-radius: var(--radius-sm); cursor: pointer;
+        font-weight: 700; color: var(--color-text-on-accent); transition: transform 0.1s, opacity 0.2s;
     }
-    button:active:not(:disabled) { transform: scale(0.95); }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-play { background: var(--color-link); }
-    .btn-reset { background: var(--color-ink-muted); }
+    .btn-play { background: var(--color-surface-muted); color: var(--color-ink); }
+    .btn-reset { background: var(--color-surface-elevated); border: 1px solid var(--color-line); color: var(--color-ink); }
 </style>

@@ -4,7 +4,7 @@
   import NoteHeader from '$lib/components/NoteHeader.svelte';
   import BackLink from '$lib/components/BackLink.svelte';
   import Callout from '$lib/components/Callout.svelte';
-  import { RotateCcw, Check, Sparkles } from 'lucide-svelte';
+  import { Check } from 'lucide-svelte';
 
   interface ChecklistItem {
     id: number;
@@ -117,14 +117,12 @@
     <div class="progress-box">
       <div class="progress-info">
         <div class="progress-label">
-          <Sparkles size={18} class="sparkle-icon" />
-          <span
-            >Progres: {completedCount} dari {checklistItems.length} langkah ({progressPercent}%)</span
+          <span aria-label="{completedCount} dari {checklistItems.length} langkah selesai"
+            >{completedCount}/{checklistItems.length}</span
           >
         </div>
         <button type="button" class="reset-btn" onclick={resetChecklist}>
-          <RotateCcw size={14} />
-          <span>Reset</span>
+          Reset
         </button>
       </div>
 
@@ -134,7 +132,7 @@
 
       {#if isAllDone}
         <div class="done-banner">
-          🎉 <strong>Mantap!</strong> Semua {checklistItems.length} langkah udah selesai kamu jalankan.
+          Semua langkah selesai
         </div>
       {/if}
     </div>
@@ -147,7 +145,8 @@
           class="check-row"
           class:checked
           onclick={() => toggle(item.id)}
-          role="button"
+          role="checkbox"
+          aria-checked={checked}
           tabindex="0"
           onkeydown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -175,17 +174,11 @@
 </article>
 
 <style>
-  .note-article {
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
   /* Progress Box */
   .progress-box {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
     margin: 1.25rem 0 1.75rem;
   }
@@ -201,13 +194,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--color-binder);
-  }
-
-  .progress-label :global(.sparkle-icon) {
-    color: #e67e22;
+    font: 500 0.9rem var(--font-mono);
+    color: var(--color-ink);
   }
 
   .reset-btn {
@@ -219,14 +207,14 @@
     color: var(--color-ink-muted);
     font-size: 0.78rem;
     padding: 0.25rem 0.55rem;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .reset-btn:hover {
-    border-color: #e74c3c;
-    color: #e74c3c;
+    border-color: var(--color-note-lines);
+    color: var(--color-status-warning-text);
   }
 
   .progress-track {
@@ -240,23 +228,23 @@
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #3498db, #2ecc71);
+    background: var(--color-link);
     transition: width 0.3s ease;
     border-radius: 999px;
   }
 
   .progress-fill.done {
-    background: #27ae60;
+    background: var(--color-status-done);
   }
 
   .done-banner {
     margin-top: 0.85rem;
     padding: 0.6rem 0.85rem;
-    background: rgba(39, 174, 96, 0.1);
-    border: 1px solid #27ae60;
-    border-radius: 6px;
+    background: var(--color-status-success-soft);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
     font-size: 0.88rem;
-    color: #1e824c;
+    color: var(--color-status-success-text);
     animation: fadeIn 0.3s ease;
   }
 
@@ -286,29 +274,28 @@
     padding: 0.9rem 1.1rem;
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
     user-select: none;
     transition: all 0.15s ease;
   }
 
   .check-row:hover {
-    border-color: var(--color-binder);
-    transform: translateX(3px);
+    border-color: var(--color-note-lines);
   }
 
   .check-row.checked {
-    background: rgba(39, 174, 96, 0.04);
-    border-color: #27ae60;
+    background: var(--color-status-success-soft);
+    border-color: var(--color-status-done);
   }
 
   .checkbox {
     width: 22px;
     height: 22px;
-    border-radius: 5px;
-    border: 2px solid var(--color-binder);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-binder);
     background: var(--color-surface);
-    color: #ffffff;
+    color: var(--color-text-on-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -318,12 +305,12 @@
   }
 
   .check-row:hover .checkbox {
-    border-color: #27ae60;
+    border-color: var(--color-status-done);
   }
 
   .checkbox.checked {
-    background: #27ae60;
-    border-color: #27ae60;
+    background: var(--color-status-done);
+    border-color: var(--color-status-done);
   }
 
   .item-content {
@@ -335,13 +322,13 @@
 
   .item-num {
     font-weight: 700;
-    color: var(--color-binder);
+    color: var(--color-ink);
     margin-right: 0.35rem;
   }
 
   .item-text.strike {
     color: var(--color-ink-muted);
     text-decoration: line-through;
-    text-decoration-color: #27ae60;
+    text-decoration-color: var(--color-status-success-text);
   }
 </style>

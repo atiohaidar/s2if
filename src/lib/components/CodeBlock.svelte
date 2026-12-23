@@ -37,17 +37,10 @@
 
 <div class="code-block">
     <div class="code-header">
-        <div class="code-meta">
-            <span class="language-badge">{language}</span>
-            {#if filename}
-                <span class="filename">{filename}</span>
-            {/if}
-        </div>
+        <span class="code-meta">{filename ?? language}</span>
         <button class="copy-btn" onclick={copyCode} class:copied>
-            <span class="copy-icon">
-                <ThemeIcon name={copied ? "check" : "copy"} size={14} />
-            </span>
-            <span class="copy-text">{copied ? "Copied!" : "Copy"}</span>
+            <ThemeIcon name={copied ? "check" : "copy"} size={14} />
+            <span>{copied ? "Tersalin" : "Salin"}</span>
         </button>
     </div>
     <div class="code-wrapper">
@@ -58,92 +51,53 @@
 </div>
 
 <style>
-    :global(:root) {
-        --code-bg: #1e1e1e;
-        --code-fg: #d4d4d4;
-    }
-
-    :global(:root[data-theme="dark"]) {
-        --code-bg: #0f172a;
-        --code-fg: #e2e8f0;
-    }
-
     .code-block {
-        border-radius: 12px;
-        overflow: hidden;
         margin: 1.5rem 0;
-        border: 2px solid var(--color-binder);
-        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
-        transition: box-shadow 0.2s ease;
-    }
-
-    .code-block:hover {
-        box-shadow: 0 6px 16px rgba(139, 69, 19, 0.2);
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius);
+        background: var(--color-surface-elevated);
     }
 
     .code-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: linear-gradient(
-            135deg,
-            var(--color-binder) 0%,
-            var(--color-ink-muted) 100%
-        );
-        padding: 0.625rem 1rem;
+        gap: 12px;
+        padding: 4px 6px 4px 14px;
+        border-bottom: 1px solid var(--color-line);
     }
 
     .code-meta {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .language-badge {
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.9);
-        letter-spacing: 0.08em;
-        background: rgba(0, 0, 0, 0.2);
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-    }
-
-    .filename {
-        font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.7);
-        font-family: var(--font-mono);
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font: 0.8125rem var(--font-mono);
+        color: var(--color-ink-soft);
     }
 
     .copy-btn {
-        display: flex;
+        flex: none;
+        display: inline-flex;
         align-items: center;
-        gap: 0.375rem;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: var(--color-surface-elevated);
-        padding: 0.375rem 0.75rem;
-        border-radius: 6px;
-        font-size: 0.75rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        font-weight: 500;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--color-ink-muted);
+        font-size: 0.8125rem;
     }
 
     .copy-btn:hover {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.28);
-        transform: translateY(-1px);
+        background: var(--color-surface-soft);
+        color: var(--color-ink);
     }
 
     .copy-btn.copied {
-        background: rgba(39, 174, 96, 0.25);
-        border-color: rgba(39, 174, 96, 0.45);
-    }
-
-    .copy-icon {
-        font-size: 0.85rem;
+        color: var(--color-status-success-text);
     }
 
     .code-wrapper {
@@ -151,37 +105,49 @@
         overflow: auto;
     }
 
-    pre {
+    .code-wrapper pre {
         margin: 0;
-        padding: 1.25rem;
+        padding: 1rem;
         overflow-x: auto;
-        background: var(--code-bg);
+        background: none;
         line-height: 1.7;
     }
 
-    pre code {
+    .code-wrapper pre code {
         font-family: var(--font-mono);
         font-size: 0.875rem;
         white-space: pre;
-        color: var(--code-fg);
+        color: var(--color-ink);
     }
 
-    /* Custom scrollbar for code */
-    .code-wrapper::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
+    /* Syntax colours for both themes, over the ones Prism ships */
+    .code-wrapper :global(.token) {
+        color: var(--color-ink);
     }
 
-    .code-wrapper::-webkit-scrollbar-track {
-        background: var(--color-surface-soft);
+    .code-wrapper :global(:is(.token.comment, .token.prolog, .token.doctype, .token.cdata)) {
+        color: var(--color-ink-soft);
     }
 
-    .code-wrapper::-webkit-scrollbar-thumb {
-        background: var(--color-ink-soft);
-        border-radius: 4px;
+    .code-wrapper :global(:is(.token.punctuation, .token.operator)) {
+        color: var(--color-ink-muted);
     }
 
-    .code-wrapper::-webkit-scrollbar-thumb:hover {
-        background: var(--color-ink-muted);
+    .code-wrapper :global(:is(.token.keyword, .token.atrule, .token.important, .token.tag, .token.selector)) {
+        color: var(--color-plum-text);
+        font-weight: 500;
+    }
+
+    .code-wrapper :global(:is(.token.string, .token.char, .token.attr-value, .token.triple-quoted-string)) {
+        color: var(--color-status-success-text);
+    }
+
+    .code-wrapper :global(:is(.token.number, .token.boolean, .token.constant, .token.attr-name)) {
+        color: var(--color-callout-warning-text);
+    }
+
+    .code-wrapper :global(:is(.token.function, .token.class-name, .token.builtin, .token.property)) {
+        color: var(--color-callout-info-text);
+        font-weight: 500;
     }
 </style>
